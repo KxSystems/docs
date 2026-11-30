@@ -186,7 +186,7 @@ q)`:ws://username:password@127.0.0.1:5001 "GET / HTTP/1.1\r\nHost: 127.0.0.1:500
 
 ## JavaScript serialization
 
-[`c.js`](https://github.com/KxSystems/kdb/blob/master/c/c.js)  provides functions `serialize` and `deserialize` to simplify IPC between the browser and a kdb+ server. 
+[`c.js`](https://github.com/KxSystems/jskdb)  provides functions `serialize` and `deserialize` to simplify IPC between the browser and a kdb+ server. 
 
 ### Example
 
@@ -215,7 +215,7 @@ This example works, because the default `.z.ws` echoes the byte vector over the 
 
 :fontawesome-solid-download: Downloads:
 
--   :fontawesome-brands-github: [KxSystems/kdb/c/c.js](https://github.com/KxSystems/kdb/blob/master/c/c.js)
+-   :fontawesome-brands-github: [JavaScript for kdb+](https://github.com/KxSystems/jskdb)
 -   :fontawesome-brands-github: [KxSystems/cookbook/wslogin.htm](https://github.com/KxSystems/cookbook/blob/master/wslogin.htm)
 
 

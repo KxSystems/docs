@@ -862,7 +862,7 @@ GitHub topic queries:&nbsp;&nbsp;
 <tr markdown>
 <td markdown>JavaScript</td>
 <td markdown>
-:fontawesome-brands-github: [KxSystems/kdb/c/c.js](https://github.com/KxSystems/kdb/blob/master/c/c.js)<br/>
+:fontawesome-brands-github: [c.js](https://github.com/KxSystems/jskdb)<br/>
 :fontawesome-brands-github: [kxcontrib/cbutler/ChartsForKdb](https://github.com/kxcontrib/cbutler/tree/master/ChartsForKdb)<br/>
 :fontawesome-brands-github: [MdSalih/Kdb-Stuff/IPCWebParse](https://github.com/MdSalih/Kdb-Stuff/tree/master/IPCWebParse)<br/>
 :fontawesome-brands-github: [michaelwittig/java-q](https://github.com/michaelwittig/java-q)
