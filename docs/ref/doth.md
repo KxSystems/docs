@@ -191,6 +191,8 @@ q)`:/Users/sjt/tmp/excel.xls 0: .h.edsn `test1`test2!(t1;t2)
 
 ![excel.xls](../img/h.edsn.png "Excel spreadsheet")
 
+Note that the `xls` format written by `.h.edsn` is not an actual XLS file, but neither is it XLSX. Normally, Excel will warn you about the mismatching format and offer to still open the file, but this behavior can be disabled using corporate policy, in which case Excel will refuse to open the file outright. Renaming the file to `.xml` should allow it to be opened. However, you might want to export the data as CSV instead.
+
 [save](save.md#save) (save and format data)
 
 ## `.h.fram` (frame)

@@ -94,6 +94,8 @@ q)save `a`b          / multiple files
 `:a`:b
 ```
 
+Note that the `xls` format written by `save` is not an actual XLS file, but neither is it XLSX. Normally, Excel will warn you about the mismatching format and offer to still open the file, but this behavior can be disabled using corporate policy, in which case Excel will refuse to open the file outright. Renaming the file to `.xml` should allow it to be opened. However, you might want to export the data as CSV instead.
+
 Use [`set`](get.md#set) instead to save:
 
 - a variable to a file of a different name
