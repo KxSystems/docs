@@ -642,9 +642,5 @@ nav:
     - Discussion Forum: https://learninghub.kx.com/forums/forum/kdb
     - White papers: wp/index.md
     - About this site: about/thissite.md
-  - kdb Insights SDK: 'https://code.kx.com/insights'
-  - kdb Insights Enterprise: 'https://code.kx.com/insights/enterprise'
-  - KDB.AI: 'https://code.kx.com/kdbai'
   - KDB-X Python: 'https://code.kx.com/pykx'
-  - APIs: 'https://code.kx.com/insights/api'
   - Help: 'https://code.kx.com/home/support.html'
