@@ -112,353 +112,80 @@ theme:
     - 404.html # required by other subsites
 
 nav:
-  - Home: 'https://code.kx.com/home'
-  - kdb+ and q:
-    - About: index.md
-    - Getting Started:
-      - Install: learn/install.md
-      - Licenses: learn/licensing.md
-    - Learn:
-      - Overview: learn/index.md
-      - Mountain tour:
-        - Overview: learn/tour/overview.md
-        - Begin here: learn/tour/index.md
-        - The q session: learn/tour/session.md
-        # - Databases: learn/tour/databases.md
-        - Tables: learn/tour/tables.md
-        - CSVs: learn/tour/csvs.md
-        - Datatypes: learn/tour/datatypes.md
-        # - Dictionaries: learn/tour/dictionaries.md
-        # - Queries: learn/tour/queries.md
-        # - Functions: learn/tour/functions.md
-        # - Iteration: learn/tour/iteration.md
-        # - Files: learn/tour/files.md
-        # - TCP/IP: learn/tour/tcp-ip.md
-        # - HTTP, HTTPS: learn/tour/http.md
-        - Scripts: learn/tour/scripts.md
-        - IDE: learn/tour/ide.md
-      - Q for quants: learn/brief-introduction.md
-      - Q by Examples: learn/q-by-examples.md
-      - Q for All (video): learn/q-for-all.md
-      # - Q for Pythons:
-      #   - Introduction: learn/python/index.md
-      #   - Primer:
-      #     - Datatypes: learn/python/primer/datatypes.md
-      #     - Dictionaries: learn/python/primer/dictionaries.md
-      #     - Tables: learn/python/primer/tables.md
-      #     - Operations: learn/python/primer/operations.md
-      #     - Operations on dictionaries: learn/python/primer/operations-dict.md
-      #     - Iterators: learn/python/primer/iterators.md
-      #     - Table operations (qSQL): learn/python/primer/table-operations.md
-      #     - Semantic extensions to SQL: learn/python/primer/extensions-to-sql.md
-      #     - Modifying tables: learn/python/primer/modify-tables.md
-      #     - Temporal primitives: learn/python/primer/temporal-primitives.md
-      #     - Execution control: learn/python/primer/control.md
-      #     - Input/output to files: learn/python/primer/file-io.md
-      #     - Interprocess communication: learn/python/primer/ipc.md
-      #     - Type and cast: learn/python/primer/type-cast.md
-      #     - Debugging: learn/python/primer/debug.md
-      #     - Namespaces: learn/python/primer/namespace.md
-      - Examples from Python:
-        - Basic: learn/python/examples/index.md
-        - Array: learn/python/examples/array.md
-        - List: learn/python/examples/list.md
-        - Strings: learn/python/examples/string.md
-        - Dictionaries: learn/python/examples/dict.md
-      - Q for Mortals 3: https://code.kx.com/q4m3/
-      - Q by Puzzles:
-        - About: learn/pb/index.md
-        - 12 Days of Xmas: learn/pb/xmas-days.md
-        - ABC problem: learn/pb/abc-problem.md
-        - Abundant odds: learn/pb/abundant-odds.md
-        - Four is magic: learn/pb/four-magic.md
-        - Name Game: learn/pb/name-game.md
-        - Summarize and Say: learn/pb/sum-say.md
-        - Word wheel: learn/pb/word-wheel.md
-      - Reading room:
-        - Information desk: learn/reading/index.md
-        - Boggle: learn/reading/boggle.md
-        - Cats cradle: learn/reading/strings.md
-        - Fizz buzz: learn/reading/fizzbuzz.md
-        - Klondike: learn/reading/klondike.md
-        - Phrasebook: https://code.kx.com/phrases/
-        - Scrabble: learn/reading/scrabble.md
-      - Application examples:
-        - Astronomy: wp/astronomy.md
-        - Detecting card counters: wp/card-counters/index.md
-        - Corporate actions: wp/corporate-actions.md
-        - Disaster management: wp/disaster-management/index.md
-        - Exoplanets: wp/exoplanets/index.md
-        - Market depth: wp/market-depth/index.md
-        - Market fragmentation: wp/market-fragmentation/index.md
-        - Option pricing: wp/option-pricing/index.md
-        - Predicting floods: wp/disaster-floods/index.md
-        - Signal processing: wp/signal-processing/index.md
-        - Space weather: wp/space-weather/index.md
-        - Trading surveillance: wp/surveillance/index.md
-        - Transaction-cost analysis: wp/transaction-cost.md
-        - Trend indicators: wp/trend-indicators/index.md
-      - Advanced q:
-        - Remarks on Style: https://github.com/qbists/style
-        - Shifts & scans: learn/shifts-scans.md
-        - Technical articles: learn/blogs.md
-        - Views: learn/views.md
-        - Origins: learn/archive.md
-        # - Kx technology: about/kxtechnology.md
-        - Terminology: about/terminology.md
-      - Starting kdb+:
-        - Overview: learn/startingkdb/index.md
-        - The q language: learn/startingkdb/language.md
-        - IPC: learn/startingkdb/ipc.md
-        - Tables: learn/startingkdb/tables.md
-        - Historical database: learn/startingkdb/hdb.md
-        - Realtime database: learn/startingkdb/tick.md
-    - Language:
-      - Reference card: ref/index.md
-      - By topic: basics/by-topic.md
-      - Iteration:
-        - Overview: basics/iteration.md
-        - Implicit iteration: basics/implicit-iteration.md
-        - Iterators: ref/iterators.md
-        - Maps: ref/maps.md
-        - Accumulators: ref/accumulators.md
-        - Guide to iterators: wp/iterators/index.md
-      - Keywords:
-        - abs: ref/abs.md
-        - aj, aj0, ajf, ajf0: ref/aj.md
-        - all, any: ref/all-any.md
-        - and: ref/and.md
-        - asc, iasc, xasc: ref/asc.md
-        - asof: ref/asof.md
-        - attr: ref/attr.md
-        - avg, avgs, mavg, wavg: ref/avg.md
-        - bin, binr: ref/bin.md
-        - ceiling: ref/ceiling.md
-        - count, mcount: ref/count.md
-        - cols, xcol, xcols: ref/cols.md
-        - cor: ref/cor.md
-        - cos, acos: ref/cos.md
-        - cov, scov: ref/cov.md
-        - cross: ref/cross.md
-        - csv: ref/csv.md
-        - cut: ref/cut.md
-        - delete: ref/delete.md
-        - deltas: ref/deltas.md
-        - desc, idesc, xdesc: ref/desc.md
-        - dev, mdev, sdev: ref/dev.md
-        - differ: ref/differ.md
-        - distinct: ref/distinct.md
-        - div: ref/div.md
-        - dsave: ref/dsave.md
-        - each, peach: ref/each.md
-        - ej: ref/ej.md
-        - ema: ref/ema.md
-        - enlist: ref/enlist.md
-        - eval, reval: ref/eval.md
-        - except: ref/except.md
-        - exec: ref/exec.md
-        - exit: ref/exit.md
-        - exp, xexp: ref/exp.md
-        - fby: ref/fby.md
-        - fills: ref/fill.md
-        - first, last: ref/first.md
-        - fkeys: ref/fkeys.md
-        - flip: ref/flip.md
-        - floor: ref/floor.md
-        - get, set: ref/get.md
-        - getenv, setenv: ref/getenv.md
-        - group: ref/group.md
-        - gtime, ltime: ref/gtime.md
-        - hcount: ref/hcount.md
-        - hdel: ref/hdel.md
-        - hopen, hclose: ref/hopen.md
-        - hsym: ref/hsym.md
-        - ij, ijf: ref/ij.md
-        - in: ref/in.md
-        - insert: ref/insert.md
-        - inter: ref/inter.md
-        - inv: ref/inv.md
-        - key: ref/key.md
-        - keys, xkey: ref/keys.md
-        - like: ref/like.md
-        - lj, ljf: ref/lj.md
-        - load, rload: ref/load.md
-        - log, xlog: ref/log.md
-        - lower, upper: ref/lower.md
-        - lsq: ref/lsq.md
-        - max, maxs, mmax: ref/max.md
-        - md5: ref/md5.md
-        - med: ref/med.md
-        - meta: ref/meta.md
-        - min, mins, mmin: ref/min.md
-        - mmu: ref/mmu.md
-        - mod: ref/mod.md
-        - neg: ref/neg.md
-        - next, prev, xprev: ref/next.md
-        - not: ref/not.md
-        - 'null': ref/null.md
-        - or: ref/or.md
-        - over, scan: ref/over.md
-        - parse: ref/parse.md
-        - pj: ref/pj.md
-        - prd, prds: ref/prd.md
-        - prior: ref/prior.md
-        - rand: ref/rand.md
-        - rank: ref/rank.md
-        - ratios: ref/ratios.md
-        - raze: ref/raze.md
-        - read0: ref/read0.md
-        - read1: ref/read1.md
-        - reciprocal: ref/reciprocal.md
-        - reverse: ref/reverse.md
-        - rotate: ref/rotate.md
-        - save, rsave: ref/save.md
-        - select: ref/select.md
-        - show: ref/show.md
-        - signum: ref/signum.md
-        - sin, asin: ref/sin.md
-        - sqrt: ref/sqrt.md
-        - ss, ssr: ref/ss.md
-        - string: ref/string.md
-        - sublist: ref/sublist.md
-        - sum, sums, msum, wsum: ref/sum.md
-        - sv: ref/sv.md
-        - system: ref/system.md
-        - tables: ref/tables.md
-        - tan, atan: ref/tan.md
-        - til: ref/til.md
-        - trim, ltrim, rtrim: ref/trim.md
-        - type: ref/type.md
-        - uj, ujf: ref/uj.md
-        - union: ref/union.md
-        - ungroup: ref/ungroup.md
-        - update: ref/update.md
-        - upsert: ref/upsert.md
-        - value: ref/value.md
-        - var, svar: ref/var.md
-        - view, views: ref/view.md
-        - vs: ref/vs.md
-        - where: ref/where.md
-        - within: ref/within.md
-        - wj, wj1: ref/wj.md
-        - xbar: ref/xbar.md
-        - xgroup: ref/xgroup.md
-        - xrank: ref/xrank.md
-      - Overloaded glyphs: ref/overloads.md
-      - Operators:
-        - Add: ref/add.md
-        - Amend: ref/amend.md
-        - Apply, Index, Trap: ref/apply.md
-        - Assign: ref/assign.md
-        - Cast: ref/cast.md
-        - Coalesce: ref/coalesce.md
-        - Compose: ref/compose.md
-        - Cut: ref/cut.md
-        - Deal, Roll, Permute: ref/deal.md
-        - Delete: ref/delete.md
-        - Display: ref/display.md
-        - Dict: ref/dict.md
-        - Divide: ref/divide.md
-        - Dynamic Load: ref/dynamic-load.md
-        - Drop: ref/drop.md
-        - Enkey, Unkey: ref/enkey.md
-        - Enumerate: ref/enumerate.md
-        - Enumeration: ref/enumeration.md
-        - Enum Extend: ref/enum-extend.md
-        - Equal: ref/equal.md
-        - Exec: ref/exec.md
-        - File Binary: ref/file-binary.md
-        - File Text: ref/file-text.md
-        - Fill: ref/fill.md
-        - Find: ref/find.md
-        - Flip Splayed: ref/flip-splayed.md
-        - Greater: ref/greater.md
-        - Greater Than: ref/greater-than.md
-        - Identity, Null: ref/identity.md
-        - Join: ref/join.md
-        - Less Than: ref/less-than.md
-        - Lesser: ref/lesser.md
-        - Match: ref/match.md
-        - Matrix Multiply: ref/mmu.md
-        - Multiply: ref/multiply.md
-        - Not Equal: ref/not-equal.md
-        - Pad: ref/pad.md
-        - Select: ref/select.md
-        - Set Attribute: ref/set-attribute.md
-        - Simple Exec: ref/simple-exec.md
-        - Signal: ref/signal.md
-        - Subtract: ref/subtract.md
-        - Take: ref/take.md
-        - Tok: ref/tok.md
-        - Update: ref/update.md
-        - Vector Conditional: ref/vector-conditional.md
-      - Control constructs:
-        - Cond: ref/cond.md
-        - do: ref/do.md
-        - if: ref/if.md
-        - while: ref/while.md
-      - Namespaces:
-        - .h (markup): ref/doth.md
-        - .j (JSON): ref/dotj.md
-        - .m (modules): ref/dotm.md
-        - .Q (utils): ref/dotq.md
-        - .z (env, callbacks): ref/dotz.md
-      - Application: basics/application.md
-      - Atomic functions: basics/atomic.md
-      - Comparison: basics/comparison.md
-      - Conformability: basics/conformable.md
-      - Connection handles: basics/handles.md
-      - Command-line options: basics/cmdline.md
-      - Datatypes: basics/datatypes.md
-      - Dictionaries: basics/dictsandtables.md
-      - Enumerations: basics/enumerations.md
-      - Evaluation control: basics/control.md
-      - Exposed infrastructure: basics/exposed-infrastructure.md
-      - File system: basics/files.md
-      - Function notation: basics/function-notation.md
-      - Glossary: basics/glossary.md
-      - Internal functions: basics/internal.md
-      - Joins: basics/joins.md
-      - Mathematics: basics/math.md
-      - Metadata: basics/metadata.md
-      - Namespaces: basics/namespaces.md
-      - Pattern matching: basics/pattern.md
-      - Parse trees: basics/parsetrees.md
-      - qSQL:
-        - qSQL queries: basics/qsql.md
-        - Functional qSQL: basics/funsql.md
-      - Regular Expressions: basics/regex.md
-      - Syntax: basics/syntax.md
-      - System commands: basics/syscmds.md
-      - Tables: kb/faq.md
-      - Variadic syntax: basics/variadic.md
-    - Database:
-      - Tables in the filesystem: database/index.md
-      - Populating tables:
-        - Loading from large files: kb/loading-from-large-files.md
-        - Foreign keys: wp/foreign-keys.md
-        - Linking columns: kb/linking-columns.md
-        - Data loaders: wp/data-loaders/index.md
-        - From MDB via ODBC: database/mdb-odbc.md
-      - Persisting tables:
-        - Serializing an object: database/object.md
-        - Splayed tables: kb/splayed-tables.md
-        - Partitioned tables: kb/partition.md
-        - Segmented databases: database/segment.md
-        - Multiple partitions: wp/multi-partitioned-dbs/index.md
-      - Maintenance:
-        - Data management: wp/data-management.md
-        - Data-At-Rest Encryption: kb/dare.md
-        - Compression:
-          - File compression: kb/file-compression.md
-          - Compression examples: wp/compress/index.md
-          - FSI case study: kb/compression/fsicasestudy.md
-        - Permissions: wp/permissions/index.md
-        - Query optimization: wp/columnar-database/index.md
-        - Query scaling: wp/query-scaling.md
-        - Time-series simplification: wp/ts-shrink/index.md
-        - Compacting HDB sym: kb/compacting-hdb-sym.md
-        - Working with sym files: wp/symfiles.md
+  - Home:
+    - Overview: index.md
+    - Install: learn/install.md
+    - Licenses: learn/licensing.md
+  - Learn:
+    - Overview: learn/index.md
+    - Mountain tour:
+      - Overview: learn/tour/overview.md
+      - Begin here: learn/tour/index.md
+      - The q session: learn/tour/session.md
+      # - Databases: learn/tour/databases.md
+      - Tables: learn/tour/tables.md
+      - CSVs: learn/tour/csvs.md
+      - Scripts: learn/tour/scripts.md
+      - IDE: learn/tour/ide.md
+    - Q for quants: learn/brief-introduction.md
+    - Q by Examples: learn/q-by-examples.md
+    - Q for All (video): learn/q-for-all.md
+    - kdb+ and q:
+      - Getting Started:
+        - Examples from Python:
+          - Basic: learn/python/examples/index.md
+          - Array: learn/python/examples/array.md
+          - List: learn/python/examples/list.md
+          - Strings: learn/python/examples/string.md
+          - Dictionaries: learn/python/examples/dict.md
+        - Q for Mortals 3: https://code.kx.com/q4m3/
+        - Q by Puzzles:
+          - About: learn/pb/index.md
+          - 12 Days of Xmas: learn/pb/xmas-days.md
+          - ABC problem: learn/pb/abc-problem.md
+          - Abundant odds: learn/pb/abundant-odds.md
+          - Four is magic: learn/pb/four-magic.md
+          - Name Game: learn/pb/name-game.md
+          - Summarize and Say: learn/pb/sum-say.md
+          - Word wheel: learn/pb/word-wheel.md
+        - Reading room:
+          - Information desk: learn/reading/index.md
+          - Boggle: learn/reading/boggle.md
+          - Cats cradle: learn/reading/strings.md
+          - Fizz buzz: learn/reading/fizzbuzz.md
+          - Klondike: learn/reading/klondike.md
+          - Phrasebook: https://code.kx.com/phrases/
+          - Scrabble: learn/reading/scrabble.md
+        - Application examples:
+          - Astronomy: wp/astronomy.md
+          - Detecting card counters: wp/card-counters/index.md
+          - Corporate actions: wp/corporate-actions.md
+          - Disaster management: wp/disaster-management/index.md
+          - Exoplanets: wp/exoplanets/index.md
+          - Market depth: wp/market-depth/index.md
+          - Market fragmentation: wp/market-fragmentation/index.md
+          - Option pricing: wp/option-pricing/index.md
+          - Predicting floods: wp/disaster-floods/index.md
+          - Signal processing: wp/signal-processing/index.md
+          - Space weather: wp/space-weather/index.md
+          - Trading surveillance: wp/surveillance/index.md
+          - Transaction-cost analysis: wp/transaction-cost.md
+          - Trend indicators: wp/trend-indicators/index.md
+        - Advanced q:
+          - Remarks on Style: https://github.com/qbists/style
+          - Shifts & scans: learn/shifts-scans.md
+          - Technical articles: learn/blogs.md
+          - Views: learn/views.md
+          - Origins: learn/archive.md
+          # - Kx technology: about/kxtechnology.md
+          - Terminology: about/terminology.md
+        - Starting kdb+:
+          - Overview: learn/startingkdb/index.md
+          - The q language: learn/startingkdb/language.md
+          - IPC: learn/startingkdb/ipc.md
+          - Tables: learn/startingkdb/tables.md
+          - Historical database: learn/startingkdb/hdb.md
+          - Realtime database: learn/startingkdb/tick.md
     - Developing:
       - IPC:
         - Overview: basics/ipc.md
@@ -642,5 +369,255 @@ nav:
     - Discussion Forum: https://learninghub.kx.com/forums/forum/kdb
     - White papers: wp/index.md
     - About this site: about/thissite.md
+  - Database:
+    - Tables in the filesystem: database/index.md
+    - Persisting tables:
+      - Serializing an object: database/object.md
+      - Splayed tables: kb/splayed-tables.md
+      - Partitioned tables: kb/partition.md
+      - Segmented databases: database/segment.md
+      - Multiple partitions: wp/multi-partitioned-dbs/index.md
+    - Relationships Between Tables:
+      - Foreign keys: wp/foreign-keys.md
+      - Linking columns: kb/linking-columns.md
+    - Populating tables:
+      - Loading from large files: kb/loading-from-large-files.md
+      - Data loaders: wp/data-loaders/index.md
+      - From MDB via ODBC: database/mdb-odbc.md
+    - Maintenance:
+      - Data management: wp/data-management.md
+      - Data-At-Rest Encryption: kb/dare.md
+      - Compression:
+        - File compression: kb/file-compression.md
+        - Compression examples: wp/compress/index.md
+        - FSI case study: kb/compression/fsicasestudy.md
+      - Permissions: wp/permissions/index.md
+      - Query optimization: wp/columnar-database/index.md
+      - Query scaling: wp/query-scaling.md
+      - Time-series simplification: wp/ts-shrink/index.md
+      - Compacting HDB sym: kb/compacting-hdb-sym.md
+      - Working with sym files: wp/symfiles.md
+  - Reference:
+    - Index: ref/index.md
+    - By topic: basics/by-topic.md
+    - Iteration:
+      - Overview: basics/iteration.md
+      - Implicit iteration: basics/implicit-iteration.md
+      - Iterators: ref/iterators.md
+      - Maps: ref/maps.md
+      - Accumulators: ref/accumulators.md
+      - Guide to iterators: wp/iterators/index.md
+    - Keywords:
+      - abs: ref/abs.md
+      - aj, aj0, ajf, ajf0: ref/aj.md
+      - all, any: ref/all-any.md
+      - and: ref/and.md
+      - asc, iasc, xasc: ref/asc.md
+      - asof: ref/asof.md
+      - attr: ref/attr.md
+      - avg, avgs, mavg, wavg: ref/avg.md
+      - bin, binr: ref/bin.md
+      - ceiling: ref/ceiling.md
+      - count, mcount: ref/count.md
+      - cols, xcol, xcols: ref/cols.md
+      - cor: ref/cor.md
+      - cos, acos: ref/cos.md
+      - cov, scov: ref/cov.md
+      - cross: ref/cross.md
+      - csv: ref/csv.md
+      - cut: ref/cut.md
+      - delete: ref/delete.md
+      - deltas: ref/deltas.md
+      - desc, idesc, xdesc: ref/desc.md
+      - dev, mdev, sdev: ref/dev.md
+      - differ: ref/differ.md
+      - distinct: ref/distinct.md
+      - div: ref/div.md
+      - dsave: ref/dsave.md
+      - each, peach: ref/each.md
+      - ej: ref/ej.md
+      - ema: ref/ema.md
+      - enlist: ref/enlist.md
+      - eval, reval: ref/eval.md
+      - except: ref/except.md
+      - exec: ref/exec.md
+      - exit: ref/exit.md
+      - exp, xexp: ref/exp.md
+      - fby: ref/fby.md
+      - fills: ref/fill.md
+      - first, last: ref/first.md
+      - fkeys: ref/fkeys.md
+      - flip: ref/flip.md
+      - floor: ref/floor.md
+      - get, set: ref/get.md
+      - getenv, setenv: ref/getenv.md
+      - group: ref/group.md
+      - gtime, ltime: ref/gtime.md
+      - hcount: ref/hcount.md
+      - hdel: ref/hdel.md
+      - hopen, hclose: ref/hopen.md
+      - hsym: ref/hsym.md
+      - ij, ijf: ref/ij.md
+      - in: ref/in.md
+      - insert: ref/insert.md
+      - inter: ref/inter.md
+      - inv: ref/inv.md
+      - key: ref/key.md
+      - keys, xkey: ref/keys.md
+      - like: ref/like.md
+      - lj, ljf: ref/lj.md
+      - load, rload: ref/load.md
+      - log, xlog: ref/log.md
+      - lower, upper: ref/lower.md
+      - lsq: ref/lsq.md
+      - max, maxs, mmax: ref/max.md
+      - md5: ref/md5.md
+      - med: ref/med.md
+      - meta: ref/meta.md
+      - min, mins, mmin: ref/min.md
+      - mmu: ref/mmu.md
+      - mod: ref/mod.md
+      - neg: ref/neg.md
+      - next, prev, xprev: ref/next.md
+      - not: ref/not.md
+      - 'null': ref/null.md
+      - or: ref/or.md
+      - over, scan: ref/over.md
+      - parse: ref/parse.md
+      - pj: ref/pj.md
+      - prd, prds: ref/prd.md
+      - prior: ref/prior.md
+      - rand: ref/rand.md
+      - rank: ref/rank.md
+      - ratios: ref/ratios.md
+      - raze: ref/raze.md
+      - read0: ref/read0.md
+      - read1: ref/read1.md
+      - reciprocal: ref/reciprocal.md
+      - reverse: ref/reverse.md
+      - rotate: ref/rotate.md
+      - save, rsave: ref/save.md
+      - select: ref/select.md
+      - show: ref/show.md
+      - signum: ref/signum.md
+      - sin, asin: ref/sin.md
+      - sqrt: ref/sqrt.md
+      - ss, ssr: ref/ss.md
+      - string: ref/string.md
+      - sublist: ref/sublist.md
+      - sum, sums, msum, wsum: ref/sum.md
+      - sv: ref/sv.md
+      - system: ref/system.md
+      - tables: ref/tables.md
+      - tan, atan: ref/tan.md
+      - til: ref/til.md
+      - trim, ltrim, rtrim: ref/trim.md
+      - type: ref/type.md
+      - uj, ujf: ref/uj.md
+      - union: ref/union.md
+      - ungroup: ref/ungroup.md
+      - update: ref/update.md
+      - upsert: ref/upsert.md
+      - value: ref/value.md
+      - var, svar: ref/var.md
+      - view, views: ref/view.md
+      - vs: ref/vs.md
+      - where: ref/where.md
+      - within: ref/within.md
+      - wj, wj1: ref/wj.md
+      - xbar: ref/xbar.md
+      - xgroup: ref/xgroup.md
+      - xrank: ref/xrank.md
+    - Overloaded glyphs: ref/overloads.md
+    - Operators:
+      - Add: ref/add.md
+      - Amend: ref/amend.md
+      - Apply, Index, Trap: ref/apply.md
+      - Assign: ref/assign.md
+      - Cast: ref/cast.md
+      - Coalesce: ref/coalesce.md
+      - Compose: ref/compose.md
+      - Cut: ref/cut.md
+      - Deal, Roll, Permute: ref/deal.md
+      - Delete: ref/delete.md
+      - Display: ref/display.md
+      - Dict: ref/dict.md
+      - Divide: ref/divide.md
+      - Dynamic Load: ref/dynamic-load.md
+      - Drop: ref/drop.md
+      - Enkey, Unkey: ref/enkey.md
+      - Enumerate: ref/enumerate.md
+      - Enumeration: ref/enumeration.md
+      - Enum Extend: ref/enum-extend.md
+      - Equal: ref/equal.md
+      - Exec: ref/exec.md
+      - File Binary: ref/file-binary.md
+      - File Text: ref/file-text.md
+      - Fill: ref/fill.md
+      - Find: ref/find.md
+      - Flip Splayed: ref/flip-splayed.md
+      - Greater: ref/greater.md
+      - Greater Than: ref/greater-than.md
+      - Identity, Null: ref/identity.md
+      - Join: ref/join.md
+      - Less Than: ref/less-than.md
+      - Lesser: ref/lesser.md
+      - Match: ref/match.md
+      - Matrix Multiply: ref/mmu.md
+      - Multiply: ref/multiply.md
+      - Not Equal: ref/not-equal.md
+      - Pad: ref/pad.md
+      - Select: ref/select.md
+      - Set Attribute: ref/set-attribute.md
+      - Simple Exec: ref/simple-exec.md
+      - Signal: ref/signal.md
+      - Subtract: ref/subtract.md
+      - Take: ref/take.md
+      - Tok: ref/tok.md
+      - Update: ref/update.md
+      - Vector Conditional: ref/vector-conditional.md
+    - Control constructs:
+      - Cond: ref/cond.md
+      - do: ref/do.md
+      - if: ref/if.md
+      - while: ref/while.md
+    - Namespaces:
+      - .h (markup): ref/doth.md
+      - .j (JSON): ref/dotj.md
+      - .m (modules): ref/dotm.md
+      - .Q (utils): ref/dotq.md
+      - .z (env, callbacks): ref/dotz.md
+    - Application: basics/application.md
+    - Atomic functions: basics/atomic.md
+    - Comparison: basics/comparison.md
+    - Conformability: basics/conformable.md
+    - Connection handles: basics/handles.md
+    - Command-line options: basics/cmdline.md
+    - Datatypes: basics/datatypes.md
+    - Dictionaries: basics/dictsandtables.md
+    - Enumerations: basics/enumerations.md
+    - Evaluation control: basics/control.md
+    - Exposed infrastructure: basics/exposed-infrastructure.md
+    - File system: basics/files.md
+    - Function notation: basics/function-notation.md
+    - Glossary: basics/glossary.md
+    - Internal functions: basics/internal.md
+    - Joins: basics/joins.md
+    - Mathematics: basics/math.md
+    - Metadata: basics/metadata.md
+    - Namespaces: basics/namespaces.md
+    - Pattern matching: basics/pattern.md
+    - Parse trees: basics/parsetrees.md
+    - qSQL:
+      - qSQL queries: basics/qsql.md
+      - Functional qSQL: basics/funsql.md
+    - Regular Expressions: basics/regex.md
+    - Syntax: basics/syntax.md
+    - System commands: basics/syscmds.md
+    - Tables: kb/faq.md
+    - Variadic syntax: basics/variadic.md
+  - Datatypes:
+    - Overview: learn/tour/datatypes.md
+    - Reference: ref/datatypes.md
   - KDB-X Python: 'https://code.kx.com/pykx'
-  - Help: 'https://code.kx.com/home/support.html'
+  - Help: 'https://kx.com/software-support/'
