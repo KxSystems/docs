@@ -618,6 +618,6 @@ nav:
     - Variadic syntax: basics/variadic.md
   - Datatypes:
     - Overview: learn/tour/datatypes.md
-    - Reference: ref/datatypes.md
+    - Reference: basics/datatypes.md
   - KDB-X Python: 'https://code.kx.com/pykx'
   - Help: 'https://kx.com/software-support/'
