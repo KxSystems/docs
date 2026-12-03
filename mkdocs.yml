@@ -129,6 +129,7 @@ nav:
       - IDE: learn/tour/ide.md
     - Q for quants: learn/brief-introduction.md
     - Q by Examples: learn/q-by-examples.md
+    - Q for Mortals 3: https://code.kx.com/q4m3/
     - Q for All (video): learn/q-for-all.md
     - kdb+ and q:
       - Getting Started:
@@ -138,7 +139,6 @@ nav:
           - List: learn/python/examples/list.md
           - Strings: learn/python/examples/string.md
           - Dictionaries: learn/python/examples/dict.md
-        - Q for Mortals 3: https://code.kx.com/q4m3/
         - Q by Puzzles:
           - About: learn/pb/index.md
           - 12 Days of Xmas: learn/pb/xmas-days.md
@@ -620,4 +620,14 @@ nav:
     - Overview: learn/tour/datatypes.md
     - Reference: basics/datatypes.md
   - KDB-X Python: 'https://code.kx.com/pykx'
-  - Help: 'https://kx.com/software-support/'
+  - Help and Support:
+    - Support guide: help-support/support.md
+    - KX Academy: https://academy.kx.com/
+    - KX Discussion Forum: https://forum.kx.com
+    - KX Blog: https://kx.com/blog/
+    - KX Website: https://www.kx.com
+    - KX Medium Blog: https://medium.com/kx-systems
+    - KX Developer Centre: https://developer.kx.com/
+    - KX Slack Community: https://kx-community.slack.com/join/shared_invite/zt-3bbptqo6p-99EFjhDy0VOF7Ne_0p3O1A#/shared-invite/email
+    - KX Github: https://github.com/KxSystems
+
