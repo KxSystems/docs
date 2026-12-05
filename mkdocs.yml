@@ -185,6 +185,8 @@ nav:
         - Tables: learn/startingkdb/tables.md
         - Historical database: learn/startingkdb/hdb.md
         - Realtime database: learn/startingkdb/tick.md
+      - Programming examples: kb/programming-examples.md
+      - Programming idioms: kb/programming-idioms.md
     - Developing:
       - IPC:
         - Overview: basics/ipc.md
@@ -210,8 +212,6 @@ nav:
         - Multithreaded primitives: kb/mt-primitives.md
         - Pivoting tables: kb/pivoting-tables.md
         - Precision: basics/precision.md
-        - Programming examples: kb/programming-examples.md
-        - Programming idioms: kb/programming-idioms.md
         - Temporal data: kb/temporal-data.md
         - Timezones: kb/timezones.md
         - Unicode: kb/unicode.md
