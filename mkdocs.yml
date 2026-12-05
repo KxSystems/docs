@@ -209,9 +209,7 @@ nav:
       - Coding:
         - Geospatial indexing: kb/geospatial.md
         - Linear programming: kb/lp.md
-        - Multithreaded primitives: kb/mt-primitives.md
         - Pivoting tables: kb/pivoting-tables.md
-        - Precision: basics/precision.md
         - Temporal data: kb/temporal-data.md
         - Timezones: kb/timezones.md
         - Unicode: kb/unicode.md
@@ -556,9 +554,11 @@ nav:
     - Joins: basics/joins.md
     - Mathematics: basics/math.md
     - Metadata: basics/metadata.md
+    - Multithreaded primitives: kb/mt-primitives.md
     - Namespaces: basics/namespaces.md
     - Pattern matching: basics/pattern.md
     - Parse trees: basics/parsetrees.md
+    - Precision: basics/precision.md
     - qSQL:
       - qSQL queries: basics/qsql.md
       - Functional qSQL: basics/funsql.md
