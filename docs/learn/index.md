@@ -39,7 +39,7 @@ Q by examples](q-by-examples.md "An introduction to q through examples")
 {: .md-button}
 
 [<span style="font-size: 3em">:fontawesome-solid-database:</span><br/>
-Starting kdb+](startingkdb/index.md "Getting started on real-time and historical database")
+Starting kdb+](tour/index.md "Getting started on real-time and historical database")
 {: .md-button}
 
 [<span style="font-size: 3em">:fontawesome-solid-book-open-reader:</span><br/>

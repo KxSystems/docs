@@ -22,7 +22,7 @@ KX customers can lift and shift their kdb+ plants to the cloud and exploit virtu
 
     <!-- -   [QPacker](https://code.kx.com/insights/core/qpacker/qpacker.html) – A packaging utility that supports q, Python and C libraries -->
     <!-- -   [Detailed guide](https://code.kx.com/insights/cloud-edition/kx-core-app-charts/helloworld/) to using Helm and Kubernetes to deploy kdb+ applications to the cloud. -->
-    
+
     -   Use Helm and Kubernetes to deploy kdb+ applications to the cloud
 
     Service integration:
@@ -31,14 +31,13 @@ KX customers can lift and shift their kdb+ plants to the cloud and exploit virtu
     -   [Kurl](https://code.kx.com/insights/core/kurl/kurl.html) – Native kdb+ REST client with authentication to cloud services
 
     Storage:
-    
-    -   [kdb+ Object Store](https://code.kx.com/insights/core/objstor/main.html) – Native support for reading and querying cloud object storage
 
+    -   [kdb+ Object Store](https://code.kx.com/insights/core/objstor/main.html) – Native support for reading and querying cloud object storage
 
 ## Architectural components
 
 The core of a kdb+ tick-capture system is called kdb+tick.
-The [kdb+tick](../../learn/startingkdb/tick.md) architecture allows the capture, processing, and querying of timeseries data against real-time, streaming and historical data.
+The [kdb+tick](../../learn/tour/index.md#realtime-database) architecture allows the capture, processing, and querying of timeseries data against real-time, streaming and historical data.
 
 This reference architecture describes a full solution running kdb+tick within Amazon Web Services (AWS) which consists of these bare-minimum functional components:
 
@@ -58,7 +57,7 @@ One architectural pattern for kdb+tick in Amazon Web Services is depicted below.
 Worthy of note in this reference architecture is the ability to place kdb+ processing functions either in one Elastic Compute Cloud (EC2) instance or distributed across many EC2 instances. kdb+ processes can communicate with each other through built-in language primitives: this allows for flexibility in final design layouts. Data transportation between kdb+ processes, and overall external communication, is by low-level TCP/IP sockets. If two components are on the same EC2 instance, local Unix sockets can be used to reduce communication overhead.
 
 Many customers have tickerplants set up on their premises. The AWS reference architecture allows them to manage a hybrid infrastructure that communicates with tickerplants both on premises and in the cloud. However, the benefits of migrating on-premises solutions to the cloud are vast. These include flexibility, auto-scaling, improved transparency in cost management, access to management and infrastructure tools built by Amazon, quick hardware allocation and many more.
-<!-- 
+<!--
 !!! tip "kdb Insights"
 
     This article focuses on kdb+tick deployment to EC2 virtual machines in AWS.
