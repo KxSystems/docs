@@ -340,7 +340,7 @@ To be a lightweight system, MQTT will default to QoS 0, a fire-and-forget approa
 
 ### Retained messages
 
-Unlike other messaging systems such as a kdb+ [tickerplant](../../learn/startingkdb/tick.md#tickerplant), [Kafka](https://github.com/KXSystems/kafka), or [Solace](https://github.com/KXSystems/solace) MQTT does not retain logs of all data that flows through the broker. This makes sense as the MQTT broker should be lightweight and able to run on an edge device with slow and limited storage. Also in a bandwidth limited environment attempting to replay large logs could interfere with the publishing of the more important real-time data.
+Unlike other messaging systems such as a kdb+ [tickerplant](../../learn/tour/index.md#realtime-database), [Kafka](https://github.com/KXSystems/kafka), or [Solace](https://github.com/KXSystems/solace) MQTT does not retain logs of all data that flows through the broker. This makes sense as the MQTT broker should be lightweight and able to run on an edge device with slow and limited storage. Also in a bandwidth limited environment attempting to replay large logs could interfere with the publishing of the more important real-time data.
 The MQTT spec does however allow for a single message to be retained per topic. Importantly, what this allows for is that our downstream clients no matter when they connect will receive the configuration metadata of our sensors.
 
 ### Birth and Last Will

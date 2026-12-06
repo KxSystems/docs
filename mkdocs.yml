@@ -178,13 +178,6 @@ nav:
         - Origins: learn/archive.md
         # - Kx technology: about/kxtechnology.md
         - Terminology: about/terminology.md
-      - Starting kdb+:
-        - Overview: learn/startingkdb/index.md
-        - The q language: learn/startingkdb/language.md
-        - IPC: learn/startingkdb/ipc.md
-        - Tables: learn/startingkdb/tables.md
-        - Historical database: learn/startingkdb/hdb.md
-        - Realtime database: learn/startingkdb/tick.md
       - Programming examples: kb/programming-examples.md
       - Programming idioms: kb/programming-idioms.md
     - Developing:

@@ -491,7 +491,41 @@ The client task told the server to load the Suppliers and Parts script.
 The server task session showed that script loaded.
 The client sent the server a qSQL query and got a table as a result.
 
-Asynchronous calls are only slightly more complicated.
+A server listens on a port, set with the `-p` command-line option or the `\p` system command.
+A client opens a connection with [`hopen`](../../ref/hopen.md) and a _communication handle_, a symbol of the form `` `:[host]:port ``. The host can be omitted when the server is on the same machine.
+
+```q
+`::5001                    / server on same machine as client
+`:genie:5001               / server on machine genie
+`:198.168.1.56:5001        / server at given IP address
+`:www.example.com:5001     / server at www.example.com
+```
+
+`hopen` returns an integer _connection handle_ for use in all later requests. Close the connection with [`hclose`](../../ref/hopen.md#hclose).
+
+A request is _synchronous_ when it uses the handle as returned (a positive integer). The client waits for the result.
+A request is _asynchronous_ when it uses the negated handle. The client sends the request and neither waits for nor gets a result.
+
+```q
+q)h:hopen `::5001
+q)(neg h) "a:3?20"          / asynchronous, no result
+q)h "a"                     / synchronous, with result
+0 17 14
+q)hclose h
+```
+
+There are two message formats: a string containing a q expression to execute on the server, or a list `(function; arg1; arg2; …)` to apply with the given arguments. If the function is a symbol or string, the server calls the function of that name.
+
+```q
+q)h "2 3 5 + 10 20 30"         / q expression
+12 23 35
+q)h (+;2 3 5;10 20 30)         / function and arguments
+12 23 35
+q)h ("mydef";2 3 5;10 20 30)   / call mydef on the server
+```
+
+:fontawesome-regular-map:
+[IPC overview](../../basics/ipc.md)
 
 A production system requires code in the callbacks to secure communications but you can see from the above that the basics are very simple.
 The baked-in interprocess communications make it simple to implement systems as tasks distributed over multiple machines.
@@ -517,6 +551,118 @@ Browse to `http://localhost:8090`.
 <br>
 :fontawesome-solid-book:
 [The `.h` namespace](../../ref/doth.md)
+
+
+## Historical database
+
+A historical database (HDB) holds data before today. Its tables are stored on disk, being too large for memory.
+Large tables are usually stored _splayed_ (each column in its own file) and _partitioned_ by date. Very large databases can be further split into segments listed in [`par.txt`](../../kb/partition.md), for example across several drives. Partitions can be allocated to secondary threads, so queries over a range of dates run in parallel.
+
+:fontawesome-regular-hand-point-right:
+[Splayed tables](../../kb/splayed-tables.md),
+[Partitioned tables](/q4m3/14_Introduction_to_Kdb+/#143-partitioned-tables)
+
+The script :fontawesome-brands-github:[`KxSystems/cookbook/start/buildhdb.q`](https://github.com/KxSystems/cookbook/blob/master/start/buildhdb.q) builds a month of random trade and quote data in `start/db`.
+
+```q
+q)\l buildhdb.q
+q)\l start/db
+q)count trade
+369149
+q)t:select from trade where date=last date, sym=`IBM
+q)select count i by date from trade
+date      | x
+----------| -----
+2013.05.01| 15271
+2013.05.02| 15025
+..
+q)select cnt:count i,sum size,last price,wprice:size wavg price by 5 xbar time.minute from t
+minute| cnt size price wprice
+------| -----------------------
+09:30 | 44  2456 47.83 47.60555
+09:35 | 27  1469 47.74 47.77138
+..
+```
+
+Join each trade with the most recent quote at the time of trade with an [as-of join](../../ref/aj.md).
+
+```q
+q)t:select time,price from trade where date=last date,sym=`IBM
+q)q:select time,bid,ask from quote where date=last date,sym=`IBM
+q)aj[`time;t;q]
+time         price bid   ask
+------------------------------
+09:30:00.004 47.38 47.12 48.01
+09:30:01.048 47.4  46.91 47.88
+..
+```
+
+To build a segmented database, edit the first lines of `buildhdb.q` to set the database root `dst`, the segments directory `dsp` (a full pathname that exists, is writeable and empty) and the number of segments `dsx`. Then load the script and restart q on the new root.
+
+!!! warning "The example in the cookbook writes about 7GB of data to disk."
+
+
+## Realtime database
+
+kdb+tick captures, stores and analyzes high volumes of data in real time.
+
+:fontawesome-brands-github:
+[KxSystems/kdb-tick](https://github.com/KxSystems/kdb-tick)
+
+A standard setup has
+
+-   a _tickerplant_ that logs incoming data and pushes it to subscribers
+-   a realtime database (RDB) that holds the current day’s data in memory and writes it to the HDB at end of day
+-   an HDB for all data before the current day
+
+Feedhandlers, usually written in a compiled language, convert a data feed to a format suitable for kdb+. Other processes, such as realtime engines, subscribe to the tickerplant, each specifying all data or a selection.
+Allow RAM of at least four times the expected daily data size for the RDB.
+
+```txt
+            feed
+              |
+         tickerplant
+  /     /     |     \     \    \
+rdb   vwap  hlcv   tq    last  show
+ /\   /\     /\    /\     /\
+   ... client applications ...
+```
+
+The demo scripts in :fontawesome-brands-github:[`KxSystems/cookbook/start/tick`](https://github.com/KxSystems/cookbook/tree/master/start/tick) run a tickerplant, an RDB, realtime engines for volume-weighted averages (`vwap`), high/low/close/volume (`hlcv`), trades joined to quotes (`tq`), last entries (`last`) and update counts (`show`), and a feed simulator. Copy `sym.q` (the schema) to `tick/sym.q` in the kdb-tick directory, then in separate terminals:
+
+```bash
+q tick.q -p 5010                # tickerplant
+q tick/r.q -p 5011              # RDB
+q cx.q hlcv -p 5014 -t 1000     # realtime engines; also last, tq, vwap, show
+q feed.q localhost:5010 -t 500  # feed simulator
+```
+
+In the RDB, `trade` grows as data arrives. In the `vwap` engine, `price` holds price×size, which updates more cheaply than storing prices and sizes; divide to get the weighted average.
+
+```q
+q)select sym,price%size,size from vwap
+sym  price    size
+--------------------
+AAPL 95.02686 706049
+AMD  28.54816 700441
+..
+```
+
+By default the tickerplant publishes immediately and writes no log. Give it a schema name and a destination directory to log, and `-t` to publish in batches, and give the RDB the tickerplant and HDB addresses to reload at end of day.
+
+```bash
+q tick.q sym ./hdb -t 1000 -p 5010
+q tick/r.q :5010 :5012 -p 5011
+```
+
+Processes communicate by [IPC](#clientserver): the tickerplant sends new data to subscribers by calling their `upd` function with the table name and new data. In the `last` engine:
+
+```q
+upd:{[t;x].[t;();,;select by sym from x]}
+```
+
+:fontawesome-regular-map:
+[Streaming architecture](../../architecture/index.md)
 
 
 ## :fontawesome-solid-code: Development

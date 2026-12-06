@@ -30,7 +30,7 @@ Some of the possible factors are:
 This paper examines the first four of these. All tests were performed on 64-bit Linux with eight CPUs, using kdb+ version 3.1 (2014.02.08).
 
 :fontawesome-regular-hand-point-right:
-Starting kdb+: [Tick](../learn/startingkdb/tick.md)
+Starting kdb+: [Tick](../learn/tour/index.md#realtime-database)
 
 !!! note "Your mileage will vary"
 

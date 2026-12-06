@@ -12,3 +12,9 @@ about/sitenews              about/thissite
 about/search                about/thissite
 about/sg                    https://github.com/KxSystems/docs
 about/kxtechnology          about/archive
+learn/startingkdb/index     learn/tour/index
+learn/startingkdb/language  learn/tour/index
+learn/startingkdb/ipc       learn/tour/index#clientserver
+learn/startingkdb/tables    learn/tour/tables
+learn/startingkdb/hdb       learn/tour/index#historical-database
+learn/startingkdb/tick      learn/tour/index#realtime-database
