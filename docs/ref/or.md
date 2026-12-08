@@ -27,7 +27,7 @@ q)"sat" or "cow"
 
 `or` is a [multithreaded primitive](../kb/mt-primitives.md).
 
-:fontawesome-solid-book:
-[Greater](greater.md)
+----
 
-
+[Greater](greater.md),
+[`and`](lesser.md)

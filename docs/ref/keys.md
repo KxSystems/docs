@@ -1,38 +1,34 @@
 ---
 title: keys, xkey – Reference – kdb+ and q documentation
 description: keys and xkey are q keywords that get or set the key columns of a table.
-author: Stephen taylor
-keyword: kdb+, key, key columns, keyed table, q
+author: Stephen Taylor
+keywords: kdb+, key, key columns, keyed table, q
 ---
 # `keys`, `xkey`
 
-_Get or set key column/s of a table_
-
-
-
+_Get or set key columns of a table_
 
 ## `keys`
 
-_Key column/s of a table_
+_Key columns of a table_
 
 ```syntax
 keys x    keys[x]
 ```
 
-Where `x` is a table (by value or reference), returns as a symbol vector the primary key column/s of `x` – empty if none.
+Where `x` is a table (by value or reference), returns the primary key columns of `x` as a symbol vector, which is empty if there are none.
 
 ```q
-q)\l trade.q        / no keys
-q)keys trade
+q)trade:([]time:09:30:00.000 09:31:00.000;sym:`a`b;price:10.75 11.5;size:100 200)
+q)keys trade         / no keys
 `symbol$()
 q)keys`trade
 `symbol$()
-q)`sym xkey`trade   / define a key
+q)`sym xkey`trade    / define a key
+`trade
 q)keys`trade
 ,`sym
 ```
-
-
 
 ## `xkey`
 
@@ -44,25 +40,38 @@ x xkey y    xkey[x;y]
 
 Where symbol atom or vector `x` lists columns in table `y`, which is passed by
 
--   value, returns
--   reference, updates
+- value, returns
+- [reference](../basics/glossary.md#reference-pass-by), updates
 
 `y` with `x` set as the primary keys.
+The key columns move to the front of the table. If `y` is already keyed, its existing key is replaced, and `()` as `x` removes the key.
+Key values do not need to be unique.
 
 ```q
-q)\l trade.q
+q)trade:([]time:09:30:00.000 09:31:00.000;sym:`a`b;price:10.75 11.5;size:100 200)
 q)keys trade
-`symbol$()            / no primary key
+`symbol$()
 q)`sym xkey trade     / return table with primary key sym
 sym| time         price size
 ---| -----------------------
 a  | 09:30:00.000 10.75 100
-q)keys trade         / trade has not changed
+b  | 09:31:00.000 11.5  200
+q)keys trade          / trade has not changed
 `symbol$()
-q)`sym xkey `trade   / pass trade by reference updates the table in place
+q)`sym xkey `trade    / pass trade by reference updates the table in place
 `trade
-q)keys trade         / sym is now primary key of trade
+q)keys trade          / sym is now primary key of trade
 ,`sym
+q)`time xkey trade    / replace the key
+time        | sym price size
+------------| --------------
+09:30:00.000| a   10.75 100
+09:31:00.000| b   11.5  200
+q)() xkey trade       / remove the key
+sym time         price size
+---------------------------
+a   09:30:00.000 10.75 100
+b   09:31:00.000 11.5  200
 ```
 
 ---

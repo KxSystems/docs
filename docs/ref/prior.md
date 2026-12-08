@@ -6,7 +6,7 @@ date: March 2019
 ---
 # `prior`
 
-
+_Wrapper for the Each Prior iterator_
 
 ```syntax
  v2 prior x      prior[v2;x]
@@ -29,13 +29,10 @@ q){x+y%10}prior til 10
 0n 1 2.1 3.2 4.3 5.4 6.5 7.6 8.7 9.8
 ```
 
-`prior` is a wrapper for the [Each Prior](maps.md#each-prior) iterator.
+`prior` is a wrapper for the [Each Prior](maps.md#each-prior) iterator, which describes how q determines the first item of the result.
 
-See the [iterator](maps.md#each-prior) for how the first item of the result is determined.
-
-!!! tip "It is good q style to use `prior` rather than the iterator, except where iterators are composed and brevity helps."
+!!! tip "Prefer `prior` to the Each Prior iterator, except where you compose iterators and brevity helps."
 
 ----
-
 
 [Each Prior](maps.md#each-prior)

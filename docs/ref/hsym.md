@@ -6,16 +6,13 @@ date: December 2019
 ---
 # `hsym`
 
-
-
-_Symbol/s to file or process symbol/s_
+_Symbols to file or process symbols_
 
 ```syntax
 hsym x     hsym[x]
 ```
 
-Where `x` is a symbol atom or vector (since V3.1) returns the symbol/s prefixed with a colon if it does begin with one.
-
+Where `x` is a symbol atom or vector (since V3.1), returns the symbols prefixed with a colon, except those that already begin with one.
 
 ```q
 q)hsym`c:/q/test.txt                / file path to file symbol
@@ -27,6 +24,13 @@ q)hsym `host:port`localhost:8001    / hostname to symbolic handle
 
 q)hsym `abc`:def`::ghi
 `:abc`:def`::ghi
+```
+
+`hsym` returns the null symbol unchanged.
+
+```q
+q)hsym `
+`
 ```
 
 ----

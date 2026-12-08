@@ -1,5 +1,5 @@
 ---
-title: log, xlog – logarithms | Reference | kdb+ and q documentation
+title: log, xlog – logarithms | Reference | kdb+ and q documentation
 description: log and xlog are q keywords that return logarithms, either natural or to a specified base.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
@@ -19,8 +19,10 @@ Where `x` is numeric and
 
 - null, returns null
 - 0, returns `-0w`
-- a datetime, returns `x`
-- otherwise, the natural logarithm of `x`
+- negative, returns null
+- otherwise, returns the natural logarithm of `x`
+
+Where `x` is a datetime, `log` is the same as [`ltime`](gtime.md#ltime): it returns `x` converted from UTC to local time.
 
 ```q
 q)log 1
@@ -38,14 +40,14 @@ q)log -2 0n 0 0.1 1 42
 ### Implicit iteration
 
 `log` is an [atomic function](../basics/atomic.md).
-It applies to [dictionaries and tables](../basics/math.md#dictionaries-and-tables)
+It applies to [dictionaries and tables](../basics/math.md#dictionaries-and-tables).
 
 ```q
 q)log(2;3 4)
 0.6931472
 1.098612 1.386294
 
-q)k:`k xkey update k:`abc`def`ghi from t:flip d:`a`b!(10 -21 3;4 5 -6)
+q)kt:`k xkey update k:`abc`def`ghi from t:flip d:`a`b!(10 -21 3;4 5 -6)
 
 q)log d
 a| 2.302585          1.098612
@@ -58,7 +60,7 @@ a        b
          1.609438
 1.098612
 
-q)log k
+q)log kt
 k  | a        b
 ---| -----------------
 abc| 2.302585 1.386294
@@ -72,13 +74,11 @@ The following shows the resulting output (range) type given the input (domain) t
 For the character codes of the datatypes, refer to [Datatypes](../basics/datatypes.md).
 
 ```txt
-domain b g x h i j e f c s p m d z n u v t
-range  f . f f f f f f f . f f f z f f f f
+domain: b g x h i j e f c s p m d z n u v t
+range:  f . f f f f f f f . f f f z f f f f
 ```
 
 Range: `fz`
-
-----
 
 ## `xlog`
 
@@ -88,9 +88,9 @@ _Logarithm_
 x xlog y    xlog[x;y]
 ```
 
-Returns the base-`xf` logarithm of `yf`, where `xf` and `yf` are `x` and `y` cast to floats, i.e. `"f"$(x;y)`.
+Returns the base-`xf` logarithm of `yf`, where `xf` and `yf` are `x` and `y` cast to floats, that is, `"f"$(x;y)`.
 
-Where `yf` is negative or zero, the result is null and negative infinity respectively.
+Where `yf` is negative, the result is null; where `yf` is zero, the result is negative infinity.
 
 ```q
 q)2 xlog 8
@@ -115,7 +115,7 @@ q)"A"xlog"C"
 ### Implicit iteration
 
 `xlog` is an [atomic function](../basics/atomic.md).
-It applies to [dictionaries and tables](../basics/math.md#dictionaries-and-tables)
+It applies to [dictionaries and tables](../basics/math.md#dictionaries-and-tables).
 
 ```q
 q)(2;3 4)xlog(4;5 6)
@@ -133,7 +133,7 @@ a         b
           0.69897
 0.4771213
 
-q)10 xlog k
+q)10 xlog kt
 k  | a         b
 ---| -----------------
 abc| 1         0.60206
@@ -143,7 +143,7 @@ ghi| 0.4771213
 
 ### `xlog` and `xexp`
 
-`xlog` is the inverse of `xexp`, i.e. `y~x xexp x xlog y`.
+`xlog` is the inverse of `xexp`, that is, `y~x xexp x xlog y`.
 
 ```q
 q)2 xexp 2 xlog -1 0 0.125 1 42
@@ -158,24 +158,24 @@ For the character codes of the datatypes, refer to [Datatypes](../basics/datatyp
 ```txt
 xlog | b g x h i j e f c s p m d z n u v t
 ---- | -----------------------------------
-b    | f . f f f f f f f . f f f . f f f f
+b    | f . f f f f f f f . f f f f f f f f
 g    | . . . . . . . . . . . . . . . . . .
-x    | f . f f f f f f f . f f f . f f f f
-h    | f . f f f f f f f . f f f . f f f f
-i    | f . f f f f f f f . f f f . f f f f
-j    | f . f f f f f f f . f f f . f f f f
-e    | f . f f f f f f f . f f f . f f f f
-f    | f . f f f f f f f . f f f . f f f f
-c    | f . f f f f f f f . f f f . f f f f
-s
-p    | f . f f f f f f f . f f f . f f f f
-m    | f . f f f f f f f . f f f . f f f f
-d    | f . f f f f f f f . f f f . f f f f
-z    | . . . . . . . . . . . . . . . . . .
-n    | f . f f f f f f f . f f f . f f f f
-u    | f . f f f f f f f . f f f . f f f f
-v    | f . f f f f f f f . f f f . f f f f
-t    | f . f f f f f f f . f f f . f f f f
+x    | f . f f f f f f f . f f f f f f f f
+h    | f . f f f f f f f . f f f f f f f f
+i    | f . f f f f f f f . f f f f f f f f
+j    | f . f f f f f f f . f f f f f f f f
+e    | f . f f f f f f f . f f f f f f f f
+f    | f . f f f f f f f . f f f f f f f f
+c    | f . f f f f f f f . f f f f f f f f
+s    | . . . . . . . . . . . . . . . . . .
+p    | f . f f f f f f f . f f f f f f f f
+m    | f . f f f f f f f . f f f f f f f f
+d    | f . f f f f f f f . f f f f f f f f
+z    | f . f f f f f f f . f f f f f f f f
+n    | f . f f f f f f f . f f f f f f f f
+u    | f . f f f f f f f . f f f f f f f f
+v    | f . f f f f f f f . f f f f f f f f
+t    | f . f f f f f f f . f f f f f f f f
 ```
 
 Range: `f`

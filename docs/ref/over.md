@@ -6,16 +6,12 @@ date: March 2019
 ---
 # `over`, `scan`
 
+_Wrappers for the Over and Scan iterators_
 
+The keywords `over` and `scan` are wrappers for the accumulating iterators, [Over and Scan](accumulators.md).
+Prefer `over` and `scan` with unary and binary values.
 
-
-The keywords `over` and `scan` are covers for the accumulating iterators, [Over and Scan](accumulators.md).
-It is good style to use `over` and `scan` with unary and binary values.
-
-Just as with Over and Scan, `over` and `scan` share the same syntax and perform the same computation; but while `scan` returns the result of each evaluation, `over` returns only the last.
-
-See the [Accumulators](accumulators.md) for a more detailed discussion.
-
+Like Over and Scan, `over` and `scan` share the same syntax and perform the same computation. `scan` returns the result of each evaluation; `over` returns only the last.
 
 ## Converge
 
@@ -31,8 +27,8 @@ Where
 
 applies the value progressively to `x`, then to `v1[x]` (or `vv[x]`), and so on, until the result matches (within [comparison tolerance](../basics/precision.md#comparison-tolerance)) either
 
--   the previous result; or
--   `x`.
+- the previous result, or
+- `x`
 
 ```q
 q)n:("the ";("quick ";"brown ";("fox ";"jumps ";"over ");"the ");("lazy ";"dog."))
@@ -44,10 +40,7 @@ q){x*x} scan .01
 0.01 0.0001 1e-08 1e-16 1e-32 1e-64 1e-128 1e-256 0
 ```
 
-See the [Accumulators](accumulators.md) for more detail,
-and for the related forms Do and While.
-
-
+For more detail, and for the related forms Do and While, see [Accumulators](accumulators.md).
 
 ## MapReduce, Fold
 
@@ -66,16 +59,13 @@ q)(*) over 1 2 3 4 5
 120
 ```
 
-See the [Accumulators](accumulators.md) for a more detailed discussion.
-
-
 ## Keywords
 
-Q has keywords for common projections of `scan` and `over`.
+Several q keywords are common projections of `scan` and `over`.
 For example, `sums` is `scan[+;]` and `prd` is `over[*;]`.
 
-Efficiency and good q style prefers these keywords;
-i.e. `prd` rather than `over[*;]` or `*/`.
+For efficiency and good q style, prefer these keywords;
+for example, use `prd` rather than `over[*;]` or `*/`.
 
 ```txt
 keyword  equivalents
@@ -92,7 +82,6 @@ raze     over[,;]     ,/  Join Over
 sum      over[+;]     +/  Add Over
 sums     scan[+;]     +\  Add Scan
 ```
-
 
 ----
 

@@ -16,7 +16,7 @@ max x    max[x]
 Where `x` is a non-symbol sortable list, returns the maximum of its items.
 The maximum of an atom is itself.
 
-Nulls are ignored, except that if the items of `x` are all nulls, the result is negative infinity.
+`max` ignores nulls. If all items of `x` are null, or `x` is empty, the result is negative infinity.
 
 ```q
 q)max 2 5 7 1 3
@@ -27,7 +27,12 @@ q)max 0N 5 0N 1 3                  / nulls are ignored
 5
 q)max 0N 0N                        / negative infinity if all null
 -0W
+q)t:([]sym:`a`b`a;price:10 20 30)
 q)select max price by sym from t   / use in a select statement
+sym| price
+---| -----
+a  | 30
+b  | 20
 ```
 
 `max` is an aggregate function. It is equivalent to `|/`.
@@ -77,7 +82,7 @@ x mmax y    mmax[x;y]
 
 Where
 
-- `x` is a positive int atom
+- `x` is a positive integer atom
 - `y` is a non-symbol sortable list
 
 returns the `x`-item moving maximums of `y`, with nulls after the first replaced by the preceding maximum. The first `x` items of the result are the maximums of the items so far, and thereafter the result is the moving maximum.
@@ -85,26 +90,24 @@ returns the `x`-item moving maximums of `y`, with nulls after the first replaced
 ```q
 q)3 mmax 2 7 1 3 5 2 8
 2 7 7 7 5 5 8
-q)3 mmax 0N -3 -2 0N 1 0  / initial null returns negative infinity
--0W -3 -2 -2 1 1          / remaining nulls replaced by preceding max
+q)/ initial null returns negative infinity; remaining nulls replaced by preceding max
+q)3 mmax 0N -3 -2 0N 1 0
+-0W -3 -2 -2 1 1
 ```
 
 `mmax` is a uniform function.
 
-### Domain and range
-
-The following table shows the result type for each combination of the type of `x` (rows) and the type of `y` (columns).
-For the character codes of the datatypes, refer to [Datatypes](../basics/datatypes.md).
+Domain and range, with the type of `x` in rows and the type of `y` in columns:
 
 ```txt
     b g x h i j e f c s p m d z n u v t
 ----------------------------------------
 b | b g x h i j e f c s p m d z n u v t
 g | . . . . . . . . . . . . . . . . . .
-x | b g x h i j e f c s p m d z n u v t
-h | b g x h i j e f c s p m d z n u v t
-i | b g x h i j e f c s p m d z n u v t
-j | b g x h i j e f c s p m d z n u v t
+x | b g x h i j e f c . p m d z n u v t
+h | b g x h i j e f c . p m d z n u v t
+i | b g x h i j e f c . p m d z n u v t
+j | b g x h i j e f c . p m d z n u v t
 e | . . . . . . . . . . . . . . . . . .
 f | . . . . . . . . . . . . . . . . . .
 c | . . . . . . . . . . . . . . . . . .
@@ -162,12 +165,14 @@ ghi| 21 6
 
 ## Aggregating nulls
 
-`avg`, `min`, `max` and `sum` are special: they ignore nulls, in order to be similar to SQL92.
-But for nested `x` these functions preserve the nulls.
+`avg`, `min`, `max`, and `sum` are special: they ignore nulls, to be consistent with SQL-92.
+But for nested `x`, these functions combine the items item by item, so nulls are not ignored. Because null is less than any other value, `max` skips a null, but `min` returns it.
 
 ```q
 q)max (1 2;0N 4)
 1 4
+q)min (1 2;0N 4)
+0N 2
 ```
 
 ----

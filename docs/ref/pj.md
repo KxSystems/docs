@@ -1,13 +1,9 @@
 ---
 title: pj – plus join | Reference | kdb+ and q documentation
 description: pj is a q keyword that performs a plus join.
-keywords: join, kdb+, pj,plus join, q
+keywords: join, kdb+, pj, plus join, q
 ---
 # `pj`
-
-
-
-
 
 _Plus join_
 
@@ -17,18 +13,19 @@ x pj y     pj[x;y]
 
 Where
 
--   `x` and `y` are tables. Since 4.1t 2023.08.04 if `x` is the name of a table, it is updated in place.
--   `y` is keyed
--   the key column/s of `y` are columns of `x`
+- `x` and `y` are tables
+- `y` is keyed
+- the key columns of `y` are columns of `x`
 
 returns `x` and `y` joined on the key columns of `y`.
+Since 4.1t 2023.08.04, if `x` is a table name given as a symbol, `pj` updates that table in place.
 
-`pj` adds matching records in `y` to those in `x`, by adding common columns, other than the key columns. These common columns must be of appropriate types for addition.
+`pj` adds matching records in `y` to those in `x` by adding the values of their common non-key columns. The common columns must have types that support addition.
 
 For each record in `x`:
 
--   if there is a matching record in `y` it is added to the `x` record.
--   if there is no matching record in `y`, common columns are left unchanged, and new columns are zero.
+- if `y` has a matching record, `pj` adds it to the `x` record
+- if `y` has no matching record, `pj` leaves the common columns unchanged and sets new columns to zero
 
 ```q
 q)show x:([]a:1 2 3;b:`x`y`z;c:10 20 30)
@@ -52,7 +49,7 @@ a b c  d
 3 z 32 20
 ```
 
-In the example above, `pj` is equivalent to `` x+0^y[`a`b#x] `` (compute the value of `y` on `a` and `b` columns of `x`, fill the result with zeros and add to `x`).
+In the preceding example, `pj` is equivalent to `` x+0^y[`a`b#x] ``: compute the value of `y` on the `a` and `b` columns of `x`, fill the result with zeros, and add it to `x`.
 
 ---
 

@@ -6,10 +6,7 @@ keywords: condition, control, evaluate, kdb+, q
 ---
 # `if`
 
-
-
-
-_Evaluate expression/s under some condition_
+_Evaluate expressions under some condition_
 
 ```syntax
 if[test;e1;e2;e3;…;en]
@@ -17,10 +14,10 @@ if[test;e1;e2;e3;…;en]
 
 Control construct. Where
 
--   `test` is an expression that evaluates to an atom of integral type
--   `e1`, `e2`, … `en` are expressions
+- `test` is an expression that evaluates to an atom of integral type, typically a boolean
+- `e1`, `e2`, … `en` are expressions
 
-unless `test` evaluates to zero, the expressions `e1` to `en` are evaluated, in order.
+unless `test` evaluates to zero, q evaluates the expressions `e1` to `en` in order.
 
 The result of `if` is always the [generic null](identity.md#null).
 
@@ -34,9 +31,17 @@ q)r
 "true"
 ```
 
-!!! warning "`if` is not a function but a control construct. It cannot be iterated or projected."
+A null integer is not zero, so it counts as true.
 
-`if` is often preferred to [Cond](cond.md) when a test guards a side effect, such as amending a global.
+```q
+q)if[0N;r:"null"]
+q)r
+"null"
+```
+
+!!! warning "`if` is not a function but a control construct. You cannot iterate or project it."
+
+Prefer `if` to [Cond](cond.md) when a test guards a side effect, such as amending a global variable.
 
 A common use is to catch special or invalid arguments to a function.
 
@@ -47,7 +52,6 @@ foo:{[x;y]
   ..
   }
 ```
-
 
 ## Name scope
 

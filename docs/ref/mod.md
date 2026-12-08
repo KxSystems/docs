@@ -13,6 +13,7 @@ x mod y    mod[x;y]
 ```
 
 Where `x` and `y` are numeric, returns the remainder of `x%y`.
+The result has the same sign as `y`.
 
 ```q
 q)-3 -2 -1 0 1 2 3 4 mod 3
@@ -41,6 +42,8 @@ q)(10;20 30)mod(7 13;-12)
 It applies to [dictionaries and keyed tables](../basics/math.md#dictionaries-and-tables).
 
 ```q
+q)kt:`k xkey update k:`abc`def`ghi from t:flip d:`a`b!(10 -21 3;4 5 -6)
+
 q)d mod 5
 a| 0 4 3
 b| 4 0 4
@@ -49,7 +52,7 @@ q)5 mod d
 a| 5 -16 2
 b| 1 0   -1
 
-q)k mod 5
+q)kt mod 5
 k  | a b
 ---| ---
 abc| 0 4

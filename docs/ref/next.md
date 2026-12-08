@@ -7,7 +7,7 @@ author: KX Systems, Inc., a subsidiary of KX Software Limited
 
 _Immediate or near neighbors_
 
-<style>.epigraph{float: right; font-size: .985`; margin-left: 2em;}</style>
+<style>.epigraph{float: right; font-size: .985em; margin-left: 2em;}</style>
 
 What if just under this layer of life you could<br>
 find the old one, moving forward just the same,<br>
@@ -15,20 +15,18 @@ and just above, what’s yet to come<br>
 — Emily Berry, _Unexhausted Time_
 {: .epigraph}
 
-
-
-
 ## `next`
 
-_Next item/s in a list_
+_Next items in a list_
 
 ```syntax
 next x      next[x]
 ```
 
-Where `x` is a list, for each item in `x`, returns the next item. 
+Where `x` is a list or table, for each item in `x`, returns the next item.
 
-For the last item, it returns a null if the list is a vector, otherwise an empty list `()`.
+For the last item, `next` returns a null if `x` is a vector; otherwise, it returns an empty list.
+For a table, the last row is null.
 
 ```q
 q)next 2 3 5 7 11
@@ -42,24 +40,30 @@ q)next (1 2;"abc";`ibm)
 Duration of a quote:
 
 ```q
-q)update (next time)-time by sym from quote
+q)quote:([]sym:`a`b`a`b;time:09:30:00 09:30:01 09:30:03 09:30:07)
+q)update dur:(next time)-time by sym from quote
+sym time     dur
+---------------------
+a   09:30:00 00:00:03
+b   09:30:01 00:00:06
+a   09:30:03
+b   09:30:07
 ```
 
 `next` is a uniform function.
 
-
-
 ## `prev`
 
-_Immediately preceding item/s in a list_
+_Immediately preceding items in a list_
 
 ```syntax
 prev x     prev[x]
 ```
 
-Where `x` is a list, for each item, returns the previous item. 
+Where `x` is a list or table, for each item, returns the previous item.
 
-For the first item, it returns a null if the list is vector, otherwise an empty list `()`.
+For the first item, `prev` returns a null if `x` is a vector; otherwise, it returns an empty list.
+For a table, the first row is null.
 
 ```q
 q)prev 2 3 5 7 11
@@ -73,11 +77,16 @@ q)prev (1 2;"abc";`ibm)
 Shift the times in a table:
 
 ```q
-q)update time:prev time by sym from t
+q)update time:prev time by sym from quote
+sym time
+------------
+a
+b
+a   09:30:00
+b   09:30:01
 ```
 
 `prev` is a uniform function.
-
 
 ## `xprev`
 
@@ -87,13 +96,13 @@ _Nearby items in a list_
 x xprev y     xprev[x;y]
 ```
 
-Where `x` is a long atom and `y` is a list, returns for each item of `y` the item `x` indices before it. 
+Where `x` is a long atom and `y` is a list, returns, for each item of `y`, the item `x` positions before it.
 
-The first `x` items of the result are null, empty or blank as appropriate.
+The first `x` items of the result are null, empty, or blank as appropriate.
 
 !!! tip "There is no `xnext` function."
 
-    Fortunately `xprev` with a negative number on the left can achieve this.
+    Use `xprev` with a negative left argument instead.
 
 ```q
 q)2 xprev 2 7 5 3 11
@@ -104,9 +113,7 @@ q)1 xprev "abcde"
 " abcd"
 ```
 
-
-`xprev` is a right-uniform function.
-
+`xprev` is a [right-uniform](../basics/glossary.md#right-uniform) function.
 
 ----
 

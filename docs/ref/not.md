@@ -6,17 +6,15 @@ keywords: false, kdb+, logic, not, q, true
 ---
 # `not`
 
-
-
 _Not zero_
 
 ```syntax
 not x    not[x]
 ```
 
-Returns `0b` where `x` **not** equal to zero, and `1b` otherwise.
+Returns `1b` where `x` is equal to zero, and `0b` otherwise.
 
-Applies to all data types except symbol, and to items of lists, dictionary values and table columns, referring to the underlying data value.
+`not` applies to all datatypes except symbol and GUID, and to items of lists, dictionary values, and table columns. It tests the underlying data value.
 
 Nulls and infinities never equal zero.
 
@@ -44,13 +42,13 @@ q)not (0W;-0w;0N)
 000b
 ```
 
-An atomic function. 
+`not` is an atomic function.
 
 `not` is a [multithreaded primitive](../kb/mt-primitives.md).
 
 ---
 
-[`neg`](neg.md) 
+[`neg`](neg.md)
 <br>
 
 [Logic](../basics/by-topic.md#logic)
