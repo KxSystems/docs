@@ -22,8 +22,6 @@ Where `x` is numeric and
 - negative, returns null
 - otherwise, returns the natural logarithm of `x`
 
-Where `x` is a datetime, `log` is the same as [`ltime`](gtime.md#ltime): it returns `x` converted from UTC to local time.
-
 ```q
 q)log 1
 0f

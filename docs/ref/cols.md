@@ -19,7 +19,7 @@ Where `x` is a
 
 - table
 - the name of a table as a symbol atom
-- a filesymbol for a splayed table
+- a file symbol for a splayed table
 
 returns its column names as a symbol vector.
 

@@ -16,7 +16,7 @@ x mmu y    mmu[x;y]
 x$y        $[x;y]
 ```
 
-Where `x` and `y` are both float vectors or matrixes, returns their matrix or dot product.
+Where `x` and `y` are both float vectors or matrices, returns their matrix or dot product.
 
 `count y` must match one of the following:
 

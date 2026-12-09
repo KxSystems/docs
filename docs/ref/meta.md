@@ -14,7 +14,7 @@ meta x    meta[x]
 Where `x` is a
 
 - table in memory or memory mapped (by value or reference)
-- filesymbol for a splayed table
+- file symbol for a splayed table
 
 returns a table keyed by column name, with columns:
 
@@ -88,7 +88,7 @@ vr  | F
 
 !!! warning "`meta` examines only the first item in each column"
 
-    As a result, `meta` can't tell you whether you can [splay](../kb/splayed-tables.md) a table in memory.
+    As a result, `meta` reports a column of mixed lists by the type of its first item. [Splaying](../kb/splayed-tables.md) such a table works regardless.
 
     ```q
     q)meta ([]a:(1 2;`a`b))

@@ -17,9 +17,9 @@ load x     load[x]
 
 Where `x` is
 
-- a symbol atom or vector matching the names of datafiles (with no extension) in the current directory, reads the datafiles and assigns the values to global variables of the same names, which it returns
-- a file symbol atom or vector for datafiles (with no extension), reads the datafiles and assigns the values to global variables of the same names, which it returns
-- a file symbol for a directory, creates a global dictionary of the same name and within that dictionary recurses on any datafiles the directory contains
+- a symbol atom or vector matching the names of data files (with no extension) in the current directory, reads the data files and assigns the values to global variables of the same names, which it returns
+- a file symbol atom or vector for data files (with no extension), reads the data files and assigns the values to global variables of the same names, which it returns
+- a file symbol for a directory, creates a global dictionary of the same name and within that dictionary recurses on any data files the directory contains
 
 !!! note "Binary data only"
 
@@ -46,7 +46,7 @@ x y
 3 30
 ```
 
-Load a directory of datafiles into a dictionary:
+Load a directory of data files into a dictionary:
 
 ```q
 q)s:([s:`s1`s2]name:`smith`jones)

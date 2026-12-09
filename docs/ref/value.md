@@ -34,7 +34,7 @@ operator             internal code
 view                 [list of metadata](#view)
 lambda               [structure](#lambda)
 
-file symbol          [content of datafile](#get)
+file symbol          [content of data file](#get)
 </div>
 
 Examples:

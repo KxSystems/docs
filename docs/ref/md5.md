@@ -11,7 +11,7 @@ _Message Digest hash_
 md5 x    md5[x]
 ```
 
-Where `x` is a string (a char vector), returns its [MD5 (Message-Digest algorithm 5)](https://en.wikipedia.org/wiki/MD5) hash as a bytestream.
+Where `x` is a string (a char vector), returns its [MD5 (Message-Digest algorithm 5)](https://en.wikipedia.org/wiki/MD5) hash as a byte list.
 
 ```q
 q)md5 "this is a not so secret message"

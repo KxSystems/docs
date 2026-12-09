@@ -16,7 +16,7 @@ x lsq y     lsq[x;y]
 
 Where:
 
-- `x` and `y` are float matrixes with the same number of columns
+- `x` and `y` are float matrices with the same number of columns
 - the number of rows of `y` does not exceed the number of columns
 - the rows of `y` are linearly independent
 
@@ -58,9 +58,9 @@ q)all raze null a lsq (1 2 3 4f;2 4 6 8f)
 1b
 ```
 
-!!! warning "Use float matrixes"
+!!! warning "Use float matrices"
 
-    `lsq` is the same primitive as [`!` Dict](dict.md). With matrixes of other types, it returns a dictionary rather than a least-squares solution.
+    `lsq` is the same primitive as [`!` Dict](dict.md). With matrices of other types, it returns a dictionary rather than a least-squares solution.
 
     ```q
     q)type a lsq 3 4#2 7 -2 5 5 3 6 1 -2 5 2 7

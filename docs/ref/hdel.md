@@ -38,7 +38,7 @@ q)hdel`:mydir
        ^
 ```
 
-To delete a directory and its contents, list its contents recursively with [`.z.s`](dotz.md#zs-self) and delete them in descending order, so that each directory is deleted after its contents:
+To delete a directory and its contents, list its contents recursively and delete them in descending order, so that each directory is deleted after its contents:
 
 ```q
 q)/ dir gets recursive directory listing
