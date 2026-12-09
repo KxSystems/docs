@@ -37,23 +37,22 @@ q)differ (7;`a;`a;09:34)
     Combine with [Cut (`_`)](cut.md) to split a table with multiple dates into a list of tables with distinct dates.
 
     ```q
-    q)d:2009.10.01+asc 100?30
-    q)s:100?`IBM`MSFT`CSCO
-    q)t:([]date:d;sym:s;price:100?100f;size:100?1000)
-    q)i:where differ t[`date]    / indices where dates differ
+    q)t:([]date:2009.10.01 2009.10.01 2009.10.02 2009.10.02 2009.10.02;sym:`IBM`CSCO`MSFT`CSCO`IBM;price:37.95 52.91 18.90 12.75 33.10;size:710 594 26 760 300)
+    q)i:where differ t`date      / indices where dates differ
+    q)i
+    0 2
     q)tlist:i _ t                / list of tables with one date per table
     q)tlist 0
-    date       sym  price    size
-    -----------------------------
-    2009.10.01 IBM  37.95179 710
-    2009.10.01 CSCO 52.908   594
-    2009.10.01 MSFT 32.87258 250
-    2009.10.01 CSCO 75.15704 592
+    date       sym  price size
+    --------------------------
+    2009.10.01 IBM  37.95 710
+    2009.10.01 CSCO 52.91 594
     q)tlist 1
-    date       sym  price   size
-    ----------------------------
-    2009.10.02 MSFT 18.9035 26
-    2009.10.02 CSCO 12.7531 760
+    date       sym  price size
+    --------------------------
+    2009.10.02 MSFT 18.9  26
+    2009.10.02 CSCO 12.75 760
+    2009.10.02 IBM  33.1  300
     ```
 
 ```txt
@@ -65,8 +64,8 @@ range:  B B B B B B B B B B B B B B B B B B
 
 ??? warning "Binary use deprecated"
 
-    As of V3.6 the keyword is [variadic](../basics/variadic.md). 
-    Binary application is deprecated and may disappear in future versions.
+    As of V3.6 the keyword is [variadic](../basics/variadic.md).
+    Binary application is deprecated and might disappear in future versions.
     The keyword cannot be applied infix. 
 
     For a binary version, use Match Each Prior: `~:'`.

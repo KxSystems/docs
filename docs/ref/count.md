@@ -1,6 +1,6 @@
 ---
 title: Count the items of a list or dictionary | Reference | kdb+ and q documentation
-description: count and mcount are q keywords count returns the number of items in a list. mcount returns a moving count of the non-null items of a list. 
+description: count and mcount are q keywords. count returns the number of items in a list. mcount returns a moving count of the non-null items of a list. 
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
 # `count`, `mcount`
@@ -73,16 +73,18 @@ x mcount y     mcount[x;y]
 
 Where
 
-- `x` is a positive int atom
-- `y` is a numeric list
+- `x` is a positive integer atom
+- `y` is a list
 
-returns the `x`-item moving counts of the non-null items of `y`. The first `x` items of the result are the counts so far, and thereafter the result is the moving count.
+returns the `x`-item moving counts of the non-null items of `y`, as an int vector. The first `x` items of the result are the counts so far, and thereafter the result is the moving count.
 
 ```q
 q)3 mcount 0 1 2 3 4 5
-1 2 3 3 3 3
+1 2 3 3 3 3i
 q)3 mcount 0N 1 2 3 0N 5
-0 1 2 3 2 2
+0 1 2 3 2 2i
+q)2 mcount `a``b
+1 1 1i
 ```
 
 `mcount` is a uniform function.

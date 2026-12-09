@@ -1,22 +1,20 @@
 ---
 title: enlist – make a 1-item list | Reference | kdb+ and q documentation
-description: enlist is a q keyword that makes a 1-list from its arguments.
+description: enlist is a q keyword that makes a list from its arguments.
 author: Stephen taylor
 ---
 # `enlist`
 
 _Make a list_
 
-
-
 ```syntax
 enlist x    enlist[x]    enlist[x;y;z;…]
 ```
 
-Returns a list with its argument/s as items.
+Returns a list with its arguments as items.
 
-The most common use is to make a 1-item list. 
-An atom is not a one-item list:  `enlist` and [`first`](first.md) convert between the two.
+The most common use is to make a 1-item list.
+An atom is not a 1-item list: `enlist` and [`first`](first.md) convert between the two.
 
 ```q
 q)a:10
@@ -34,7 +32,7 @@ q)b~first c
 1b
 ```
 
-The result has as many items as the keyword is applied to.
+The result has one item for each argument.
 
 ```q
 q)show a:enlist[til 5;`ibm`goog;"hello"]
@@ -63,17 +61,17 @@ a b   c
 
 !!! tip "Atoms to lists"
 
-    To ensure all items in a list are themselves lists and not atoms, use `(),`, which leaves lists unchanged. 
+    To ensure all items in a list are themselves lists and not atoms, use `(),`, which leaves lists unchanged.
 
-    For example, `{(),x} each foo` converts any atoms in list `foo` into singleton lists.
+    For example, `{(),x} each foo` converts any atoms in list `foo` into 1-item lists.
 
 !!! tip "Assign a 1-item list"
 
-    While `enlist` returns a 1-item list, if all you need to do is assign it to a name not presently defined, you can exploit the fact that `foo,:` does not require `foo` to be defined.
+    To assign a 1-item list to an undefined name, you can also use `foo,:`, which does not require `foo` to be defined.
 
     ```q
-    q)a:enlist[3]
-    q)b,:3
-    q)a~b
+    q)x1:enlist[3]
+    q)x2,:3
+    q)x1~x2
     1b
     ```

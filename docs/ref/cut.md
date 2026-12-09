@@ -1,14 +1,14 @@
 ---
 title: Cut, cut – Reference – kdb+ and q documentation
-description: Cut is a q operator that cuts a list or table into subarrays. cut is a q keyword that cuts a list or table into a matrix into a specified number of columns. 
+description: Cut is a q operator that cuts a list or table into subarrays. cut is a q keyword that cuts a list or table into a matrix with a specified number of columns. 
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 keywords: cut, kdb+, keyword, operator, q
 ---
 # `_` Cut, `cut`
 
-## _ (cut operator)
+## `_` (Cut operator)
 
-_Cut a list or table into sub-arrays_
+_Cut a list or table into subarrays_
 
 ```syntax
 x _ y     _[x;y]
@@ -56,7 +56,7 @@ a b
     5 6
     ```
 
-`_`(cut) is a [multithreaded primitive](../kb/mt-primitives.md).
+`_` (Cut) is a [multithreaded primitive](../kb/mt-primitives.md).
 
 !!! tip "Avoid confusion with underscores in names: separate the Cut operator with spaces."
 
@@ -71,9 +71,9 @@ x cut y     cut[x;y]
 Where
 
 - `x` is an **integer atom**
-- `y` is a list
+- `y` is a list or table
 
-returns `y` splits into a list of lists, all (except perhaps the last) of count `x`.
+returns `y` split into a list of lists (or tables), all (except perhaps the last) of count `x`.
 
 ```q
 q)4 cut til 10

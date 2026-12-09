@@ -15,8 +15,8 @@ csv
 A synonym for `","` for use in preparing text for CSV files, or reading them.
 
 [Prepare Text](file-text.md#prepare-text),
-[`.h.cd`](doth.md#hcd-csv-from-data) (csv from data),
-[`.h.td`](doth.md#htd-tsv-from-data) (tsv from data)
+[`.h.cd`](doth.md#hcd-csv-from-data) (CSV from data),
+[`.h.td`](doth.md#htd-tsv-from-data) (TSV from data)
 <br>
 
 [File system](../basics/files.md)

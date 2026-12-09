@@ -25,7 +25,7 @@ returns the values of the remaining columns from the last row in `t` for which
 If no items match the criteria, either because there are no rows that match in the first `n-1` columns, or because the last value is smaller than the last value in the first such row, a dictionary of nulls is returned.
 
 ```q
-q)show t:([] time:6#09:00+10*til 3; sym:raze flip 3 2#`AAPL`GOOG; px:6?100f; vol:6?100)
+q)show t:([] time:6#09:00+10*til 3; sym:raze flip 3 2#`AAPL`GOOG; px:81.77547 75.20102 10.86824 95.98964 3.668341 64.30982; vol:36 12 97 92 99 45)
 time  sym  px       vol
 -----------------------
 09:00 AAPL 81.77547 36

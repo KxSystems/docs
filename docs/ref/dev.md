@@ -16,7 +16,7 @@ dev x     dev[x]
 ```
 
 Where `x` is a numeric list, returns its [standard deviation](https://en.wikipedia.org/wiki/Standard_deviation "Wikipedia") (the square root of the variance).
-Applies to all numeric data types.
+Applies to all numeric data types. Nulls are ignored.
 
 ```q
 q)dev 10 343 232 55
@@ -59,10 +59,10 @@ x mdev y     mdev[x;y]
 
 Where
 
-- `x` is a positive int atom
+- `x` is a positive integer atom
 - `y` is a numeric list
 
-returns the floating-point `x`-item moving deviations of `y`, with any nulls replaced by zero. The first `x` items of the result are the deviations of the terms so far, and thereafter the result is the moving deviation. If the first item of `y` is null, the first item of the result is also null.
+returns the floating-point `x`-item moving deviations of `y`, ignoring nulls. The first `x` items of the result are the deviations of the terms so far, and thereafter the result is the moving deviation. If the first item of `y` is null, the first item of the result is also null.
 
 ```q
 q)2 mdev 1 2 3 5 7 10
@@ -71,8 +71,10 @@ q)5 mdev 1 2 3 5 7 10
 0 0.5 0.8164966 1.47902 2.154066 2.87054
 q)5 mdev 0N 2 0N 5 7 0N      / the first item is null
 0n 0 0 1.5 2.054805 2.054805
+q)2 mdev 1 0N 3              / nulls are ignored, not treated as zero
+0 0 0f
 
-q)t
+q)show t:([]b:1 2 3;c:45 46 47)
 b c
 ----
 1 45
@@ -161,7 +163,7 @@ q)sdev 10 343 232 55
 155.1322
 ```
 
-`sdev` is an aggregate function, equivalent to `{sqrt var[x]*count[x]%-1+count x}`.
+`sdev` is an aggregate function, equivalent to `{sqrt svar x}`.
 
 ```txt
 domain: B G X H I J E F C S P M D Z N U V T

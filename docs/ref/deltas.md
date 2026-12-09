@@ -28,7 +28,7 @@ time                          sym  price diff
 2020.01.01D09:00:00.000005000 GOOG 53    1
 ```
 
-Use with [`signum`](signum.md) to count the number of up/down/same ticks:
+Use with [`signum`](signum.md) to count the number of up, down, and unchanged ticks:
 
 ```q
 q)/ The sign of the price movements
@@ -92,7 +92,6 @@ q)deltas0 2000 2005 2007 2012 2020
 
 ----
 
-[`deltas`](deltas.md),
 [`differ`](differ.md),
 [Each Prior](maps.md#each-prior),
 [`ratios`](ratios.md)

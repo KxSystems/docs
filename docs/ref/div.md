@@ -26,7 +26,7 @@ q)-7 7 div/:\:-2.5 -2 2 2.5
 -3 -4 3  2
 ```
 
-Except for char, byte, short, and real, preserves the type of the first argument.
+`div` preserves the type of the first argument, except for char, byte, short, and real.
 
 ```q
 q)7f div 2
@@ -79,7 +79,7 @@ ghi| 0  -2
 
 ## Domain and range
 
-The following table shows the result type for each combination of the type of `x` (rows) and the type of `y` (columns).
+The following shows the resulting output type given the input type of `x` and `y`.
 For the character codes of the datatypes, refer to [Datatypes](../basics/datatypes.md).
 
 ```txt
@@ -105,11 +105,11 @@ v| v . v v v v v v v . v v v v v v v v
 t| t . t t t t t t t . t t t t t t t t
 ```
 
-The possible range of output types are `dfijmnptuvz`.
+The possible output types are `dfijmnptuvz`.
 
 ----
 
-[`%` Divide](divide.md), [`div`](div.md), [`reciprocal`](reciprocal.md)
+[`%` Divide](divide.md), [`mod`](mod.md), [`reciprocal`](reciprocal.md)
 <br>
 
 [Mathematics](../basics/math.md)

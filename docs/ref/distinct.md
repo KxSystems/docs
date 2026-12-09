@@ -29,7 +29,7 @@ a b c
 2 3 b
 ```
 
-It does not use [comparison tolerance](../basics/precision.md)
+It does not use [comparison tolerance](../basics/precision.md):
 
 ```q
 q)\P 14

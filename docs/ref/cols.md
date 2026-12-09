@@ -21,14 +21,20 @@ Where `x` is a
 - the name of a table as a symbol atom
 - a file symbol for a splayed table
 
-returns its column names as a symbol vector.
+returns its column names as a symbol vector. For a keyed table, the key columns are included.
 
 ```q
-q)\l trade.q
+q)trade:([]time:09:30:00.000 09:31:00.000;sym:`IBM`MSFT;price:101.5 52.25;size:100 200)
 q)cols trade            /value
- `time`sym`price`size
+`time`sym`price`size
 q)cols`trade            /reference
- `time`sym`price`size
+`time`sym`price`size
+q)`:db/trade/ set .Q.en[`:db] trade
+`:db/trade/
+q)cols `:db/trade       /splayed table on disk
+`time`sym`price`size
+q)cols ([k:1 2]v:3 4)   /keyed table
+`k`v
 ```
 
 ## `xcol`
@@ -60,7 +66,8 @@ A b C
 5 8 i
 q)([q:`r]) xcol t              / nonexistent column names in key x signal a length error
 'length
-  [0]  ([q:`r]) xcol t
+  [0]  ([q:`r]) xcol t              / nonexistent column names in key x signal a length error
+                ^
 ```
 
 _Q for Mortals_
@@ -79,7 +86,7 @@ Where
 - `y` is a simple table passed by value
 - `x` is a symbol vector of some or all of `y`’s column names (can also be an atom)
 
-returns `y` with `x` as its first column/s.
+returns `y` with `x` as its first columns (or keys).
 
 ```q
 q)t:([]a:3 4 5; b:6 7 8; c:`z`u`i)

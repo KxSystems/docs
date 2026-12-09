@@ -22,16 +22,18 @@ Where
 - column `c`<sub>`n`</sub> is of a sortable type (typically time)
 
 returns a table with records from the left-join of `t1` and `t2`.
-In the join, columns `c`<sub>`0`</sub>`...c`<sub>`n-1`</sub> are matched for equality, and the last value of `c`<sub>`n`</sub> (most recent time) is taken.
+In the join, columns `c`<sub>`1`</sub>`...c`<sub>`n-1`</sub> are matched for equality, and the last value of `c`<sub>`n`</sub> (most recent time) is taken.
 For each record in `t1`, the result has one record with the items in `t1`, and
 
 - if there are matching records in `t2`, the items of the last (in row order) matching record are appended to those of `t1`;
 - otherwise the remaining columns are null.
 
+`t2` must be sorted by `c`<sub>`n`</sub> within `c`<sub>`1`</sub>`...c`<sub>`n-1`</sub> (typically by time within sym). Otherwise, the last matching record in row order might not be the most recent one.
+
 ```q
 q)t:([]time:10:01:01 10:01:03 10:01:04;sym:`msft`ibm`ge;qty:100 200 150)
 q)t
-time       sym  qty
+time     sym  qty
 -----------------
 10:01:01 msft 100
 10:01:03 ibm  200
@@ -47,7 +49,7 @@ time     sym  px
 10:01:02 ibm  98 
 
 q)aj[`sym`time;t;q]
-time       sym  qty px
+time     sym  qty px
 ---------------------
 10:01:01 msft 100 101
 10:01:03 ibm  200 98
@@ -83,7 +85,7 @@ q)t0~ajf[`sym`time;t1;t2]
 
 !!! warning "Order of search columns"
 
-    Ensure the first argument to `aj`, the columns to search on, is in the correct order, e.g. `` `sym`time``. Otherwise you’ll suffer a severe performance hit.
+    Ensure the first argument to `aj`, the columns to search on, is in the correct order, e.g. `` `sym`time``. The last column is the one searched as of; the others are matched for equality. With the wrong order, such as `` `time`sym``, the result is wrong, not just slow.
 
 `aj` should run at a million or two trade records per second; whether the tables are mapped or not is irrelevant. However, for speed:
 

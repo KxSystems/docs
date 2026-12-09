@@ -23,7 +23,7 @@ q)1 2 3 cross 10 20
 3 20
 ```
 
-Use `(cross/)` to create the cross product of 3 or more lists.
+Use `(cross/)` to create the cross product of three or more lists.
 
 ```q
 q)(cross/)(2 3;10;"abc")
@@ -55,10 +55,10 @@ The function `cross` is equivalent to `{raze x,/:\:y}`.
 
 !!! note
 
-    As a result of this equivalence and the way the [Join operator (`,`)](join.md) works, if the items of `x` and `y` are lists themselves, they are joined together with no regards to the extra level of nesting.
+    As a result of this equivalence and the way the [Join operator (`,`)](join.md) works, if the items of `x` and `y` are lists themselves, they are joined together without regard to the extra level of nesting.
 
     ```q
-    q)a:(1 2;3 4) cross (5 6;7 8)
+    q)(1 2;3 4) cross (5 6;7 8)
     1 2 5 6
     1 2 7 8
     3 4 5 6
@@ -68,14 +68,14 @@ The function `cross` is equivalent to `{raze x,/:\:y}`.
     To keep the nesting, `enlist` the sublists.
 
     ```q
-    q)b:(enlist each (1 2;3 4)) cross enlist each (5 6;7 8)
+    q)(enlist each (1 2;3 4)) cross enlist each (5 6;7 8)
     1 2 5 6
     1 2 7 8
     3 4 5 6
     3 4 7 8
     ```
 
-    Although they are displayed identically, the two results are not the same!
+    Although they are displayed identically, the two results are not the same.
 
     ```q
     q)-1 .Q.s1 (1 2;3 4) cross (5 6;7 8);

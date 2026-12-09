@@ -73,7 +73,7 @@ Returns a boolean atom `1b` if `x` is
 
 returns `0b` otherwise.
 
-All other notes are the same as for `all` above.
+All other notes are the same as for [`all`](#all).
 
 ```q
 q)any 1 2 3 = 10 20 4

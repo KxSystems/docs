@@ -17,7 +17,7 @@ x binr y    binr[x;y]
 Where
 
 - `x` is a sorted list
-- `y` is an atom of exactly the same type (no type promotion)
+- `y` is an atom of the same type as the items of `x` (int and long can be mixed; other combinations, such as a float `y` with a long `x`, signal a `type` error)
 
 returns the index of the _last_ item in `x` which is ≤`y`. The result is `-1` for `y` less than the first item of `x`. If `x` is a simple list, `bin` is [atomic](../basics/atomic.md) in `y`. (For higher ranks of either argument, `bin` works the same way as [`?` (Find)](find.md#type-specific).)
 `binr` _binary search right_, introduced in V3.0 2012.07.26, gives the index of the _first_ item in `x` which is ≥`y`.
@@ -68,7 +68,7 @@ and
 r[j]=x bin y[j]    for all j in index of y
 ```
 
-`bin` is the function used in [`aj`](aj.md) and [`lj`](lj.md).
+`bin` is the function used in [`aj`](aj.md) and [`asof`](asof.md).
 
 `bin` and `binr` are [multithreaded primitives](../kb/mt-primitives.md).
 

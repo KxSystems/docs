@@ -1,5 +1,5 @@
 ---
-title: attr – attributes of an object | Reference | kdb+ and q documentation
+title: attr – attributes of an object | Reference | kdb+ and q documentation
 description: attr is a q keyword that returns the attributes of an object 
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
@@ -17,10 +17,10 @@ The possible attributes are:
 
 code | attribute
 :---:|---------------------
-```s``    | sorted
-```u``    | unique
-```p``    | parted
-```g``    | grouped
+`` `s ``  | sorted
+`` `u ``  | unique
+`` `p ``  | parted
+`` `g ``  | grouped
 
 A null symbol result `` ` `` means no attributes are set on `x`.
 
@@ -31,7 +31,7 @@ q)attr asc 1 3 4
 `s
 ```
 
-For more information on each of the attributes, please refer to the documentation pages in the footer.
+For more information on each of the attributes, see [Set Attribute](set-attribute.md).
 
 ----
 
