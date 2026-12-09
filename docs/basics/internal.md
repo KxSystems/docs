@@ -349,7 +349,7 @@ Possible error scenarios:
 
 ## `-26!x` (SSL)
 
-View TLS settings on a handle or current process `-26!handle` or `-26!()`.
+View TLS settings on current process.
 Since V3.4 2016.05.12.
 
 ```q
