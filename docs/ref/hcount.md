@@ -12,15 +12,35 @@ _Size of a file in bytes_
 hcount x     hcount[x]
 ```
 
-Where `x` is a [file symbol](../basics/glossary.md#file-symbol),
-returns as a long the size of the file.
+Where `x` is a [file symbol](../basics/glossary.md#file-symbol) atom,
+returns the size of the file in bytes as a long.
 
 ```q
-q)hcount`:c:/q/test.txt
-42
+q)`:test.txt 0: ("hello";"world")
+`:test.txt
+q)hcount`:test.txt
+12
 ```
 
-On a compressed/encrypted file returns the size of the original uncompressed/unencrypted file.
+On a compressed or encrypted file, `hcount` returns the size of the original uncompressed or unencrypted file.
+
+```q
+q)(`:cmp;17;2;6) set til 1000
+`:cmp
+q)hcount`:cmp
+8016
+q)(-21!`:cmp)`compressedLength
+1611
+```
+
+`hcount` signals an error if the file doesn't exist or `x` is a directory.
+
+```q
+q)hcount`:nosuch
+'nosuch. OS reports: No such file or directory
+  [0]  hcount`:nosuch
+       ^
+```
 
 ----
 

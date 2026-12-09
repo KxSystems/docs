@@ -1,6 +1,6 @@
 ---
 title: key keyword | Reference | kdb+ and q documentation
-description: Keys of a dictionary; key columns of a keyed table; files in a folder; whether a file or name exists; target of a foreign key, type of a vector; or the enumerator of a list.
+description: Keys of a dictionary; key columns of a keyed table; files in a folder; whether a file or name exists, the target of a foreign key, the type of a vector, or the enumerator of a list.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 keywords: dictionary, directory, enumeration, file, foreign key, handle, kdb+, keyed table, q, symbol, til, vector
 ---
@@ -23,28 +23,22 @@ q)key `D
 `q`w`e
 ```
 
-A namespace is a dictionary.
+A namespace is a dictionary, so `key` on the name of a namespace returns the names defined in it.
 
 ```q
-q)key `.
-`D`daily`depth`mas`sym`date`nbbo...
-q)key `.q
-``neg`not`null`string`reciprocal`floor`ceiling`signum`mod`xbar`xlog`and`or`ea..
-```
-
-So is the default namespace.
-
-```q
-q)key `                 / namespaces in the default namespace
-`q`Q`h`o`util`rx
+q)5#key `.q
+``neg`not`null`string
 q)key `.                / objects in the default namespace
-`a`s`b`t`deltas0`x`c
+,`D
+q)key `                 / namespaces
+`q`Q`h`j`o
 ```
 
+The namespaces listed depend on the scripts loaded in the session.
 
 ## Keys of a keyed table
 
-Where `x` is a keyed table (or the name of one), returns its key column/s.
+Where `x` is a keyed table (or the name of one), returns its key columns.
 
 ```q
 q)K:([s:`q`w`e]g:1 2 3;h:4 5 6)
@@ -56,67 +50,54 @@ w
 e
 ```
 
-
 [`keys`, `xkey`](keys.md)
 <br>
 
 [`!` Enkey, Unkey](enkey.md)
 
+## Files in a directory {#files-in-a-folder}
 
-## Files in a folder
-
-Where `x` is a directory handle returns a list of objects in the directory, sorted ascending.
+Where `x` is a directory file symbol, returns a list of the objects in the directory, sorted ascending.
 
 ```q
-q)key`:c:/q
-`c`profile.q`sp.q`trade.q`w32
+q)`:db/a.q`:db/b.q`:db/c.txt 0:\:enlist""
+`:db/a.q`:db/b.q`:db/c.txt
+q)key`:db
+`s#`a.q`b.q`c.txt
 ```
 
-To select particular files, use [`like`](like.md)
+To select particular files, use [`like`](like.md).
 
 ```q
-q)f:key`:c:/q
+q)f:key`:db
 q)f where f like "*.q"
-`profile.q`sp.q`trade.q
+`a.q`b.q
 ```
 
+## Whether a file or directory exists {#whether-a-file-exists}
 
-## Whether a folder exists
-
-An empty folder returns an empty symbol vector; a non-existent folder returns an empty general list. 
-
-
-## Whether a file exists
-
-Where `x` is a file symbol, returns the descriptor if the file exists, otherwise an empty list.
+Where `x` is a file symbol, returns `x` if the file exists, otherwise an empty list.
 
 ```q
-q)key`:c:/q/sp.q
-`:c:/q/sp.q
-q)key`:c:/q/notfound.q
-()
+q)key`:db/a.q
+`:db/a.q
+q)()~key`:db/notfound.q
+1b
 ```
 
-Note that 
-
--   an empty directory returns an empty symbol vector
--   a non-existent directory returns an empty general list
+An empty directory returns an empty symbol vector; a non-existent directory returns an empty general list.
 
 ```q
-q)\ls foo
-ls: cannot access foo: No such file or directory
-'os
 q)()~key`:foo
 1b
-q)\mkdir foo
+q)system"mkdir foo"
 q)key`:foo
-`symbol$()
+`s#`symbol$()
 ```
-
 
 ## Whether a name is defined
 
-Where `x` is a symbol atom that is not a file or directory descriptor, nor the name of a dictionary or keyed table, returns the original symbol if a variable of that name exists, otherwise an empty list. The name is interpreted relative to the current context if not fully qualified.
+Where `x` is a symbol atom that is neither a file symbol nor the name of a dictionary or keyed table, returns the original symbol if a variable of that name exists, otherwise an empty list. q interprets the name relative to the current context unless the name is fully qualified.
 
 ```q
 q)()~key`a        /now you don't see it
@@ -142,10 +123,9 @@ q)key`..a
 `..a
 ```
 
-
 ## Target of a foreign key
 
-Where `x` is a foreign-key column returns the name of the foreign-key table.
+Where `x` is a foreign-key column, returns the name of the foreign-key table.
 
 ```q
 q)f:([f:1 2 3]v:`a`b`c)
@@ -154,10 +134,9 @@ q)key x
 `f
 ```
 
-
 ## Type of a vector
 
-Where `x` is a vector returns the name of its [type](../basics/datatypes.md) as a symbol.
+Where `x` is a vector, returns the name of its [type](../basics/datatypes.md) as a symbol.
 
 ```q
 q)key each ("abc";101b;1 2 3h;1 2 3i;1 2 3;1 2 3f)
@@ -166,10 +145,9 @@ q)key 0#5
 `long
 ```
 
-
 ## Enumerator of a list
 
-Where `x` is an enumerated list returns the name of the enumerating list.
+Where `x` is an enumerated list, returns the name of the enumerating list.
 
 ```q
 q)ids:`a`b`c
@@ -178,10 +156,9 @@ q)key x
 `ids
 ```
 
-
 ## `til`
 
-Where `x` is a non-negative integer returns the same result as [`til`](til.md).
+Where `x` is a non-negative integer atom, returns the same result as [`til`](til.md).
 
 ```q
 q)key 10
@@ -190,6 +167,4 @@ q)key 10
 
 ----
 
-
 [Metadata](../basics/metadata.md)
-

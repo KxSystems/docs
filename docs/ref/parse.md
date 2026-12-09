@@ -3,12 +3,7 @@ title: parse | Reference | kdb+ and q documentation
 description: parse is a q keyword that returns a parse tree for a string expression.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
-# parse
-
-
-
-
-
+# `parse`
 
 _Parse a string_
 
@@ -16,10 +11,10 @@ _Parse a string_
 parse x     parse[x]
 ```
 
-Where `x` is a string representing 
+Where `x` is a string representing
 
--   a well-formed q expression, returns a parse tree (V3.4 can accept newlines within the string; earlier versions cannot.)
--   a function, returns the function
+- a well-formed q expression, returns a parse tree (since V3.4 the string can contain newlines; earlier versions cannot)
+- a function, returns the function
 
 ```q
 q)parse "1 2 3 + 5"            / the list 1 2 3 is parsed as a single item
@@ -31,11 +26,11 @@ q)parse "{x*x}"
 {x*x}
 ```
 
-!!! warning 
+!!! warning "Input over 2 GB"
 
-    Should not be used with input data over 2GB in length (0Wi). Returns domain error with this condition since 4.1 2022.04.15.
+    `x` must be shorter than 2 GB (`0Wi` characters). Since 4.1 2022.04.15, longer input signals a `domain` error.
 
-!!! tip "A parse tree can clarify order of execution."
+A parse tree can clarify the order of execution:
 
 ```q
 q)parse "1 2 3 +/: 5 7"        / Each Right has postfix syntax
@@ -48,23 +43,15 @@ q)parse "1 2 3 +neg 5 7"       / neg is applied before +
 (-:;5 7)
 ```
 
-A parse tree can be executed with [`eval`](eval.md).
+You can evaluate a parse tree with [`eval`](eval.md).
 
-<!-- 
-K expressions should be prefixed with `"k)"`, e.g.
-```q
-q)parse "k)!10"
-!:
-10
-```
- -->
 ```q
 q)eval parse "1 2 3 +/: 5 7"
 6 7 8
 8 9 10
 ```
 
-Explicit definitions in `.q` are shown in full:
+`parse` shows explicit definitions from the `.q` namespace in full:
 
 ```q
 q)foo:{x+2}
@@ -74,17 +61,14 @@ k){x'y}
 (k){$[0>@x;!x;'`type]};5)
 ```
 
-!!! tip "The composition of `eval` after `parse` is essentially the q interpreter."
-
+Applying `eval` to the result of `parse` is essentially what the q interpreter does.
 
 ## QSQL
 
-QSQL queries are parsed to the corresponding functional form.
-
-Example using parse on a QSQL statement against table `sp` (created using [`sp.q`](https://raw.githubusercontent.com/KxSystems/kdb/master/sp.q)):
+`parse` returns the [functional form](../basics/funsql.md) of a QSQL query.
 
 ```q
-q)\l sp.q
+q)sp:([]s:`s1`s2`s1`s3;p:`p1`p1`p2`p3;qty:300 300 100 400)
 q)x:parse "select part:p,qty by sup:s from sp where qty>200,p=`p1"
 q)x
 ?
@@ -99,20 +83,18 @@ s1 | p1   300
 s2 | p1   300
 ```
 
-
 ## Views
 
-Views are special in that they are not parsable (sensibly) with `-5!x` (`parse`).
+`parse` (`-5!x`) does not preserve a view definition. Evaluating the parse tree of a view definition makes an ordinary global assignment, not a view.
 
 ```q
 q)eval parse"a::5"
 5
 q)a
 5
-q)views[]
+q)views[]                      / no view was defined
 `symbol$()
 ```
-
 
 ----
 

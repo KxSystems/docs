@@ -6,18 +6,16 @@ date: November 2020
 ---
 # `in`
 
-
-_Whether x is an item of y_
-
+_Whether `x` is an item of `y`_
 
 ```syntax
 x in y    in[x;y]
 ```
 
-Where `y` is 
+Where `y` is
 
--   an **atom or vector** of the same type as `x`, returns whether atoms of `x` are items of `y`
--   a **list**, returns as a boolean atom whether `x` is an item of `y`
+- an _atom or vector_ of the same type as `x`, returns whether atoms of `x` are items of `y`
+- a _list_, returns as a boolean atom whether `x` is an item of `y`
 
 Where `y` is an atom or vector, comparison is [left-atomic](../basics/glossary.md#left-atomic-function).
 
@@ -34,7 +32,7 @@ q)("abc";("def";"ghi");"jkl")in "bed"           / list in vector
 000b
 ```
 
-Where `y` is a list there is no iteration through `x`.
+Where `y` is a list, there is no iteration through `x`.
 
 ```q
 q)"wx" in ("acdexyz";"abcd";"wx")               / vector in list
@@ -50,8 +48,6 @@ Further examples:
 ```q
 q)1 3 7 6 4 in 5 4 1 6        / which of x are in y
 10011b
-q)1 2 in (9;(1 2;3 4))        / no item of x is in y
-00b
 q)1 2 in (1 2;9)              / 1 2 is an item of y
 1b
 q)1 2 in ((1 2;3 4);9)        / 1 2 is not an item of y
@@ -64,25 +60,23 @@ q)(1 2;3 4) in ((1 2;3 4);9)  / x is an item of y
 
 `in` is a [multithreaded primitive](../kb/mt-primitives.md).
 
-
 ## Queries
 
 `in` is often used with [`select`](select.md).
 
 ```q
-q)\l sp.q
+q)p:([p:`p1`p2`p3`p4`p5]name:`nut`bolt`screw`screw`cam;city:`london`paris`rome`london`paris)
 q)select from p where city in `paris`rome
-p | name  color weight city
---| ------------------------
-p2| bolt  green 17     paris
-p3| screw blue  17     rome
-p5| cam   blue  12     paris
+p | name  city
+--| -----------
+p2| bolt  paris
+p3| screw rome
+p5| cam   paris
 ```
-
 
 ## Mixed argument types
 
-Optimized support for atom or 1-list `y` allows a wider input type mix.
+Optimized support for an atom or one-item list `y` allows a wider mix of input types.
 
 ```q
 q)1 2. in 2
@@ -99,15 +93,13 @@ q)1 2. in 2#2
             ^
 ```
 
-There is no plan to extend that to vectors of any length, and it might be removed in a future release.
+This optimization applies only when `y` is an atom or a one-item list.
 
-!!! danger "We strongly recommend avoiding relying on this."
-
-
+!!! danger "Don’t rely on mixed argument types. This behavior might be removed in a future release."
 
 ## Mixed argument ranks
 
-!!! warning "Results for mixed-rank arguments are not intuitive"
+!!! warning "Results for mixed-rank arguments can be unexpected."
 
 ```q
 q)3 in (1 2;3)
@@ -116,14 +108,23 @@ q)3 in (3;1 2)
 1b
 ```
 
-Instead use [Match](match.md):
+Where the first item of a general list `y` is an atom, `in` searches `y` for each item of `x`, rather than for `x` as a whole:
+
+```q
+q)1 2 in (1 2;9)
+1b
+q)1 2 in (9;1 2)
+00b
+```
+
+Instead, use [Match](match.md):
 
 ```q
 q)any ` ~/: (1 2;`)
 1b
+q)any 1 2 ~/: (9;1 2)
+1b
 ```
-
-
 
 ----
 

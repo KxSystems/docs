@@ -5,10 +5,6 @@ author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
 # `null`
 
-
-
-
-
 _Is null_
 
 ```syntax
@@ -17,7 +13,7 @@ null x     null[x]
 
 Returns `1b` where `x` is null.
 
-Applies to all data types except enums, and to items of lists, dict values and table columns.
+`null` applies to all datatypes, and to items of lists, dictionary values, and table columns. For enumerations, `null` always returns `0b`; see [Enumerations](#enumerations).
 
 `null` is an atomic function.
 
@@ -29,7 +25,9 @@ q)where all null ([] c1:`a`b`c; c2:0n 0n 0n; c3:10 0N 30)
 ,`c2
 ```
 
-Enums always show as non-null.
+## Enumerations
+
+`null` treats every enumerated value as non-null:
 
 ```q
 q)a:``a
@@ -41,17 +39,20 @@ q)null`a$`          / enumeration of null symbol does not
 0b
 ```
 
-The intention was not to have nulls in the enums. That value is used to indicate _out of range_. (Think of them as a way to represent foreign keys.) To test for an enumeration backed by a null symbol, one can use the equality test – but at the cost of CPU cycles:
+Enumerations are not intended to contain nulls: the null value indicates _out of range_. (Think of enumerations as a way to represent foreign keys.) To test for an enumeration backed by a null symbol, use the equality test, but expect it to take longer and use more memory:
 
 ```q
 q)a:10000000?`8
 q)v:`a$a
-q)\ts null v
-18 16777344
+q)\ts null v                / time and memory vary by machine
+2 16777360
 q)\ts `=v
-66 268435648
+20 150995168
 ```
 
 `null` is a [multithreaded primitive](../kb/mt-primitives.md).
 
+----
 
+[Enumerate](enumerate.md),
+[`not`](not.md)

@@ -47,7 +47,7 @@ For the ternary and quaternary forms
 
 where 
 
--   `d` is a list or dictionary, or a handle to a list, dictionary or datafile
+-   `d` is a list or dictionary, or a handle to a list, dictionary or data file
 -   `i` indexes `d` as `d . i` or `d @ i` (must be a list for Amend)
 -   `u` is a unary with `d` in its domain
 -   `v` is a binary with `d` and `vy` in its left and right domains

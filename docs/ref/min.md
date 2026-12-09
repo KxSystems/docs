@@ -5,7 +5,7 @@ author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
 # `min`, `mins`, `mmin`
 
-_Minimum/s_
+_Minimums_
 
 ## `min`
 
@@ -18,7 +18,7 @@ min x     min[x]
 Where `x` is a non-symbol sortable list, returns its minimum.
 The minimum of an atom is itself.
 
-Nulls are ignored, except that if the argument has only nulls, the result is infinity.
+`min` ignores nulls. If `x` is an empty vector or has only nulls, the result is infinity.
 
 ```q
 q)min 2 5 7 1 3
@@ -29,7 +29,12 @@ q)min 0N 5 0N 1 3                  / nulls are ignored
 1
 q)min 0N 0N                        / infinity if all null
 0W
+q)t:([]sym:`a`b`a`b;price:10 20 5 25)
 q)select min price by sym from t   / use in a select statement
+sym| price
+---| -----
+a  | 5
+b  | 20
 ```
 
 `min` is an aggregate function, equivalent to `&/`.
@@ -38,7 +43,7 @@ q)select min price by sym from t   / use in a select statement
 
 ## `mins`
 
-_Minimums_
+_Running minimums_
 
 ```syntax
 mins x     mins[x]
@@ -46,7 +51,7 @@ mins x     mins[x]
 
 Where `x` is a non-symbol sortable list, returns the running minimums of the prefixes.
 
-Nulls are ignored, except that initial nulls are returned as infinity.
+`mins` ignores nulls, except that it returns initial nulls as infinity.
 
 ```q
 q)mins 2 5 7 1 3
@@ -69,14 +74,16 @@ x mmin y     mmin[x;y]
 
 Where `y` is a non-symbol sortable list and `x` is a
 
-- positive int atom, returns the `x`-item moving minimums of `y`, with nulls treated as the minimum value; the first `x` items of the result are the minimums of the terms so far, and thereafter the result is the moving minimum
-- 0 or a negative int, returns `y`
+- positive integer atom, returns the `x`-item moving minimums of `y`, treating nulls as the minimum value. The first `x` items of the result are the minimums of the items so far; after that, each item is the moving minimum.
+- 0 or a negative integer, returns `y`
 
 ```q
 q)3 mmin 0N -3 -2 1 -0W 0
 0N 0N 0N -3 -0W -0W
 q)3 mmin 0N -3 -2 1 0N -0W    / null is the minimum value
 0N 0N 0N -3 0N 0N
+q)3 mmin 5 1 4 2 8
+5 1 1 1 2
 ```
 
 `mmin` is a uniform function.
@@ -85,7 +92,7 @@ q)3 mmin 0N -3 -2 1 0N -0W    / null is the minimum value
 
 ## Domain and range
 
-`min` and `mins`
+`min`
 
 The following shows the resulting output (range) type given the input (domain) type of `x`.
 For the character codes of the datatypes, refer to [Datatypes](../basics/datatypes.md).
@@ -95,20 +102,27 @@ domain: b g x h i j e f c s p m d z n u v t
 range:  b . x h i j e f c . p m d z n u v t
 ```
 
-`mmin`
+`mins`
 
 The following table shows the result type for each combination of the type of `x` (rows) and the type of `y` (columns).
 For the character codes of the datatypes, refer to [Datatypes](../basics/datatypes.md).
 
 ```txt
-    b g x h i j e f c s p m d z n u v t
+domain: B G X H I J E F C S P M D Z N U V T
+range:  B . X H I J E F C . P M D Z N U V T
+```
+
+`mmin`, where `x` (rows) is an atom and `y` (columns) is a list
+
+```txt
+    B G X H I J E F C S P M D Z N U V T
 ----------------------------------------
-b | b g x h i j e f c s p m d z n u v t
+b | B G X H I J E F C S P M D Z N U V T
 g | . . . . . . . . . . . . . . . . . .
-x | b g x h i j e f c s p m d z n u v t
-h | b g x h i j e f c s p m d z n u v t
-i | b g x h i j e f c s p m d z n u v t
-j | b g x h i j e f c s p m d z n u v t
+x | B . X H I J E F C . P M D Z N U V T
+h | B . X H I J E F C . P M D Z N U V T
+i | B . X H I J E F C . P M D Z N U V T
+j | B . X H I J E F C . P M D Z N U V T
 e | . . . . . . . . . . . . . . . . . .
 f | . . . . . . . . . . . . . . . . . .
 c | . . . . . . . . . . . . . . . . . .
@@ -123,21 +137,23 @@ v | . . . . . . . . . . . . . . . . . .
 t | . . . . . . . . . . . . . . . . . .
 ```
 
-Range: `bcdefghijmnpstuvxz`
+Range: `BCDEFGHIJMNPSTUVXZ`
+
+A boolean `x` is a window of at most one item, so `mmin` returns `y` unchanged.
 
 ## Implicit iteration
 
 `min`, `mins`, and `mmin` apply to [dictionaries and tables](../basics/math.md#dictionaries-and-tables).
 
 ```q
-q)k:`k xkey update k:`abc`def`ghi from t:flip d:`a`b!(10 21 3;4 5 6)
+q)kt:`k xkey update k:`abc`def`ghi from t:flip d:`a`b!(10 21 3;4 5 6)
 
 q)min d
 4 5 3
 q)min t
 a| 3
 b| 4
-q)min k
+q)min kt
 a| 3
 b| 4
 
@@ -148,7 +164,7 @@ a  b
 10 4
 3  4
 
-q)2 mmin k
+q)2 mmin kt
 k  | a  b
 ---| ----
 abc| 10 4
@@ -158,8 +174,8 @@ ghi| 3  5
 
 ## Aggregating nulls
 
-`avg`, `min`, `max` and `sum` are special: they ignore nulls, in order to be similar to SQL92.
-But for nested `x` these functions preserve the nulls.
+`avg`, `min`, `max`, and `sum` ignore nulls, as in SQL-92.
+For nested `x`, however, these functions preserve nulls.
 
 ```q
 q)min (1 2;0N 4)

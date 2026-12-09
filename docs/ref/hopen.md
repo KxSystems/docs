@@ -11,13 +11,12 @@ author: KX Systems, Inc., a subsidiary of KX Software Limited
 [`hclose`](#hclose)  disconnect a process or file
 </div>
 
+kdb+ communicates with the [file system](../basics/files.md) and other processes in two ways:
 
-kdb+ communicates with the [file system](../basics/files.md) and other processes through
+- One-shot functions
+- [Handles](../basics/handles.md) to persistent connections
 
--   one-shot functions
--   [handles](../basics/handles.md) to persistent connections
-
-Connections are opened and closed respectively by `hopen` and `hclose`.
+`hopen` opens connections and `hclose` closes them.
 
 
 ## `hopen`
@@ -33,10 +32,10 @@ hopen port
 
 Where
 
--   `filehandle` is a symbol atom (or string since V3.6 2017.09.26)
--   `communicationhandle` is a symbol atom (or string since V3.6 2017.09.26)
--   `timeout` is milliseconds as an integer
--   `port` is a local port number as an integer atom
+- `filehandle` is a symbol atom (or string since V3.6 2017.09.26)
+- `communicationhandle` is a symbol atom (or string since V3.6 2017.09.26)
+- `timeout` is a number of milliseconds as a long atom
+- `port` is a local port number as a long atom
 
 connects to a file object or a communication handle, and returns a connection handle as an int.
 
@@ -48,7 +47,9 @@ hopen(":10.43.23.198:5010";10000)           / IP address and timeout
 hopen 5010                                  / local port number
 ```
 
-For IPC compatibility, it serializes to `{hopen x}.` e.g.
+The timeout and the port number must be longs: `hopen 5010i` signals a `'type` error.
+
+For interprocess communication (IPC) compatibility, `hopen` serializes as the lambda `{hopen x}`. It accepts any of these arguments:
 
 ```q
 hopen each(`:mysymbol;
@@ -61,25 +62,32 @@ hopen each(`:mysymbol;
 
 ### Files
 
-If a filehandle specifies a non-existent filepath, it is created, including directories.
+If `filehandle` specifies a file path that doesn’t exist, `hopen` creates it, including any directories.
 
 ```q
-q)hdat:hopen ":f.dat"             / data file (bytes)
-q)htxt:hopen ":c:/q/test.txt"     / text file
+q)hdat:hopen ":sub/dir/f.dat"     / data file (bytes)
+q)htxt:hopen ":test.txt"          / text file
 ```
 
-!!! tip "Passing strings instead of symbols avoids interning of such symbols."
+!!! tip "Passing strings instead of symbols avoids interning them."
 
-    This is useful if embedding frequently-changing tokens in the username or password fields.
+    This is useful when you embed frequently changing tokens in the username or password fields.
 
-!!! warning "Do not use colons in a file-path. It conflicts with the pattern used to identify a process."
+!!! warning "Do not use colons in a file path. It conflicts with the pattern used to identify a process."
 
-To append to these files, the syntax is the same as for IPC:
+To append to these files, apply the handle to the data, as you do for IPC:
 
 ```q
 q)r:hdat 0x2324
 q)r:htxt "some text\n"
 q)r:htxt ` sv("asdf";"qwer")
+q)hclose each (hdat;htxt);
+q)read1`:sub/dir/f.dat
+0x2324
+q)read0`:test.txt
+"some text"
+"asdf"
+"qwer"
 ```
 
 
@@ -87,11 +95,11 @@ q)r:htxt ` sv("asdf";"qwer")
 
 #### Communication handles
 
-A communication handle specifies a network resource, and may include authentication credentials for it. There are four forms.
+A communication handle specifies a network resource, and can include authentication credentials for it. There are four forms.
 
 TCP
 : `` `:host:port[:user:password]``
-: `host` can be a hostname or IP address; omitted, it denotes the localhost
+: `host` can be a hostname or IP address; if omitted, it defaults to localhost
 
 Unix domain socket
 : `` `:unix://port[:user:password] ``
@@ -104,10 +112,10 @@ SSL/TLS
 : unix domain socket with SSL/TLS encryption
 :  [SSL/TLS](../kb/ssl.md)
 
-Fifo/named pipe
 
+FIFO/named pipe
 : `` `:fifo://filename``
-: On Unix builds since V3.4.
+: Unix only (since V3.4)
 
 
 ```q
@@ -120,32 +128,28 @@ hopen `:tcps://mydb.us.com:5010              / SSL/TLS with hostname
 hopen (`:mydb.us.com:5010:elmo:sesame;10000) / full arg list, 10s timeout
 ```
 
-User and password are required if the server session has been started with the [`-u`](../basics/cmdline.md#-u-usr-pwd-local) or [`-U`](../basics/cmdline.md#-u-usr-pwd) command line options, and are passed to [`.z.pw`](dotz.md#zpw-validate-user) for (optional) additional processing.
+If the server session was started with the [`-u`](../basics/cmdline.md#-u-usr-pwd-local) or [`-U`](../basics/cmdline.md#-u-usr-pwd) command-line option, you must supply a user and password. The server passes them to [`.z.pw`](dotz.md#zpw-validate-user) for optional additional processing.
 
 The optional timeout applies to the initial connection, not subsequent use of it.
 
 To send messages to the remote process:
 
 ```q
-q)h"2+2"          / synchronous (GET)
-4
-q)(neg h)"a:2"    / asynchronous (SET)
+h"2+2"          / synchronous (GET), returns 4
+(neg h)"a:2"    / asynchronous (SET)
 ```
-
 
 #### One-shot request
 
-If only one synchronous query/request is to be run, then the one-shot synchronous request can be used to connect, send the query, get the results, then disconnect.
+To run only one synchronous query, use a one-shot request: it connects, sends the query, gets the result, then disconnects.
 
 ```q
-q)`:mydb.us.com:5010:elmo:sesame "1+1"
-2
+`:mydb.us.com:5010:elmo:sesame "1+1"
 ```
 
-It is more efficient to keep a connection open if there is an opportunity to re-use it for other queries.
+It is more efficient to keep a connection open if you can reuse it for other queries.
 
-One-shot sync queries can now execute via `` `::[(":host:port";timeout);query]``.
-(Since V4.0 2020.03.09.)
+To set a timeout for a one-shot query (since V4.0 2020.03.09), use `` `::[(":host:port";timeout);query]``:
 
 ```q
 `::[(":localhost:5000:username:password";5000);"2+3"]
@@ -162,25 +166,22 @@ _Close a connection to a file or process_
 hclose x     hclose[x]
 ```
 
-Where `x` is a connection handle, closes the connection, and destroys the handle.
-The corresponding integer can then no longer be applied to an argument.
+Where `x` is a connection handle, closes the connection and destroys the handle.
+You can no longer apply the corresponding integer to an argument: doing so signals an error such as `'Cannot write to handle 3. OS reports: Bad file descriptor`.
 
 ```q
-q)show h:hopen `::5001
-3i
-q)h"til 5"
-0 1 2 3 4
+q)h:hopen ":test.txt"
+q)h "first line\n";
 q)hclose h
-q)h"til 5"
-': Bad file descriptor
+q)@[h;"second line\n";{"error: handle is closed"}]
+"error: handle is closed"
 ```
 
-Async connections: pending data on the connection handle is not sent prior to closing.
-If flushing is required prior to close, this must be done explicitly.
-(Since V3.6 2019.09.19)
+(Since V3.6 2019.09.19) When you close an asynchronous connection, `hclose` doesn't send pending data on the connection handle.
+If you need the data sent, flush the handle explicitly before closing it:
 
 ```q
-q)neg[h][];hclose h;
+neg[h][];hclose h;
 ```
 
 !!! info "`hclose` before V3.6 2019.09.19"

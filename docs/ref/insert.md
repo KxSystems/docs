@@ -5,19 +5,16 @@ author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
 # `insert`
 
-
-
-
 _Insert or append records to a table_
 
 ```syntax
 x insert y    insert[x;y]
 ```
 
-Where 
+Where
 
--  `x` is a symbol atom naming a non-splayed table
--  `y` is one or more records that match the columns of `x`; **or** if `x` is undefined, a table
+- `x` is a symbol atom naming a non-splayed table
+- `y` is one or more records that match the columns of `x` or, if `x` is undefined, a table
 
 inserts `y` into the table named by `x` and returns the new row indexes. 
 
@@ -58,13 +55,19 @@ If the table is keyed, the new records must not match existing keys.
 ```q
 q)`x insert (`z;30)
 'insert
+  [0]  `x insert (`z;30)
+          ^
 ```
 
-Several records may be appended at once:
+You can append several records at once, as a list of columns, a dictionary, or a table:
 
 ```q
 q)`x insert (`s`t;40 50)
 3 4
+q)`x insert `a`b!(`w;60)
+,5
+q)`x insert ([a:`v`u]b:70 80)
+6 7
 q)x
 a| b
 -| --
@@ -73,18 +76,27 @@ y| 20
 z| 30
 s| 40
 t| 50
+w| 60
+v| 70
+u| 80
 ```
 
-!!! tip "`insert` can insert to global variables only."
+!!! tip "`insert` can insert only into global variables."
 
-    If you need to insert to function-local tables, use [`x,:y`](assign.md#assign-through-operator) or [Update](../basics/funsql.md#update) instead.
-
+    To insert into a table that is local to a function, use [`x,:y`](assign.md#assign-through-operator) or [Update](../basics/funsql.md#update) instead.
 
 ## Type
 
 Values in `y` must match the type of corresponding columns in `x`; otherwise, q signals a `type` error.
 
-Empty columns in `x` with general type assume types from the first record inserted. 
+```q
+q)`x insert (`q;1.5)
+'type
+  [0]  `x insert (`q;1.5)
+          ^
+```
+
+Empty columns in `x` with general type assume types from the first record inserted.
 
 ```q
 q)meta u:([] name:(); age:())
@@ -101,12 +113,20 @@ name| s
 age | j
 ```
 
-
 ## Foreign keys
 
-If `x` has foreign key/s the corresponding values of `y` are checked to ensure they appear in the primary key column/s pointed to by the foreign key/s. 
-A `cast` error is signalled if they do not.
+If `x` has foreign keys, q checks that the corresponding values of `y` appear in the primary key columns that the foreign keys point to, and signals a `cast` error if they don’t.
 
+```q
+q)k:([id:1 2]v:`a`b)
+q)o:([]id:`k$1 2;q:10 20)
+q)`o insert (`k$1;30)
+,2
+q)`o insert (3;40)
+'cast
+  [0]  `o insert (3;40)
+          ^
+```
 
 ## Errors
 

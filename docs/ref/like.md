@@ -16,7 +16,7 @@ Where
 - `x` is a symbol or string
 - `y` is a pattern as a string
 
-returns a boolean: whether `x` matches the pattern of `y`.
+returns a boolean: whether `x` matches the pattern of `y`. Matching is case-sensitive.
 
 ```q
 q)`quick like "qu?ck"
@@ -25,9 +25,13 @@ q)`brown like "br[ao]wn"
 1b
 q)`quickly like "quick*"
 1b
+q)`quick like "Qu*"
+0b
+q)"a*b" like "a[*]b"     / match a pattern character literally
+1b
 ```
 
-Absent [pattern characters](../basics/regex.md) in `y`, `like` is equivalent to `{y~string x}`.
+If `y` contains no [pattern characters](../basics/regex.md), `like` is equivalent to `{y~string x}`.
 
 ```q
 q)`quick like "quick"
@@ -38,7 +42,7 @@ q)`quick like "quickish"
 
 ## Implicit iteration
 
-`like` applies to lists of strings or symbols; and to dictionaries with them as values.
+`like` applies to lists of strings or symbols, and to dictionaries with them as values.
 
 ```q
 q)`brawn`brown like "br[^o]wn"
@@ -52,7 +56,7 @@ c| 0
 
 ----
 
-[`ss`, `ssr`](ss.md),
+[`ss`, `ssr`](ss.md)
 <br>
 
 [Wildcard patterns in q](../basics/regex.md),

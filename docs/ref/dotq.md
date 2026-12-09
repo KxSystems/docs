@@ -1980,7 +1980,7 @@ Since V3.5 2017.03.15.
 .Q.sha1 x
 ```
 
-Where `x` is a string, returns as a bytestream its SHA-1 hash.
+Where `x` is a string, returns as a byte list its SHA-1 hash.
 
 ```q
 q).Q.sha1"Hello World!"
