@@ -33,7 +33,7 @@ q)1000101000b cor 0010011001b
 -0.08908708
 ```
 
-`cor` is an aggregate function, equivalent to `{cov[x;y]%dev[x]*dev y}`.
+`cor` is an aggregate function. For lists without nulls, it is equivalent to `{cov[x;y]%dev[x]*dev y}`.
 
 `cor` is a [multithreaded primitive](../kb/mt-primitives.md).
 

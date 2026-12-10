@@ -8,13 +8,11 @@ keywords: column, foreign key, kdb+, q, table
 
 _Foreign-key columns of a table_
 
-
-
 ```syntax
 fkeys x    fkeys[x]
 ```
 
-Where `x` is a table, returns a dictionary that maps foreign-key columns to their tables.
+Where `x` is a table, or the name of a table as a symbol, returns a dictionary that maps foreign-key columns to their tables.
 
 ```q
 q)f:([x:1 2 3]y:10 20 30)
@@ -28,8 +26,19 @@ c| j f
 q)fkeys t
 a| f
 c| f
+q)fkeys `t
+a| f
+c| f
+```
+
+The key columns of a keyed table are included.
+
+```q
+q)fkeys ([k:`f$1 2]v:3 4)
+k| f
 ```
 
 ---
 
+[`meta`](meta.md),
 [Metadata](../basics/metadata.md)

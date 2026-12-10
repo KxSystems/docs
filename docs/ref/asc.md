@@ -22,12 +22,12 @@ Where `x` is a
 - **nested list**, returns the items sorted lexicographically and with the sorted attribute set;
 - **dictionary**, returns it sorted by the values;
 - **table**, returns it sorted lexicographically by the non-key columns, and
-    - if there is only one non-key column, setting the sorted attribute set on that column,
+    - if there is only one non-key column, setting the sorted attribute on that column,
     - otherwise, setting the parted attribute on the first non-key column.
 
 !!! info "Q chooses from a variety of sorting algorithms depending on the datatype and data distribution."
 
-The sort is stable: it preserves order between equals. If the list was already sorted, this means that the only thing that happens is the attribute being set, and therefore that also happens **in place** (``s` is the only attribute that behaves this way).
+The sort is stable: it preserves order between equals. If the list was already sorted, this means that the only thing that happens is the attribute being set, and therefore that also happens **in place** (`` `s `` is the only attribute that behaves this way).
 
 `asc` is a uniform function.
 
@@ -156,11 +156,10 @@ q)iasc `a`b`c!2 3 1
     You can invert an ordering with `iasc`:
 
     ```q
-    q)show is:0N?til 5
-    4 2 1 3 0
+    q)is:4 2 1 3 0
     q)b:`a`b`c`d`e
     q)b is
-    `e`b`c`d`a
+    `e`c`b`d`a
     q)b[is] iasc is
     `a`b`c`d`e
     ```
@@ -190,7 +189,7 @@ The sorted attribute is set on the first column given (if possible).
 The sort is stable, i.e. it preserves order amongst equals.
 
 ```q
-q)show t:0N?([]sym:raze 2#/:`a`b`c; date:6#2025.01.01+til 2; val:50+6?10f)
+q)show t:([]sym:`c`a`b`b`a`c; date:2025.01.01 2025.01.02 2025.01.01 2025.01.02 2025.01.01 2025.01.02; val:51.95847 53.40721 50.54001 55.49794 53.83946 55.61526)
 sym date       val
 -----------------------
 c   2025.01.01 51.95847
@@ -240,7 +239,8 @@ val | f
 q)t:([]b:`s`g`a`s`a;c:30 10 43 13 24;g:til 5)
 q)`:dat/t/ set .Q.en[`:dat]t     / write splayed table
 `:dat/t/
-q)\ls dat/t                      / splayed columns
+q)/ splayed columns
+q)\ls dat/t
 ,"b"
 ,"c"
 ,"g"

@@ -6,7 +6,7 @@ keywords: enumerated, indexed, kdb+, q, splayed, table
 ---
 # `dsave`
 
-_Write global tables to disk as splayed, enumerated, indexed kdb+ tables._
+_Write global tables to disk as splayed, enumerated, indexed kdb+ tables_
 
 ```syntax
 x dsave y     dsave[x;y]
@@ -17,10 +17,10 @@ Where
 - `x` is the _save path_ as a file symbol atom or vector
 - `y` is one or more table names as a symbol atom or vector
 
-save the table/s and returns the list of table names.
+saves the tables and returns the list of table names.
 (Since V3.2 2014.05.07.)
 
-The first column of each table saved has the [parted attribute](set-attribute.md) applied to it. If the save path is a list, the first item is the HDB root (where the sym file, if any, will be stored), while the remaining items are a path within the HDB (e.g. a partition).
+The first column of each table saved has the [parted attribute](set-attribute.md) applied to it, so its values must occur in contiguous runs, for example after sorting with [`xasc`](asc.md#xasc). Otherwise, `dsave` signals a `u-fail` error. If the save path is a list, the first item is the HDB root (where the sym file, if any, will be stored), while the remaining items are a path within the HDB (e.g. a partition).
 
 !!! tip "Roughly the same functionality as the combination of [`.Q.en`](dotq.md#en-enumerate-varchar-cols) and [`set`](get.md#set) or [`.Q.dpft`](dotq.md#dpft-save-table), but in a simpler form."
 
@@ -63,7 +63,7 @@ bsize| j
 asize| j    
 ```
 
-In the following, the left argument is a list, of which the second item is a partition name.
+In the next example, the left argument is a list, of which the second item is a partition name.
 
 ```q
 q)t:flip`sym`price`size!100?'(-10?`3;1.0;10)

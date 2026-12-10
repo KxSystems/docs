@@ -26,25 +26,31 @@ returns its value.
 
 Signals a `type` error if the file is not a kdb+ data file.
 
-Used to map columns of databases in and out of memory when querying splayed databases, and can be used to read q log files, etc.
+Use `get` to map columns of splayed databases in and out of memory during queries, or to read q log files.
 
 ```q
 q)a:42
 q)get `a
 42
 
-q)\l trade.q
+q)trade:([]time:09:30:00.000 09:30:01.000;sym:`IBM`MSFT;price:101.5 52.25;size:100 200)
 q)`:NewTrade set trade                  / save trade data to file
 `:NewTrade
 q)t:get`:NewTrade                       / t is a copy of the table
+q)t~trade
+1b
 q)`:SNewTrade/ set .Q.en[`:.;trade]     / save splayed table
 `:SNewTrade/
 q)s:get`:SNewTrade/                     / s has columns mapped on demand
+q)-3!s                                  / a reference to the table on disk
+"+`time`sym`price`size!`:SNewTrade/"
+q)get `:SNewTrade/sym                   / a single column of the splayed table
+`sym$`IBM`MSFT
 ```
 
 !!! note "`value` is a synonym for `get`"
 
-    By convention, [`value`](value.md) is used for other purposes. But the two are completely interchangeable.
+    By convention, [`value`](value.md) is used for other purposes, but the two keywords are interchangeable.
 
     ```q
     q)value "2+3"
@@ -116,17 +122,22 @@ q)t:([]tim:100?23:59;qty:100?1000)  / splay table
 q)`:tbl/ set t
 `:tbl/
 
-q)(`:ztbl;17;2;6) set t             / serialize compressed
-`:ztbl
+q)(`:zfile;17;2;6) set t            / serialize compressed
+`:zfile
 
 q)(`:ztbl/;17;2;6) set t            / splay table compressed
 `:ztbl/
-
-q)(`:ztbl/;17;16;6) set t           / splay table encrypted (since v4.0 2019.12.12)
-`:ztbl/
 ```
 
-Anymap write detects consecutive deduplicated (address matching) top-level objects, skipping them to save space (since v4.1t 2021.06.04, v4.0 2023.01.20)
+To encrypt, use algorithm `16`. Encryption needs the OpenSSL libraries and a master key loaded with `-36!`; refer to [Data at rest encryption](../kb/dare.md).
+
+```q
+q)(`:etbl/;17;16;6) set t           / splay table encrypted
+`:etbl/
+```
+
+When writing an anymap, `set` detects consecutive top-level objects that are the same object in memory (matching addresses), and writes each of them only once to save space.
+In the following example, `a1` has 6,000 items but only 3 distinct objects, so its data file (`a1#`) is the same size as that of `a0`.
 
 ```q
 q)a:("hi";"there";"world")
@@ -135,39 +146,43 @@ q)`:a0 set a
 q)`:a1 set a@where 1000 2000 3000
 `:a1
 q)(hcount`$":a0#")=hcount`$":a1#"
-0b
+1b
 ```
 
-* Since 4.1t 2023.09.29,4.0 2023.11.03 when writing anymap, empty vectors without attributes are deduplicated automatically (including enum vectors when the enum name is 'sym').
-* Since 4.1t 2021.06.04,4.0 2023.01.20 improved memory efficiency of writing nested data sourced from a type 77 (anymap) file, commonly encountered during compression of files. e.g.
+Since 4.1t 2023.09.29, 4.0 2023.11.03, empty vectors without attributes are also deduplicated automatically when writing an anymap, including enum vectors when the enum name is `sym`.
+
+Since 4.1t 2021.06.04, 4.0 2023.01.20, writing nested data read from an anymap (type 77) file, as happens when you compress a file, needs little extra memory. Here, copying 50 MB of strings uses less than 10 MB:
 
 ```q
-q)`:a set 500000 100#"abc";system"ts `:b set get`:a" / was 76584400 bytes, now 8390208.
+q)`:a set 500000 100#"abc"
+`:a
+q)1e7>last system"ts `:b set get`:a"   / bytes used
+1b
 ```
 
-[`1:`](file-binary.md) can also be used to write anymaps - see that page for the differences.
+You can also use [`1:`](file-binary.md) to write anymaps; that page describes the differences.
 
 ### Splayed table
 
-To splay a table `t` to directory `dir`
+To splay a table `t` to directory `dir`:
 
-- `dir` must be a filesymbol that ends with a `/`
+- `dir` must be a file symbol that ends with a `/`
 - `t` must have no primary keys
-- columns of `t` must be vectors or [compound lists](../basics/glossary.md#compound-list)
-- symbol columns in `t` must be fully enumerated
+- Columns of `t` must be vectors or [compound lists](../basics/glossary.md#compound-list)
+- Symbol columns in `t` must be fully enumerated
 
 [Splayed tables](../kb/splayed-tables.md)
 
 ### Format
 
-`set` saves the data in a binary format akin to tag+value, retaining the structure of the data in addition to its value.
+`set` saves the data in a binary tag-value format that keeps the structure of the data as well as its values.
 
 ```q
 q)`:data/foo set 10 20 30
 `:data/foo
 q)read0 `:data/foo
-"\376 \007\000\000\000\000\000\003\000\000\000\000\000\000\000"
-"\000\000\000\000\000\000\000\024\000\000\000\000\000\000\000\036\000..
+"\376 \007\000\000\000\000\000\000\000\000\000\000\000\000\000"
+"\000\000\000\000\000\000\000\024\000\000\000\000\000\000\000\036\000\000\000..
 ```
 
 !!! danger "Setting variables in the KX namespaces can result in undesired and confusing behavior."
@@ -178,7 +193,7 @@ q)read0 `:data/foo
 
 ### Compression/Encryption
 
-For
+The following forms write `y` or splay `t` with compression or encryption:
 
 ```q
 (fil;lbs;alg;lvl) set y   / write y to fil, compressed and/or encrypted
@@ -194,15 +209,16 @@ q)(`:ztbl/;17;2;6) set t
 `:ztbl/
 ```
 
-For
+The following form takes a dictionary of specifications:
 
 ```q
 (dir;dic) set t            / splay t to dir, compressed
 ```
 
-the keys of `dic` are either column names of `t` or the null symbol `` ` ``. The value of each entry is an integer vector: `lbs`, `alg`, and `lvl`.
+The keys of `dic` are either column names of `t` or the null symbol `` ` ``. The value of each entry is an integer vector: `lbs`, `alg`, and `lvl`.
 
-Compression/encryption for unspecified columns is specified either by an entry for the null symbol (as below) or by [`.z.zd`](dotz.md#zzd-compressionencryption-defaults).
+To set compression or encryption for unspecified columns, add an entry for the null symbol, as in the following example, or set [`.z.zd`](dotz.md#zzd-compressionencryption-defaults).
+The example uses algorithm `5` (zstd) for the unspecified columns, which needs the zstd library to be installed.
 
 ```q
 q)m1:1000000
@@ -217,7 +233,9 @@ q)(`:ztbl/;dic) set t               / splay table compressed
 `:ztbl/
 ```
 
-!!! warning "Compression may speed up or slow down the execution of `set`. The [performance impact](../kb/file-compression.md#performance) depends mainly on the data characteristics and the storage speed."
+!!! warning "Compression and performance"
+
+    Compression can make `set` faster or slower. The [performance impact](../kb/file-compression.md#performance) depends mainly on the data characteristics and the storage speed.
 
 ----
 

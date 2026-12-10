@@ -9,7 +9,7 @@ _Raise to a power_
 
 ## `exp`
 
-_Raise e to a power_
+_Raise $e$ to a power_
 
 ```syntax
 exp x     exp[x]
@@ -41,14 +41,14 @@ q)exp 00:00:00 00:00:12 12:00:00
 ### Implicit iteration
 
 `exp` is an [atomic](../basics/atomic.md) function.
-It applies to [dictionaries and tables](../basics/math.md#dictionaries-and-tables)
+It applies to [dictionaries and tables](../basics/math.md#dictionaries-and-tables).
 
 ```q
 q)exp(1;2 3)
 2.718282
 7.389056 20.08554
 
-q)k:`k xkey update k:`abc`def`ghi from t:flip d:`a`b!(10 -21 3;4 5 -6)
+q)kt:`k xkey update k:`abc`def`ghi from t:flip d:`a`b!(10 -21 3;4 5 -6)
 
 q)exp d
 a| 22026.47 7.58256e-10 20.08554
@@ -61,7 +61,7 @@ a           b
 7.58256e-10 148.4132
 20.08554    0.002478752
 
-q)exp k
+q)exp kt
 k  | a           b
 ---| -----------------------
 abc| 22026.47    54.59815
@@ -81,8 +81,6 @@ range  f . f f f f f f f . f f f z f f f f
 
 Range: `fz`
 
-----
-
 ## `xexp`
 
 _Raise x to a power_
@@ -91,10 +89,8 @@ _Raise x to a power_
 x xexp y    xexp[x;y]
 ```
 
-Where `x` and `y` are numerics, returns as a float where `x` is
-
-- non-negative, x<sup>y</sup>
-- null or negative, `0n`
+Where `x` and `y` are numeric, returns $x^y$ as a float.
+The result is null if `x` or `y` is null, or if `x` is negative and `y` is not a whole number.
 
 ```q
 q)2 xexp 8
@@ -103,22 +99,24 @@ q)2 xexp 8
 q)-2 2 xexp .5
 0n 1.414214
 
+q)-2 -8 xexp 3
+-8 -512f
+
 q)1.5 xexp -4.2 0 0.1 0n 0w
 0.1821448 1 1.04138 0n 0w
 ```
 
-!!! warning "The calculation is performed as `exp y * log x`."
+!!! warning "Floating-point precision"
 
-    If `y` is integer, this is not identical to `prd y#x`.
-    
+    `xexp` computes the result in floating point. Where `y` is an integer, the result can differ in the last digits from `prd y#x`.
+
     ```q
     q)\P 0
-    q)prd 3#2
-    8
-    q)2 xexp 3
-    7.9999999999999982
-    q)exp 3 * log 2
-    7.9999999999999982
+    q)1.1 xexp 100
+    13780.612339822381
+    q)prd 100#1.1
+    13780.612339822379
+    q)\P 7
     ```
 
 `xexp` is a [multithreaded primitive](../kb/mt-primitives.md).
@@ -126,20 +124,20 @@ q)1.5 xexp -4.2 0 0.1 0n 0w
 ### Implicit iteration
 
 `xexp` is an [atomic](../basics/atomic.md) function.
-It applies to [dictionaries and keyed tables](../basics/math.md#dictionaries-and-tables)
+It applies to [dictionaries and tables](../basics/math.md#dictionaries-and-tables).
 
 ```q
 q)3 xexp(1;2 3)
 3f
 9 27f
 
-q)k:`k xkey update k:`abc`def`ghi from t:flip d:`a`b!(10 -21 3;4 5 -6)
+q)kt:`k xkey update k:`abc`def`ghi from t:flip d:`a`b!(10 -21 3;4 5 -6)
 
 q)3 xexp d
 a| 59049 9.559907e-11 27
 b| 81    243          0.001371742
 
-q)3 xexp k
+q)3 xexp kt
 k  | a            b
 ---| ------------------------
 abc| 59049        81

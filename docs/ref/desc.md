@@ -22,7 +22,7 @@ Where `x` is a
 - **mixed list**, returns the items sorted descending by datatype, then descending within datatype;
 - **nested list**, returns the items sorted descending lexicographically;
 - **dictionary**, returns it sorted by the values;
-- **table**, returns it sorted desceding lexicographically by the non-key columns.
+- **table**, returns it sorted descending lexicographically by the non-key columns.
 
 !!! info "Q chooses from a variety of sorting algorithms depending on the datatype and data distribution."
 
@@ -38,8 +38,9 @@ q)show l:desc (1;1b;"b";2009.01.01;"a";0)  / mixed list
 "a"
 1
 0
-q)type each l
--14 -10 -10 -7 -7 -1h                      / datatypes are sorted by their type number
+1b
+q)type each l                              / datatypes are sorted by their type number
+-14 -10 -10 -7 -7 -1h
 
 q)desc `a`b`c!2 1 3                        / dictionary
 c| 3
@@ -108,10 +109,10 @@ Where `x` is a symbol vector of column names defined in `y`, which is passed by
 `y` sorted in descending order by `x`.
 
 The sorted attribute is not set.
-The sort is stable, i.e. it preserves order amongst equals.
+The sort is stable; that is, it preserves order among equals.
 
 ```q
-q)show t:0N?([]sym:raze 2#/:`a`b`c; date:6#2025.01.01+til 2; val:50+6?10f)
+q)show t:([]sym:`c`a`b`b`a`c;date:2025.01.01 2025.01.02 2025.01.01 2025.01.02 2025.01.01 2025.01.02;val:51.95847 53.40721 50.54001 55.49794 53.83946 55.61526)
 sym date       val
 -----------------------
 c   2025.01.01 51.95847

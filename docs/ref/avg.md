@@ -163,7 +163,7 @@ q)0 wavg (1 2;3 4)
 0n 0n                     / since 4.0/4.1 2024.07.08, previously returned 0n
 ```
 
-IF `x` and `y` are conforming nested lists, the result has an atom for each sublist.
+If `x` and `y` are conforming nested lists, the result has an atom for each sublist.
 
 ```q
 q)(1 2;3 4) wavg (500 400; 300 200)
@@ -173,10 +173,12 @@ q)(1 2;3 4) wavg (500 400; 300 200)
 The financial analytic known as VWAP (volume-weighted average price) is a weighted average.
 
 ```q
+q)trade:([]sym:`a`a`b;price:10 11 20f;size:100 300 50)
 q)select size wavg price by sym from trade
 sym| price
 ---| -----
 a  | 10.75
+b  | 20
 ```
 
 `wavg` is an aggregate function, equivalent to `{(sum x*y)%sum x}`.
@@ -238,7 +240,7 @@ a        b
 15.5     4.5
 11.33333 5
 
-q)2 mavg k
+q)2 mavg kt
 k  | a    b
 ---| --------
 abc| 10   4

@@ -7,8 +7,6 @@ author: KX Systems, Inc., a subsidiary of KX Software Limited
 
 _Replace nulls_
 
-
-
 ## `^` Fill
 
 _Replace nulls_
@@ -17,7 +15,7 @@ _Replace nulls_
 x^y    ^[x;y]
 ```
 
-Where `x` and `y` are conforming lists or dictionaries
+Where `x` and `y` are [conforming](../basics/conformable.md) lists, dictionaries, or tables,
 returns `y` with any nulls replaced by the corresponding item of `x`.
 
 ```q
@@ -54,7 +52,7 @@ b| 2
 c| 30
 ```
 
-Fill is an atomic function.
+Fill is an [atomic function](../basics/atomic.md).
 
 ### Domain and range
 
@@ -84,7 +82,7 @@ v | v . v v v v v v v . v . . v n v v t
 t | t . t t t t t t t . t . . t n t t t
 ```
 
-For example, applying a long to a vector of integers will result in a vector of longs.
+For example, filling a vector of ints with a long produces a vector of longs.
 
 ```q
 q)type 0n 2 3i
@@ -95,12 +93,9 @@ q)type 5^0n 2 3i
 7h
 ```
 
-The possible range of output types are `bcdefghijmnpstuvxz`.
+The possible output types are `bcdefghijmnpstuvxz`.
 
-
- 
-[`^` Coalesce](coalesce.md) where `x` and `y` are keyed tables 
-
+Where `x` and `y` are keyed tables, refer to [`^` Coalesce](coalesce.md).
 
 ## `fills`
 
@@ -110,9 +105,9 @@ _Replace nulls with preceding non-nulls_
 fills x     fills[x]
 ```
 
-Where `x` is a list, returns `x` with any null items replaced by their preceding non-null values, if any.
+Where `x` is a list, dictionary, or table, returns `x` with any null items replaced by their preceding non-null values, if any.
 
-`fills` is a uniform function. 
+`fills` is a [uniform function](../basics/glossary.md#uniform-function).
 
 ```q
 q)fills 0N 2 3 0N 0N 7 0N
@@ -133,7 +128,7 @@ q)fills {(x where x=0W):0N;x} 0N 2 3 0W 0N 7 0W
 0N 2 3 3 3 7 7
 ```
 
-The keyword `fills` is defined as  `^\`, which fills forward, meaning that non-null items are filled over succeeding null items.
+The keyword `fills` is defined as `^\`, which fills forward: each null item takes the value of the nearest preceding non-null item.
 
 ```q
 q)fills 1 0N 3 0N 0N 5
@@ -151,7 +146,7 @@ e 3
 f 5
 ```
 
-To fill initial nulls apply the derived function as a binary.
+To fill initial nulls, apply the derived function as a binary.
 
 ```q
 q)fills 0N 0N 3 0N 5
@@ -160,3 +155,7 @@ q)0 ^\ 0N 0N 3 0N 5
 0 0 3 3 5
 ```
 
+----
+
+[`^` Coalesce](coalesce.md),
+[`null`](null.md)

@@ -131,7 +131,7 @@ q){a + b} . enlist[::]
 `d . i` returns an item from list or dictionary `d` as specified by successive items in list `i`. Since 4.1t 2022.03.25, `d` can be a persisted table.
 The result is found in `d` at depth `count i` as follows.
 
-The list `i` is a list of successive indexes into `d`. `i[0]` must be in the domain of `d@`. It selects an item of `d`, which is then indexed by `i[1]`, and so on.
+The list `i` is a list of successive indices into `d`. `i[0]` must be in the domain of `d@`. It selects an item of `d`, which is then indexed by `i[1]`, and so on.
 
 `( (d@i[0]) @ i[1] ) @ i[2]` …
 
@@ -188,7 +188,7 @@ q)count each d . (2 0; 0 1)
 2 2
 ```
 
-Note that items appear in the result in the same order as the indexes appear in `i`.
+Note that items appear in the result in the same order as the indices appear in `i`.
 
 The first item of `i` selects two items of `d`, as in `d@i[0]`. The second item of `i` selects two items from each of the two items just selected, as in `(d@i[0])@'i[1]`. Had there been a third vector item in `i`, say of count 5, then that item would select five items from each of the four items-at-depth 1 just selected, as in `((d@i[0])@'i[1])@''i[2]`, and so on.
 
@@ -357,7 +357,7 @@ A sequence of unaries `u`, `v`, `w`… can be composed with Apply At as `u@v@w@`
 All but the last `@` may be elided: `u v w@`. 
 
 ```q
-q)tc:til count@  / indexes of a list
+q)tc:til count@  / indices of a list
 q)tc "abc"
 "0 1 2"
 ```

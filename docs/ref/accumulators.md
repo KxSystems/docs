@@ -29,7 +29,7 @@ keywords: adverb, converge, dictionary, do, iterator, fold, kdb+, keyword, map, 
 v1, v2, v3: applicable value (rank 1-3)
 n:          integer≥0
 t:          unary truth map
-x, y:       arguments/indexes of v
+x, y:       arguments/indices of v
 </div>
 
 An accumulator is an [iterator](iterators.md) that takes an [applicable value](../basics/glossary.md#applicable-value) as argument and derives a function that evaluates the value, first on its entire (first) argument, then on the results of **successive** evaluations.

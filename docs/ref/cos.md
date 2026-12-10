@@ -21,19 +21,21 @@ of `x`, taken to be in radians. The result is between `-1` and `1`, or null if t
 
 `acos`
 
-: the [arccosine](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions#Basic_properties) of `x`; that is, the value whose cosine is `x`. The result is in radians and lies between 0 and &pi;. (The range is approximate due to rounding errors).
-Null is returned if the argument is not between -1 and 1.
+: the [arccosine](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions#Basic_properties) of `x`; that is, the value whose cosine is `x`. The result is in radians and lies between 0 and &pi;. (The range is approximate due to rounding errors.)
+Null is returned if the argument is not between `-1` and `1`.
 
 ```q
 q)cos 0.2                       / cosine
 0.9800666
-q)min cos 10000?3.14159265
--1f
-q)max cos 10000?3.14159265
-1f
+q)cos 0 3.141592653589793
+1 -1f
+q)cos 0n 0w
+0n 0n
 
 q)acos -0.4                     / arccosine
 1.982313
+q)acos 2
+0n
 ```
 
 `cos` and `acos` are [multithreaded primitives](../kb/mt-primitives.md).
