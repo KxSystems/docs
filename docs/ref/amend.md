@@ -326,7 +326,7 @@ Syntax: `@[x;i;f;v]`
 Where
 
 - `x` is a list (or file symbol, see Tip)
-- `i` is an int vector of indexes of `x`
+- `i` is an int vector of indices of `x`
 - `f` is a function
 - `a` is an atom in the domain of the second argument of `f`
 - `v` is a vector in the domain of the second argument of `f`

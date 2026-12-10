@@ -74,7 +74,7 @@ _Descending grade_
 idesc x    idesc[x]
 ```
 
-Where `x` is a list or dictionary, returns the indexes needed to sort it in descending order.
+Where `x` is a list or dictionary, returns the indices needed to sort it in descending order.
 
 ```q
 q)L:2 1 3 4 2 1 2

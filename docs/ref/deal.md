@@ -35,7 +35,7 @@ returns `abs[x]` randomly selected items of `y`.
 Where `x` is
 
 -   **positive** items are selected independently (Roll)
--   **negative** and `x>=neg count y`, items are selected from different indexes of `y` (Deal)
+-   **negative** and `x>=neg count y`, items are selected from different indices of `y` (Deal)
 
 ```q
 q)5?`Arthur`Steve`Dennis

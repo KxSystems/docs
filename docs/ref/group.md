@@ -1,6 +1,6 @@
 ---
 title: group | Reference | kdb+ and q documentation
-description: group is a q keyword that returns a dictionary in which the keys are the distinct items of its argument, and the values the indexes where the distinct items occur.
+description: group is a q keyword that returns a dictionary in which the keys are the distinct items of its argument, and the values the indices where the distinct items occur.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
 # `group`
@@ -11,7 +11,7 @@ _Group a list by values_
 group x     group[x]
 ```
 
-Returns a dictionary in which the keys are the distinct items of `x`, and the values the indexes where the distinct items occur.
+Returns a dictionary in which the keys are the distinct items of `x`, and the values the indices where the distinct items occur.
 
 The order of the keys is the order in which they appear in `x`.
 

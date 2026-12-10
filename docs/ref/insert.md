@@ -16,7 +16,7 @@ Where
 - `x` is a symbol atom naming a non-splayed table
 - `y` is one or more records that match the columns of `x` or, if `x` is undefined, a table
 
-inserts `y` into the table named by `x` and returns the new row indexes. 
+inserts `y` into the table named by `x` and returns the new row indices. 
 
 !!! warning "The left argument is the name of a table as a symbol atom."
 

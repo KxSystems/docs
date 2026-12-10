@@ -19,14 +19,14 @@ Where
 - `x` is a **non-decreasing list of integers** in the domain `til count y`
 - `y` is a list or table
 
-returns `y` cut at the indexes given in `x`. The result is a list with the same count as `x`. Refer to the examples for how exactly the cut is constructed:
+returns `y` cut at the indices given in `x`. The result is a list with the same count as `x`. Refer to the examples for how exactly the cut is constructed:
 
 ```q
 q)2 4 9 _ til 10           /first result item starts at index 2
 2 3
 4 5 6 7 8
 ,9
-q)2 4 4 9 _ til 10         /cuts are empty for duplicate indexes
+q)2 4 4 9 _ til 10         /cuts are empty for duplicate indices
 2 3
 `long$()
 4 5 6 7 8

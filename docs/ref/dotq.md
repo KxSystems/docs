@@ -1365,7 +1365,7 @@ q)cols .Q.id(`$("3aa";"_aa";"_aa"))xcol([]1 2;3 4;5 6)
 Where
 
 * `x` is a partitioned table
-* `y` is a **long** int vector of row indexes into `x`
+* `y` is a **long** int vector of row indices into `x`
 
 returns rows `y` from `x`.
 

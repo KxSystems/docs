@@ -90,6 +90,7 @@ Where
 - `ps` is a list of column names
 
 deletes columns `ps` from `x`.
+`delete` ignores names in `ps` that are not columns of `x`.
 The remaining columns keep their attributes.
 
 ```q
@@ -160,6 +161,7 @@ Where
 - `ps` is a symbol atom or vector of names defined in it
 
 deletes the named objects from the namespace, or all objects if you omit `ps`.
+`delete` ignores names in `ps` that are not defined in the namespace.
 
 ```q
 q).test.a:1
