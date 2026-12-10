@@ -1,89 +1,73 @@
 ---
-title: Segmented databases | Database | Documentation for q and kdb+
-description: How to segment a kdb+ database across multiple storage devices
-author: Stephen Taylor
+title: Segmented databases | kdb+ and q documentation
+description: How to segment a kdb+ database across multiple storage devices.
+author: KX Systems, Inc., a subsidiary of KX Software Limited
 date: October 2020
 ---
 # Segmented databases
 
+You can distribute partitioned tables across multiple storage devices to:
 
-Partitioned tables can be distributed across multiple storage devices to
+- Give them more space
+- Support parallelization
 
--   give them more space
--   support parallelization
-
-The root of a segmented database contains only the sym list and a file `par.txt`, which is used to unify the partitions of a database, presenting them as a single database for querying.
-
+The root of a segmented database contains only the `sym` list and a file `par.txt`, which unifies the partitions of a database, presenting them as a single database for querying.
 
 ## `par.txt`
 
-File `par.txt` defines the top-level partitioning of the database into directories. Each row of `par.txt` is a directory path. Each such directory is itself partitioned in the usual way, typically by date. The directories should not be empty. 
-<!-- The `par.txt` file should be created in the main database directory. -->
+File `par.txt` defines the top-level partitioning of the database into directories. Each row of `par.txt` is a directory path. Each such directory follows the usual partitioning, typically by date. The directories must not be empty.
+
+In the following layout, `par.txt` and `sym` sit on the first device, and each remaining device holds whole date partitions, each with the same table directories:
 
 ```txt
-DISK 0             DISK 1                     DISK 2  
-db                 db                        db             
-├── par.txt        ├── 2020.10.03            ├── 2020.10.04                         
-└── sym            │   ├── quotes            │   ├── quotes                         
-                   │   │   ├── price         │   │   ├── price                            
-                   │   │   ├── sym           │   │   ├── sym                          
-                   │   │   └── time          │   │   └── time                           
-                   │   └── trades            │   └── trades                         
-                   │       ├── price         │       ├── price                            
-                   │       ├── sym           │       ├── sym                          
-                   │       ├── time          │       ├── time                           
-                   │       └── vol           │       └── vol                          
-                   ├── 2020.10.05            ├── 2020.10.06                         
-                   │   ├── quotes            │   ├── quotes      
-               ..                    ..
+DISK 0             DISK 1                     DISK 2
+db                 db                        db
+├── par.txt        ├── 2020.10.03            ├── 2020.10.04
+└── sym            │   ├── quotes            │   ├── quotes
+                   │   │   ├── price         │   │   ├── price
+                   │   │   ├── sym           │   │   ├── sym
+                   │   │   └── time          │   │   └── time
+                   │   └── trades            │   └── trades
+                   │       ├── price         │       ├── price
+                   │       ├── sym           │       ├── sym
+                   │       ├── time          │       ├── time
+                   │       └── vol           │       └── vol
+                   ├── 2020.10.05            ├── 2020.10.06
+                   │   ├── quotes            │   ├── quotes
+                   ..                        ..
 ```
 
-`par.txt` for the above:
+The matching `par.txt`:
 
 ```txt
 /1/db
 /2/db
 ```
 
-!!! danger "Do not end the paths with a folder delimiter"
+!!! danger "Do not end the paths with a directory delimiter"
 
-      `/0/db` is good, but `/0/db/` can be bad, depending on the filesystem.
+      Write `/1/db`, not `/1/db/`. Depending on the file system, the trailing slash can leave q unable to resolve the segment.
 
-### Using symlinks
+## Work with segmented databases
 
-Security related options such as [`reval`](../ref/eval.md#reval), or the command line option [`-u 1`](../basics/cmdline.md#-u-usr-pwd), restrict access to within the current directory. 
-This can prevent users from accessing a segmented database when `par.txt` contains references to partitions that are situated outside the current directory.
+You create and modify segmented databases in exactly the same way as [partitioned tables](partition.md). The only addition is the `par.txt` file, which is a plain text file you can maintain by hand.
 
-In order to provide access, symlinks can be used. An example of using symlinks is as follows:
+### Find the segment of a partition
 
-```bash
-$ ln -s /db1 db1$
-$ ln -s /db2 db2$
-$ ls -l
-total 16
-lrwxr-xr-x  1 user  kx   6 18 Sep 12:30 db1$ -> /db1
-lrwxr-xr-x  1 user  kx   6 18 Sep 12:30 db2$ -> /db2
--rw-r--r--  1 user  kx  10 18 Sep 12:30 par.txt
--rw-r--r--  1 user  kx  48 18 Sep 12:30 sym
-$ cat par.txt
-db1$
-db2$
+[`.Q.pd`](../ref/dotq.md#pd-modified-partition-locations) lists the directory that holds each partition, conformant to the partition values in [`.Q.pv`](../ref/dotq.md#pv-modified-partition-values). In a segmented database, it shows which segment holds each partition. For example, with a `par.txt` that lists the segments `../s1` and `../s2`:
+
+```q
+q).Q.pv!.Q.pd
+2026.04.10| :./../s1
+2026.04.11| :./../s2
+2026.04.12| :./../s1
 ```
 
-Using a trailing `$` in the directory name ensures the originating symlinks are not picked up by kdb+, instead using the directory referenced.
+## Parallel queries
 
-## Multithreading
+Segments pay off most with [secondary threads](../basics/cmdline.md#-s-secondary-threads). A query on a partitioned table in a segmented database uses the secondary threads across segments and, since 4.1 2025.01.17, also across the partitions within each segment.
 
-Segmentation is particularly useful in combination with multithreading. 
-
-[Starting kdb+ with secondary threads](../basics/cmdline.md#-s-secondary-threads), with each partition in `par.txt` on a separate local disk, the partitions in `par.txt` are allocated to secondary threads on a round robin.
-That is, if kdb+ is started with `n` secondary threads, then partition `p` is assigned to secondary thread `p mod n`. This gives maximum parallelization for queries over date ranges.
-
-Each thread gets its own disk or disks, and there should be no disk contention, i.e. not more than one thread issuing commands to any one disk. 
-
-Ideally there is one disk per thread. This works best where the disks have fully independent access paths CPU-disk controller-disk, but may be of little use with shared access due to disk contention, e.g. with SAN/RAID.
-
-For example, `par.txt` might be:
+Put each segment on its own disk, with an independent path from CPU through disk controller to disk, so that threads reading different segments do not compete for the same device. On shared storage, such as a SAN or RAID array, the threads contend for the same disks, and segmenting gains little. For example, a `par.txt` for four local disks:
 
 ```txt
 /0/db
@@ -92,44 +76,44 @@ For example, `par.txt` might be:
 /3/db
 ```
 
-with directories :
-
-```bash
-~$ ls /0/db
-2019.06.01 2019.06.05 2019.06.11 ...
-
-~$ ls /1/db
-2019.06.02 2019.06.06 2019.06.12 ...
-
-...
-```
-
-Since 4.1 2025.01.17 queries on partitioned tables in segmented databases use secondary threads if available on each segment and partition. Previously parallelism was only at the segment level.
-
-
 ## Considerations
 
-Partition data correctly: data for a particular date must reside in the partition for that date.
+- Partition data correctly: the data for a date must be in the partition for that date. [`.Q.par`](../ref/dotq.md#par-get-expected-partition-location) returns the segment where q expects a partition to be.
+- Segments apply to both reads and writes.
+- The directories listed in `par.txt` can contain only database subdirectories. Any other file or directory in them causes an error.
+- The same partition name can appear in more than one segment. For example, you can split the symbols for a date, with A–M in `/1/db` and N–Z in `/2/db`. Aggregations give correct results as long as the data is split, not duplicated.
 
-:fontawesome-solid-book: 
-[`.Q.par`](../ref/dotq.md#par-get-expected-partition-location)
+## Using symlinks
 
-The secondary/directory partitioning is for both read and write.
+Security-related options such as [`reval`](../ref/eval.md#reval) or the command-line option [`-u 1`](../basics/cmdline.md#-u-usr-pwd) restrict access to within the current directory. That restriction can prevent users from reaching a segmented database when `par.txt` references partitions outside the current directory.
 
-The directories pointed to in `par.txt` may contain only appropriate database subdirectories. Any other content (file or directory) will give an error.
+To provide access, use symbolic links (symlinks). Create one per segment:
 
-The same subdirectory name may be in multiple `par.txt` partitions. For example, this would allow symbols to be split, as in A-M on `/0/db`, N-Z on `/1/db`. Aggregations are handled correctly, as long as data is properly split (not duplicated). Note that in this case, the same day would appear on multiple partitions.  There was a 2-billion row limit prior to version 3 of kdb+, which could use this method as a work around.
+```bash
+ln -s /db1 db1$
+ln -s /db2 db2$
+```
 
-----
-:fontawesome-solid-bolt:
-[Multithreading primitives](../kb/mt-primitives.md)
-<br>
-:fontawesome-solid-database:
-[Multi-partitioned kdb+ databases](../wp/multi-partitioned-dbs/index.md)
-<br>
-:fontawesome-regular-map:
-[Multithreading in kdb+](../wp/multi-thread/index.md)
-<br>
-:fontawesome-solid-street-view:
-_Q for Mortals_ 
-[§14.4 Segmented Tables](/q4m3/14_Introduction_to_Kdb+/#144-segmented-tables)
+The database root then holds the links alongside `par.txt` and `sym`:
+
+```txt
+total 16
+lrwxr-xr-x  1 user  kx   6 18 Sep 12:30 db1$ -> /db1
+lrwxr-xr-x  1 user  kx   6 18 Sep 12:30 db2$ -> /db2
+-rw-r--r--  1 user  kx  10 18 Sep 12:30 par.txt
+-rw-r--r--  1 user  kx  48 18 Sep 12:30 sym
+```
+
+and `par.txt` names the links rather than the absolute paths:
+
+```txt
+db1$
+db2$
+```
+
+A trailing `$` in the directory name makes kdb+ skip the symbolic links themselves and use the directories they point to.
+
+## Next steps
+
+- [Loading a database](loading-db.md)
+- [Compression](file-compression.md)

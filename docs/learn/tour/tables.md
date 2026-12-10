@@ -199,8 +199,8 @@ If your table exceeds disk size, you can _segment_ it. (This can also improve I/
 [`save`](../../ref/save.md)
 <br>
 :fontawesome-solid-graduation-cap:
-[Splayed tables](../../kb/splayed-tables.md),
-[Partitioned tables](../../kb/partition.md)
+[Splayed tables](../../database/splayed-tables.md),
+[Partitioned tables](../../database/partition.md)
 <br>
 :fontawesome-solid-graduation-cap:
 _Q for Mortals_ [§8. Tables](/q4m3/8_Tables/), 

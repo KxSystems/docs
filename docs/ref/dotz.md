@@ -1175,7 +1175,7 @@ q).z.z
 .z.zd:dict
 ```
 
-Integers `lbs`, `alg`, and `lvl` are [compression parameters](../kb/file-compression.md) and/or [encryption parameters](../kb/dare.md#configuration).
+Integers `lbs`, `alg`, and `lvl` are [compression parameters](../database/file-compression.md) and/or [encryption parameters](../kb/dare.md#configuration).
 They set default values for logical block size, compression/encryption algorithm and compression level that apply when saving to files.
 Encryption available since 4.0 2019.12.12.
 
@@ -1238,7 +1238,7 @@ q)\x .z.zd            / clear zip defaults
 
 [`-21!x`](../basics/internal.md#-21x-compressionencryption-stats) (compression/encryption stats), [`set`](get.md#set) (per file/dir compression)
 
-[File compression](../kb/file-compression.md)
+[File compression](../database/file-compression.md)
 <br>
 
 [Data at rest encryption (DARE)](../kb/dare.md)

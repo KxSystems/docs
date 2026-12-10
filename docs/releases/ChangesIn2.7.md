@@ -16,7 +16,7 @@ Below is a summary of changes from V2.7.
 
 Previous versions of kdb+ were already able to exploit file systems such as ZFS and NTFS that feature compression. kdb+ V2.7 extends this with built-in file compression with a choice of algorithms and compression levels using a common file format across all supported operating systems.
 
-For further details, please see the [file compression FAQ](../kb/file-compression.md)
+For further details, please see the [file compression FAQ](../database/file-compression.md)
 
 ## Symbol Internalization – enhanced scalability
 

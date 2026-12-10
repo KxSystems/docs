@@ -89,4 +89,4 @@ q)h"system\"pwd\""
 [`value`](value.md)
 <br>
 
-[Table counts in a partitioned database](../kb/partition.md#table-counts)
+[Table counts in a partitioned database](../database/partition.md#table-counts)

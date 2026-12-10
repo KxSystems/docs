@@ -75,7 +75,7 @@ q){`a set x} peach 0 1
 fails and signals `noupdate` as it is executed from within secondary threads.
 
 :fontawesome-solid-graduation-cap:
-[Table counts in a partitioned database](../kb/partition.md#table-counts)
+[Table counts in a partitioned database](../database/partition.md#table-counts)
 
 `peach` defaults to `each` when no secondary threads are specified on startup. 
 It then executes on the only available thread, the main kdb+ thread.

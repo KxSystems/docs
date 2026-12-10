@@ -6,7 +6,7 @@ date: February 2025
 ---
 # Overview
 
-In this document, we compare compression algorithms using a popular financial dataset from the New York Stock Exchange (NYSE). There are [three key metrics](../file-compression.md#performance) to evaluate compression algorithms.
+In this document, we compare compression algorithms using a popular financial dataset from the New York Stock Exchange (NYSE). There are [three key metrics](../../database/file-compression.md#measure-the-impact-on-your-own-hardware) to evaluate compression algorithms.
 
    1. **Compression ratio**
    1. **Compression speed**

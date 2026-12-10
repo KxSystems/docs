@@ -268,7 +268,7 @@ It is often the case that a kdb+ application receives an ID field which does not
 [Enumerations](../basics/enumerations.md)
 <br>
 :fontawesome-solid-graduation-cap:
-[Splayed tables](../kb/splayed-tables.md)
+[Splayed tables](../database/splayed-tables.md)
 
 The problem with using char vector is that it is not an atom, so attributes cannot be applied, and searches on char vectors are very slow. In this case, it is worth considering GUID, which can be used for storing 16-byte values.
 

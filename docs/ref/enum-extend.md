@@ -107,7 +107,7 @@ Enum Extend is a uniform function.
 [File system](../basics/files.md)
 <br>
 
-[Enumerating symbol columns in a table](../kb/splayed-tables.md#enumerating-symbol-columns)
+[Enumerating symbol columns in a table](../database/splayed-tables.md#enumerating-symbol-columns)
 <br>
  
 _Q for Mortals_

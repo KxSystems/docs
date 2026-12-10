@@ -61,7 +61,7 @@ b| 3
 c| 5
 ```
 
-[Table counts in a partitioned database](../kb/partition.md#table-counts)
+[Table counts in a partitioned database](../database/partition.md#table-counts)
 
 ## `mcount`
 

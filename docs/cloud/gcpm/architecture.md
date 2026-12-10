@@ -217,7 +217,7 @@ Persistent Disks in Google Cloud allow simultaneous readers, so they can be atta
 
 Persistent Disk’s automatic encryption helps protect sensitive data at the lowest level of the infrastructure.
 
-The limitation of Persistent Disks is that they can be mounted in read-write mode only to a single VM. When EOD [splaying](../../kb/splayed-tables.md) happens, the Persistent Disk needs to be unmounted from another VM, (i.e. all extra HDBs need to be shut down).
+The limitation of Persistent Disks is that they can be mounted in read-write mode only to a single VM. When EOD [splaying](../../database/splayed-tables.md) happens, the Persistent Disk needs to be unmounted from another VM, (i.e. all extra HDBs need to be shut down).
 
 Local SSD can be mounted to a single VM. They have higher throughput and lower latency (especially with NVMe interface) at the expense of functionality including redundancy and snapshots. Local SSD with write-cache-flushing disabled can be a great choice for TP logs. Mirrored HDBs for target groups like quants also require maximal speed; redundancy and snapshots are less important here.
 

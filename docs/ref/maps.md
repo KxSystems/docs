@@ -219,7 +219,7 @@ v1 peach list
 Parallel processing
 <br>
 
-[Table counts in a partitioned database](../kb/partition.md#table-counts)
+[Table counts in a partitioned database](../database/partition.md#table-counts)
 <br>
 
 _Q for Mortals_
@@ -395,7 +395,7 @@ q)i'[a;b;c]
 ```
 
 
-[Table counts in a partitioned database](../kb/partition.md#table-counts)
+[Table counts in a partitioned database](../database/partition.md#table-counts)
 
 
 ## Empty lists

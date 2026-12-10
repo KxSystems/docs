@@ -114,7 +114,7 @@ q)save `:path/to/sp.xls         / Excel spreadsheet
 
 Other [`save`](../../ref/save.md) formats include CSV, plain text and XML. 
 
-Large tables can be [splayed](../../kb/splayed-tables.md) (each column written as its own file) and [partitioned](../../kb/partition.md) into time periods. 
+Large tables can be [splayed](../../database/splayed-tables.md) (each column written as its own file) and [partitioned](../../database/partition.md) into time periods. 
 
 
 ### CSVs
@@ -556,10 +556,10 @@ Browse to `http://localhost:8090`.
 ## Historical database
 
 A historical database (HDB) holds data before today. Its tables are stored on disk, being too large for memory.
-Large tables are usually stored _splayed_ (each column in its own file) and _partitioned_ by date. Very large databases can be further split into segments listed in [`par.txt`](../../kb/partition.md), for example across several drives. Partitions can be allocated to secondary threads, so queries over a range of dates run in parallel.
+Large tables are usually stored _splayed_ (each column in its own file) and _partitioned_ by date. Very large databases can be further split into segments listed in [`par.txt`](../../database/partition.md), for example across several drives. Partitions can be allocated to secondary threads, so queries over a range of dates run in parallel.
 
 :fontawesome-regular-hand-point-right:
-[Splayed tables](../../kb/splayed-tables.md),
+[Splayed tables](../../database/splayed-tables.md),
 [Partitioned tables](/q4m3/14_Introduction_to_Kdb+/#143-partitioned-tables)
 
 The script :fontawesome-brands-github:[`KxSystems/cookbook/start/buildhdb.q`](https://github.com/KxSystems/cookbook/blob/master/start/buildhdb.q) builds a month of random trade and quote data in `start/db`.

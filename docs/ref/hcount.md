@@ -47,7 +47,7 @@ q)hcount`:nosuch
 [File system](../basics/files.md)
 <br>
 
-[File compression](../kb/file-compression.md)
+[File compression](../database/file-compression.md)
 <br>
 
 [Data at rest encryption (DARE)](../kb/dare.md)
