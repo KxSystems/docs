@@ -52,7 +52,7 @@ It also blocks all system calls that change state.
 
 That is, when it evaluates a message from a client, `reval`
 
-- prevents amendment of globals
+- prevents amending globals
 - blocks all writes to the file system
 - allows read access only to files in the working directory and below
 - blocks [`exit`](exit.md) (since V4.1t 2021.07.12) and opening a file with [`hopen`](hopen.md) (since 4.1t 2021.10.13, 4.0 2023.08.11)
