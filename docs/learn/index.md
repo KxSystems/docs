@@ -15,7 +15,7 @@ Install](install.md "How to install kdb+")
 {: .md-button}
 
 [<span style="font-size: 3em">:fontawesome-solid-person-hiking:</span><br/>
-Mountain tour](tour/index.md "A one-page rapid tour of the q language")
+Brief introduction](introduction.md "A one-page introduction to q and kdb+")
 {: .md-button}
 
 [<span style="font-size: 3em">:fontawesome-brands-python:</span><br/>
@@ -39,7 +39,7 @@ Q by examples](q-by-examples.md "An introduction to q through examples")
 {: .md-button}
 
 [<span style="font-size: 3em">:fontawesome-solid-database:</span><br/>
-Starting kdb+](tour/index.md "Getting started on real-time and historical database")
+Starting kdb+](introduction.md "Getting started on real-time and historical database")
 {: .md-button}
 
 [<span style="font-size: 3em">:fontawesome-solid-book-open-reader:</span><br/>

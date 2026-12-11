@@ -598,7 +598,7 @@ To access the UI, start the smart-meter demo database on port 5600 and point you
 
 ## What next?
 
-Start building your own database? A good way to start is to [load some data from CSV](../kb/loading-from-large-files.md).
+Start building your own database? A good way to start is to [load some data from CSV](basics/work_with_files/text-files.md).
 
 Or perhaps try one of the other [tutorials](index.md).
 

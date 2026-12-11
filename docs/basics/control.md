@@ -27,7 +27,7 @@ Evaluation is controlled by
 
 
 :fontawesome-solid-book-open:
-    [Debugging](debug.md)
+    [Debugging](../learn/basics/debug.md)
 
 ## Iterators
 

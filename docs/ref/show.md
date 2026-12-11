@@ -38,4 +38,4 @@ q)a~(::)
 [Display](display.md)
 <br>
 
-[Debugging](../basics/debug.md)
+[Debugging](../learn/basics/debug.md)

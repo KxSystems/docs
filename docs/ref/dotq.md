@@ -932,7 +932,7 @@ q).Q.fs[{0N!("SSSSSSID";",")0:x}]`:potamus.csv
 120
 ```
 
-[Loading from large files](../kb/loading-from-large-files.md)
+[Loading from large files](../learn/basics/work_with_files/text-files.md)
 
 ## `ft` (apply simple)
 
@@ -1972,7 +1972,7 @@ Where `x` is a [backtrace object](#trp-extend-trap-at) returns it as a string fo
 
 Since V3.5 2017.03.15.
 
-[Debugging](../basics/debug.md)
+[Debugging](../learn/basics/debug.md)
 
 ## `sha1` (SHA-1 encode)
 
@@ -2070,7 +2070,7 @@ q)1@(h"f `a")1;    / output the backtrace string to stdout
 
 Since V3.5 2017.03.15.
 
-[Debugging](../basics/debug.md)
+[Debugging](../learn/basics/debug.md)
 
 ## `trpd` (extend trap)
 
@@ -2111,7 +2111,7 @@ Use .Q.trp as a simpler form of .Q.trpd, for unary values.
 
 Since 4.1 2024.03.12.
 
-[Debugging](../basics/debug.md)
+[Debugging](../learn/basics/debug.md)
 
 ## `ts` (time and space)
 

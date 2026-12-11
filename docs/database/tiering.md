@@ -123,7 +123,7 @@ A query that doesn't name the column never touches the slow tier at all, which i
 
 ??? warning "For a nested column, move all of its files, not just the name"
 
-    q stores a nested column as several files: `col` is an index into the data, while `col#` holds the actual bytes — and `col##` too, enumerating the symbols, if the column contains any (see [mapped lists](object.md#mapped-lists)).
+    q stores a nested column as several files: `col` is an index into the data, while `col#` holds the actual bytes — and `col##` too, enumerating the symbols, if the column contains any (see [mapped lists](../learn/basics/work_with_files/kdb-files.md#mapped-lists)).
 
 The `.d` is typically tiny, so keep it in the table directory rather than moving it with any one column.
 

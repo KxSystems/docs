@@ -10,7 +10,7 @@ keywords: kdb+, q, maintenance, schema, partition consistency, .Q.chk, .Q.bv, db
 
 _This page explains how to keep a partitioned kdb+ database consistent and how to change its schema after the data is written. It covers filling gaps where a table is missing from a partition, and adding, renaming, casting, or removing columns across every partition at once._
 
-Writing a database is one operation. [`set`](../ref/get.md#set) persists a [flat](object.md) or [splayed](splayed-tables.md) table. `set` or [`.Q.dpft`](../ref/dotq.md#dpft-save-table) writes [partitioned](partition.md) ones. What takes work is everything afterwards, because schemas change:
+Writing a database is one operation. [`set`](../ref/get.md#set) persists a [flat](../learn/basics/work_with_files/kdb-files.md) or [splayed](splayed-tables.md) table. `set` or [`.Q.dpft`](../ref/dotq.md#dpft-save-table) writes [partitioned](partition.md) ones. What takes work is everything afterwards, because schemas change:
 
 - Adding, renaming, or removing tables
 - Adding or modifying columns

@@ -37,7 +37,7 @@ KX customers can lift and shift their kdb+ plants to the cloud and exploit virtu
 ## Architectural components
 
 The core of a kdb+ tick-capture system is called kdb+tick.
-The [kdb+tick](../../learn/tour/index.md#realtime-database) architecture allows the capture, processing, and querying of timeseries data against real-time, streaming and historical data.
+The [kdb+tick](../../learn/introduction.md#from-language-to-architecture-kdb-tick) architecture allows the capture, processing, and querying of timeseries data against real-time, streaming and historical data.
 
 This reference architecture describes a full solution running kdb+tick within Amazon Web Services (AWS) which consists of these bare-minimum functional components:
 

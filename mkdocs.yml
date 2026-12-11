@@ -118,15 +118,34 @@ nav:
     - Licenses: learn/licensing.md
   - Learn:
     - Overview: learn/index.md
-    - Mountain tour:
-      - Overview: learn/tour/overview.md
-      - Begin here: learn/tour/index.md
-      - The q session: learn/tour/session.md
-      # - Databases: learn/tour/databases.md
-      - Tables: learn/tour/tables.md
-      - CSVs: learn/tour/csvs.md
-      - Scripts: learn/tour/scripts.md
-      - IDE: learn/tour/ide.md
+    - Brief introduction: learn/introduction.md
+    - Basics:
+      - Use the q terminal (REPL): learn/basics/use-the-q-terminal.md
+      - Data structures:
+        - Overview: learn/basics/data_structures/overview.md
+        - Atoms: learn/basics/data_structures/atoms.md
+        - Lists: learn/basics/data_structures/lists.md
+        - Dictionaries: learn/basics/data_structures/dictionaries.md
+        - Tables: learn/basics/data_structures/tables.md
+        - Keyed tables: learn/basics/data_structures/keyed-tables.md
+        - Table dictionaries: learn/basics/data_structures/table-dictionary.md
+      - Work with functions: learn/basics/work-with-functions.md
+      - Use iterators: learn/basics/use-iterators.md
+      - Work with files:
+        - Overview: learn/basics/work_with_files/overview.md
+        - Text files: learn/basics/work_with_files/text-files.md
+        - Binary files: learn/basics/work_with_files/binary-files.md
+        - kdb+ files: learn/basics/work_with_files/kdb-files.md
+        - External file formats: learn/basics/work_with_files/external-files.md
+        - File utilities: learn/basics/work_with_files/utilities.md
+      - Control execution: learn/basics/control-execution.md
+      - Protected evaluation: learn/basics/protected-evaluation.md
+      - Develop scripts: learn/basics/use-scripts.md
+      - Join tables: learn/basics/joins.md
+      - Keep a process running: learn/basics/keep-processes-running.md
+      - Debug: learn/basics/debug.md
+      - Line editing: learn/basics/line-editing.md
+      - Memory management: learn/basics/memory-management.md
     - Q for quants: learn/brief-introduction.md
     - Q by Examples: learn/q-by-examples.md
     - Q for Mortals 3: https://code.kx.com/q4m3/
@@ -194,7 +213,6 @@ nav:
         - WebSockets: kb/websockets.md
       - Tools:
         - Code profiler: kb/profiler.md
-        - Debugging: basics/debug.md
         - Errors: basics/errors.md
         - man.q: about/man.md
         - Unit tests: kb/unit-tests.md
@@ -208,9 +226,7 @@ nav:
         - Unicode: kb/unicode.md
       - DevOps:
         - CPU affinity: kb/cpu-affinity.md
-        - Daemon: kb/daemon.md
         - Firewalling: kb/firewalling.md
-        - inetd, xinetd: kb/inetd.md
         - Linux production notes: kb/linux-production.md
         - File system comparison: kb/filesystemTestByNano.md
         - Log Files: kb/logging.md
@@ -218,7 +234,6 @@ nav:
         - Multiple versions: kb/versions.md
         - Parallel processing: basics/peach.md
         - Performance tips: kb/performance-tips.md
-        - Shebang script: develop/shebang.md
         - Surveillance latency: wp/surveillance-latency/index.md
         - Windows service: kb/windows-service/index.md
       # - Environment: basics/environment.md
@@ -241,7 +256,6 @@ nav:
       - Disaster recovery: wp/disaster-recovery/index.md
       - Kubernetes: 'https://youtu.be/jqtkkCqBvr4'
       - Order Book: wp/order-book.md
-      - Alternative in-memory layouts: kb/alternative-in-memory-layouts.md
       - Corporate actions: kb/corporate-actions.md
       - Advanced:
         - Distributed systems: wp/query-interface.md
@@ -314,7 +328,6 @@ nav:
   - Database:
     - Overview: database/index.md
     - Persisting tables:
-      - Working with q files: database/object.md
       - Splayed tables: database/splayed-tables.md
       - Partitioned tables: database/partition.md
       - Segmented databases: database/segment.md
@@ -328,7 +341,6 @@ nav:
     - Historical database (HDB): database/hdb.md
     - Handling concurrent queries: database/concurrency.md
     - Populating tables:
-      - Loading from large files: kb/loading-from-large-files.md
       - Data loaders: wp/data-loaders/index.md
       - From MDB via ODBC: database/mdb-odbc.md
     - Compression:
@@ -573,7 +585,6 @@ nav:
     - Tables: kb/faq.md
     - Variadic syntax: basics/variadic.md
   - Datatypes:
-    - Overview: learn/tour/datatypes.md
     - Reference: basics/datatypes.md
   - KDB-X Python: 'https://code.kx.com/pykx'
   - Help and Support:

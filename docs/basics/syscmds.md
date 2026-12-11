@@ -1073,7 +1073,7 @@ q)
 ```
 
 :fontawesome-solid-book-open:
-[Debugging](debug.md)
+[Debugging](../learn/basics/debug.md)
 
 
 !!! warning "Without a suspension, `\` toggles in an out of the k interpreter."

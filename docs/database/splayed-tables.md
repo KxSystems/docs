@@ -60,7 +60,7 @@ $ ls -a trade
 
 ## `rsave` and `rload`
 
-[`rsave`](../ref/save.md#rsave) is [`save`](object.md) for a splayed table: instead of one file it writes a directory holding one file per column. Like `save`, it takes the name of a global and derives the directory name from it, so it gives you no say in where the directory lands.
+[`rsave`](../ref/save.md#rsave) is [`save`](../learn/basics/work_with_files/kdb-files.md) for a splayed table: instead of one file it writes a directory holding one file per column. Like `save`, it takes the name of a global and derives the directory name from it, so it gives you no say in where the directory lands.
 
 ```q
 q)t: ([] a: 1 2 3; b: 4 5 6)
@@ -75,7 +75,7 @@ $ ls -a t
 .   ..  .d  a   b
 ```
 
-[`rload`](../ref/load.md#rload) reads such a directory back as a splayed table, using `.d` to recover the columns — see [loading a directory of files](object.md#loading-a-directory-of-files).
+[`rload`](../ref/load.md#rload) reads such a directory back as a splayed table, using `.d` to recover the columns — see [loading a directory of files](../learn/basics/work_with_files/kdb-files.md#loading-a-directory-of-files).
 
 Because `.d` is itself a serialized symbol list, [`get`](../ref/get.md#get) reads it directly. This is a convenient way to check the column order without loading the table:
 
@@ -170,7 +170,7 @@ Nested columns are those where the column isn't a vector. In a splayed table, a 
 
 If the nested column contains symbols, a third file is present with a `##` suffix. This file is used to enumerate the symbols referenced in the column.
 
-The type of the column, when read back in, is `anymap` (type `77h`), used for memory-mapped nested columns. The elements of such a column need not share a type, so nested and mixed columns are both fine; the storage is described under [mapped lists](object.md#mapped-lists).
+The type of the column, when read back in, is `anymap` (type `77h`), used for memory-mapped nested columns. The elements of such a column need not share a type, so nested and mixed columns are both fine; the storage is described under [mapped lists](../learn/basics/work_with_files/kdb-files.md#mapped-lists).
 
 A common question in designing a table schema is whether to represent text as strings (nested) or symbols (vector). Where many values are repeated, as in stock-exchange codes, symbols have important advantages:
 
@@ -352,7 +352,7 @@ q)load`trade
 `trade
 ```
 
-_Loading_ the table in fact [maps it to memory](object.md#memory-mapping-and-the-heap). None of it is written into memory by the load itself. Whether the columns are mapped up front or as each query touches them depends on a trailing slash on the handle — see [immediate and deferred memory mapping](object.md#immediate-and-deferred-memory-mapping).
+_Loading_ the table in fact [maps it to memory](../learn/basics/work_with_files/kdb-files.md#memory-mapping-and-the-heap). None of it is written into memory by the load itself. Whether the columns are mapped up front or as each query touches them depends on a trailing slash on the handle — see [immediate and deferred memory mapping](../learn/basics/work_with_files/kdb-files.md#immediate-and-deferred-memory-mapping).
 
 !!! warning
     Going into the directory of the splayed table and loading from there with `\l .` not only fails to work, it also deletes all variables in the main namespace in the current session!
@@ -502,7 +502,7 @@ q)q~select from `:qt/
 
 Writing a column is two kinds of work: q prepares the bytes, then the operating system moves them to disk. What parallelism is worth depends entirely on the balance between the two.
 
-Uncompressed, there is barely any preparation to speak of. A vector's on-disk form is its in-memory form plus a [16-byte header](object.md#the-file-header), so serializing it costs almost no CPU, and the write is bound by the storage from beginning to end. Spreading the columns across threads does not make the device any faster, so expect little from `setPar` here.
+Uncompressed, there is barely any preparation to speak of. A vector's on-disk form is its in-memory form plus a [16-byte header](../learn/basics/work_with_files/kdb-files.md#the-file-header), so serializing it costs almost no CPU, and the write is bound by the storage from beginning to end. Spreading the columns across threads does not make the device any faster, so expect little from `setPar` here.
 
 [Compression](file-compression.md) changes the balance, because every column has to be compressed before any of its bytes can be written, and that is real CPU work. Done column by column the two phases alternate and each side idles in turn — the disk waits while a column is compressed, the CPU waits while it is flushed. Overlapping the columns keeps both busy, which is what [`peach`](../ref/each.md) buys. [Encryption](dare.md) tilts it the same way.
 

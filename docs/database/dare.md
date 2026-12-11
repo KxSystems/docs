@@ -358,5 +358,5 @@ As with [compression](file-compression.md#measure-the-impact-on-your-own-hardwar
 ## Next steps
 
 - Combine encryption with [compression](file-compression.md), which shares the same three parameters.
-- See what the encrypted files themselves contain in [the kdb+ file format](object.md).
+- See what the encrypted files themselves contain in [the kdb+ file format](../learn/basics/work_with_files/kdb-files.md).
 - Read the [Data At Rest Encryption white paper](../kb/dare.md) for the threat model, the comparison with full-disk encryption and PCI-DSS compliance, file locking for encrypted enumeration domains, and the cryptographic internals — AES-256-CBC, PBKDF2, HMAC-SHA256, and encrypt-then-MAC.
