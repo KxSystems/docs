@@ -80,19 +80,33 @@ The history keeps the last 300 lines by default. Set a different size with `-s`,
 
 ## Complete q names
 
-To complete q keywords and system names with **Tab**, give `rlwrap` a file of words, one per line, with `-f`:
+Press **Tab** to complete the word you are typing, and **Tab** twice to list the possible completions. With `-r`, `rlwrap` completes only words it has already seen in the session. To complete q names from the start, give `rlwrap` a file of words, one per line, with `-f`:
 
 ```bash
-rlwrap -f words.txt q
+rlwrap -f ~/qRlwrapAutoComplete.txt q
 ```
 
-You can build such a file from a q session, for example from the names in the `.q` and `.Q` namespaces:
+`-f` adds to the completion list that `rlwrap` already has, and you can repeat it to use several files.
 
-```bash
-q -q <<< '`:words.txt 0: string (1_key `.q), ` sv/:`.Q,/:1_key `.Q; exit 0'
+Build the file from a q session with [`rlwrapAutoComp.q`](assets/rlwrapAutoComp.q). The script walks the namespaces of the session and writes the names in them: your own variables and functions, the names in `.q`, `.Q`, `.h` and other namespaces, and the reserved words of q. Load your own code first, so that its names are included:
+
+```q
+q)\l rlwrapAutoComp.q
+q)\l mylib.q                              / your own code
+q).rac.writeRlwrapFile[]                   / writes ~/qRlwrapAutoComplete.txt
+`:/home/me/qRlwrapAutoComplete.txt
 ```
 
-Combine `-f` with `-r` to complete both the listed words and the names that appear during the session.
+To write a different file, pass it as the argument, for example ``.rac.writeRlwrapFile `:/tmp/words.txt``. These functions are in the `.rac` namespace:
+
+- `writeRlwrapFile` writes the names in all namespaces to a file.
+- `writeRlwrapFileSubset[namespaces; file]` writes only the names in the namespaces you list, for example `` .rac.writeRlwrapFileSubset[`.app`.util; `:/tmp/words.txt] ``.
+- `buildList` returns the names without writing a file, so you can check them first. It takes the same list of namespaces.
+- `ign` lists the namespaces to leave out. It starts as `` enlist `.rac ``.
+
+The file is a snapshot. Generate it again after you add code that you want to complete.
+
+The script is adapted from [`rlwrapAutoComp.q`](https://github.com/emc211/wp/tree/master/rlwrap) by E M Cunning.
 
 ## Next steps
 
@@ -100,4 +114,5 @@ Combine `-f` with `-r` to complete both the listed words and the names that appe
 - Explore available system commands in [system commands](../../basics/syscmds.md).
 
 :fontawesome-solid-globe:
-[Unwrapping rlwrap](https://kx.com/blog/unwrapping-rlwrap/)
+[Unwrapping rlwrap](https://kx.com/blog/unwrapping-rlwrap/),
+[Auto-complete and history search with rlwrap](https://github.com/emc211/wp/tree/master/rlwrap)
