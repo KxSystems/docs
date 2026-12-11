@@ -38,4 +38,4 @@ A non-integer argument, such as a float or a symbol, signals a `type` error.
 <br>
 
 [Controlling evaluation](../basics/control.md),
-[Debugging](../basics/debug.md)
+[Debugging](../learn/basics/debug.md)

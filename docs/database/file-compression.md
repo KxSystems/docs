@@ -378,7 +378,7 @@ For the full methodology, and results across block sizes, data types, sort order
 
 !!! note "Nested columns compress their companion files automatically"
 
-    Compressing a nested column also compresses its `#` and `##` [companion files](object.md#mapped-lists). Do not compress those explicitly.
+    Compressing a nested column also compresses its `#` and `##` [companion files](../learn/basics/work_with_files/kdb-files.md#mapped-lists). Do not compress those explicitly.
 
 !!! note "Use `set`, not the `gzip` command"
 
@@ -394,7 +394,7 @@ For the full methodology, and results across block sizes, data types, sort order
 
 ## Next steps
 
-- Understand what is being compressed in [the kdb+ file format](object.md).
+- Understand what is being compressed in [the kdb+ file format](../learn/basics/work_with_files/kdb-files.md).
 - See how compressed files are mapped and held in memory in [loading a database](loading-db.md#what-l-maps).
 - Combine compression with [encryption at rest](dare.md), which takes the same three parameters.
 - Read the [FSI compression case study](../kb/compression/fsicasestudy.md).

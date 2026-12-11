@@ -10,7 +10,7 @@ keywords: kdb+, q, database, flat, splayed, partitioned, segmented, sym file, di
 
 _This page explains what a kdb+ database is, the objects it can hold, the forms a persisted table can take, what else a database needs in an enterprise environment, and where to read about each in detail._
 
-A kdb+ database is a **directory of serialized kdb+ objects**. There is no server to install and no separate storage layer: q writes objects to files in its own [native format](object.md), and loading the directory makes those objects variables in the q session, queryable exactly like values built in memory.
+A kdb+ database is a **directory of serialized kdb+ objects**. There is no server to install and no separate storage layer: q writes objects to files in its own [native format](../learn/basics/work_with_files/kdb-files.md), and loading the directory makes those objects variables in the q session, queryable exactly like values built in memory.
 
 ??? note "If you come from PostgreSQL, MySQL, or SQL Server..."
 
@@ -89,7 +89,7 @@ Keeping reference data in the database rather than in a script means every proce
 
 !!! warning "Non-table objects — and flat-file tables — in the root cost resident memory"
 
-    A splayed or partitioned table in the root costs nothing at startup, because its columns are [memory-mapped](object.md#memory-mapping-and-the-heap) and read only when a query touches them. A flat-file table is not mapped this way, and neither is a dictionary or a symbol vector: each is deserialized onto the heap every time the database is loaded. Keep such objects small, and see [objects in the database root](loading-db.md#objects-in-the-database-root) for what is mapped and what is not.
+    A splayed or partitioned table in the root costs nothing at startup, because its columns are [memory-mapped](../learn/basics/work_with_files/kdb-files.md#memory-mapping-and-the-heap) and read only when a query touches them. A flat-file table is not mapped this way, and neither is a dictionary or a symbol vector: each is deserialized onto the heap every time the database is loaded. Keep such objects small, and see [objects in the database root](loading-db.md#objects-in-the-database-root) for what is mapped and what is not.
 
 ## Forms of a persisted table
 
@@ -104,7 +104,7 @@ Smaller tables can be held in memory, but a table must be persisted once it is l
 
 ### Flat-file table
 
-q can [serialize and file](object.md) any object as a single binary file, the simplest way to persist a table.
+q can [serialize and file](../learn/basics/work_with_files/kdb-files.md) any object as a single binary file, the simplest way to persist a table.
 
 A database with tables `trades` and `quotes`:
 
@@ -409,7 +409,7 @@ Choosing the form of each table makes a database work. In an enterprise environm
 
 ## Next steps
 
-- Persist a single object, including a flat-file table, with [serializing as an object](object.md).
+- Persist a single object, including a flat-file table, with [serializing as an object](../learn/basics/work_with_files/kdb-files.md).
 - Store one file per column with [splayed tables](splayed-tables.md).
 - Spread a table across directories with [partitioned tables](partition.md) and across disks with [segmented databases](segment.md).
-- Understand the format itself — the file header, mapped lists, and what loading actually maps — in [the kdb+ file format](object.md).
+- Understand the format itself — the file header, mapped lists, and what loading actually maps — in [the kdb+ file format](../learn/basics/work_with_files/kdb-files.md).

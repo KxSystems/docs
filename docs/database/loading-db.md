@@ -63,7 +63,7 @@ This provides the following structure:
 
 ## Loading with `\l`
 
-The [`\l` system command](../basics/syscmds.md#l-load-file-or-directory) builds on [`get`](object.md#set-and-get) to load and organize a whole database, which is what you want for a [partitioned](partition.md) or [segmented](segment.md) database spread over many directories.
+The [`\l` system command](../basics/syscmds.md#l-load-file-or-directory) builds on [`get`](../learn/basics/work_with_files/kdb-files.md#set-and-get) to load and organize a whole database, which is what you want for a [partitioned](partition.md) or [segmented](segment.md) database spread over many directories.
 
 `\l` presents the partitions as one table, with `date` as a virtual column taken from the directory names:
 
@@ -93,7 +93,7 @@ q)2#get `:/tmp/testdb
 
 ## What `\l` maps
 
-`\l` loads a partitioned table [deferred](object.md#immediate-and-deferred-memory-mapping), never immediate. Nothing is mapped at load time, and each query maps the columns it touches and releases them when it finishes. For how mapped data differs from data on the heap, see [memory mapping and the heap](object.md#memory-mapping-and-the-heap).
+`\l` loads a partitioned table [deferred](../learn/basics/work_with_files/kdb-files.md#immediate-and-deferred-memory-mapping), never immediate. Nothing is mapped at load time, and each query maps the columns it touches and releases them when it finishes. For how mapped data differs from data on the heap, see [memory mapping and the heap](../learn/basics/work_with_files/kdb-files.md#memory-mapping-and-the-heap).
 
 Watch `mmap` across a load and a query. It moves once — by exactly the 8MB of the float vector `v`, which is mapped for the life of the session — and the partitioned query leaves it where it was:
 
@@ -212,7 +212,7 @@ q /tmp/testdb -s 4
 
 ## Keeping partitions mapped with `.Q.MAP`
 
-Everything above describes the default case: a partitioned database is mapped deferred, and every query pays to map the columns it touches and unmap them afterwards. [`.Q.MAP`](../ref/dotq.md#map-maps-partitions) trades that away for [immediate mapping](object.md#immediate-and-deferred-memory-mapping). Run after the load, it maps every partition of every table and holds them mapped for the life of the session, so repeated queries skip the mapping work entirely.
+Everything above describes the default case: a partitioned database is mapped deferred, and every query pays to map the columns it touches and unmap them afterwards. [`.Q.MAP`](../ref/dotq.md#map-maps-partitions) trades that away for [immediate mapping](../learn/basics/work_with_files/kdb-files.md#immediate-and-deferred-memory-mapping). Run after the load, it maps every partition of every table and holds them mapped for the life of the session, so repeated queries skip the mapping work entirely.
 
 Both sides of the trade show up at once. Load the sample database and time a query — `\t:20` gives the total milliseconds for 20 repetitions:
 
@@ -493,6 +493,6 @@ On the 10-million-symbol file, this `reloadsym` took less than a millisecond aga
 
 - Serve the loaded database to other users with the [HDB process](hdb.md).
 - See the shape of a whole database in the [database overview](index.md).
-- Understand what the mapping means in [the kdb+ file format](object.md).
+- Understand what the mapping means in [the kdb+ file format](../learn/basics/work_with_files/kdb-files.md).
 - Read how the partitions themselves are written in [partitioned tables](partition.md) and spread across disks in [segmented databases](segment.md).
 - Keep the root's `sym` file under control with [manage sym files](symfiles.md).

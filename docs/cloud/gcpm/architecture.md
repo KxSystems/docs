@@ -37,7 +37,7 @@ KX clients can lift and shift their kdb+ plants to the cloud and make use of vir
 
 The core of a kdb+ tick-capture system is called kdb+tick.
 
-[kdb+tick](../../learn/tour/index.md#realtime-database) is an architecture which allows the capture, processing and querying of timeseries data against realtime, streaming and historical data. This reference architecture describes a full solution running kdb+tick within Google Cloud which consists of these bare-minimum functional components:
+[kdb+tick](../../learn/introduction.md#from-language-to-architecture-kdb-tick) is an architecture which allows the capture, processing and querying of timeseries data against realtime, streaming and historical data. This reference architecture describes a full solution running kdb+tick within Google Cloud which consists of these bare-minimum functional components:
 
 -   datafeeds
 -   feed handlers

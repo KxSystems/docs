@@ -115,7 +115,7 @@ rank | syntax              | semantics
 4    | `.[d;i;m;my]`       | [Amend](amend.md)
 4    | `.[d;i;:;y]`        | [Replace](amend.md)
 
-In the [Debugger](../basics/debug.md), push the stack.
+In the [Debugger](../learn/basics/debug.md), push the stack.
 
 
 ## `$` dollar

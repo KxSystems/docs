@@ -159,7 +159,7 @@ q))a
 <br>
 
 [Controlling evaluation](../basics/control.md),
-[Debugging](../basics/debug.md),
+[Debugging](../learn/basics/debug.md),
 [Error handling](../basics/errors.md)
 <br>
 

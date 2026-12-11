@@ -122,3 +122,72 @@ p.publications {
 	vertical-align: middle;
 }
 
+
+/* Side-by-side code comparison */
+.md-typeset div.code-compare {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.25rem;
+	margin: 1em 0;
+}
+
+.md-typeset div.code-compare > div {
+	min-width: 0; /* prevent code blocks from overflowing grid cell */
+	font-size: 0.85em !important;
+}
+
+.md-typeset div.code-compare > div > p:first-child {
+	font-weight: 600;
+	margin-bottom: 0.75em;
+}
+
+.md-typeset div.code-compare code[class*="language-"],
+.md-typeset div.code-compare pre[class*="language-"] {
+	font-size: 0.85em !important;
+}
+
+.md-typeset div.code-compare .highlight pre {
+	padding-left: 0.5em;
+	padding-right: 0.5em;
+}
+
+@media screen and (max-width: 800px) {
+	.md-typeset div.code-compare {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Three-column code comparison */
+.md-typeset div.code-compare-three {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	gap: 0.25rem;
+	margin: 1em 0;
+}
+
+.md-typeset div.code-compare-three > div {
+	min-width: 0;
+	font-size: 0.85em !important;
+}
+
+.md-typeset div.code-compare-three > div > p:first-child {
+	font-weight: 600;
+	margin-bottom: 0.4em;
+}
+
+.md-typeset div.code-compare-three code[class*="language-"],
+.md-typeset div.code-compare-three pre[class*="language-"] {
+	font-size: 0.85em !important;
+}
+
+.md-typeset div.code-compare-three .highlight pre {
+	padding-left: 0.5em;
+	padding-right: 0.5em;
+}
+
+@media screen and (max-width: 800px) {
+	.md-typeset div.code-compare-three {
+		grid-template-columns: 1fr;
+	}
+}
+

@@ -138,7 +138,7 @@ Rather than the individual cells being executed directly `.z.ps` is called on ea
 
 ## `inetd`
 
-Run a kdb+ server under `inetd`, see Knowledge Base: [inetd/xinetd](../kb/inetd.md)
+Run a kdb+ server under `inetd`, see Knowledge Base: [inetd/xinetd](../learn/basics/keep-processes-running.md#run-on-demand-with-inetd-or-xinetd)
 
 ## `-b`
 

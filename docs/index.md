@@ -27,7 +27,7 @@ kdb+ is
 {: #kx-get-started .md-button}
 
 [<span style="font-size: 3em">:fontawesome-solid-person-hiking:</span><br/>
-Intro tour](learn/tour/index.md "A one-page rapid tour of the q language")
+Brief introduction](learn/introduction.md "A one-page introduction to q and kdb+")
 {: .md-button}
 
 [<span style="font-size: 3em">:fontawesome-solid-book-open-reader:</span><br/>

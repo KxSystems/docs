@@ -667,7 +667,7 @@ Use [Signal](../ref/signal.md) to signal errors.
 Use [Trap and Trap At](../ref/apply.md#trap) to trap errors.
 
 :fontawesome-solid-book-open:
-[Debugging](debug.md)
+[Debugging](../learn/basics/debug.md)
 
 
 <!-- :fontawesome-regular-hand-point-right: Simon’s list :fontawesome-brands-github: [simongarland/help/texts/errors.txt](https://github.com/simongarland/help/blob/master/texts/errors.txt) -->
