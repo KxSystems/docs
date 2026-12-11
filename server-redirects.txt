@@ -3,7 +3,7 @@ Server redirects
 
 kb/                         database/
 kb/bcp                      kb/loading-from-large-files
-kb/splayed-schema-change    kb/splayed-tables
+kb/splayed-schema-change    database/splayed-tables
 kb/splaying-large-files     kb/loading-from-large-files
 kb/regex                    basics/regex
 about/citations             about/thissite
@@ -18,3 +18,7 @@ learn/startingkdb/ipc       learn/tour/index#clientserver
 learn/startingkdb/tables    learn/tour/tables
 learn/startingkdb/hdb       learn/tour/index#historical-database
 learn/startingkdb/tick      learn/tour/index#realtime-database
+kb/splayed-tables           database/splayed-tables
+kb/partition                database/partition
+kb/linking-columns          database/relationships/linking-columns
+kb/file-compression         database/file-compression

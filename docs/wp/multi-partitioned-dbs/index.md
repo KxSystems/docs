@@ -510,7 +510,7 @@ the scope of this white paper, however, this is undoubtedly an
 important feature to consider using for options data. 
 
 :fontawesome-regular-hand-point-right: 
-Knowledge Base: [File compression](../../kb/file-compression.md)
+Knowledge Base: [File compression](../../database/file-compression.md)
 
 
 ## Conclusion

@@ -131,7 +131,7 @@ The dates are referred to as _partitions_ and this on-disk structure contributes
 
     Database sizing follows the same formula as the RDB sizing.
 
-    Consider using [compression](../kb/file-compression.md) for older data, or less-queried columns, to reduce on-disk size. Typically compression sees ⅕ the space usage.
+    Consider using [compression](../database/file-compression.md) for older data, or less-queried columns, to reduce on-disk size. Typically compression sees ⅕ the space usage.
     When compressing databases, choose compression algorithm and blocksizes through performance comparisons on typical queries.
 
     :fontawesome-regular-map:

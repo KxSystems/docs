@@ -88,7 +88,7 @@ vr  | F
 
 !!! warning "`meta` examines only the first item in each column"
 
-    As a result, `meta` reports a column of mixed lists by the type of its first item. [Splaying](../kb/splayed-tables.md) such a table works regardless.
+    As a result, `meta` reports a column of mixed lists by the type of its first item. [Splaying](../database/splayed-tables.md) such a table works regardless.
 
     ```q
     q)meta ([]a:(1 2;`a`b))
@@ -145,4 +145,4 @@ price| f
 [Metadata](../basics/metadata.md)
 <br>
 
-[Splayed tables](../kb/splayed-tables.md)
+[Splayed tables](../database/splayed-tables.md)

@@ -312,33 +312,45 @@ nav:
     - White papers: wp/index.md
     - About this site: about/thissite.md
   - Database:
-    - Tables in the filesystem: database/index.md
+    - Overview: database/index.md
     - Persisting tables:
-      - Serializing an object: database/object.md
-      - Splayed tables: kb/splayed-tables.md
-      - Partitioned tables: kb/partition.md
+      - Working with q files: database/object.md
+      - Splayed tables: database/splayed-tables.md
+      - Partitioned tables: database/partition.md
       - Segmented databases: database/segment.md
       - Multiple partitions: wp/multi-partitioned-dbs/index.md
-    - Relationships Between Tables:
-      - Foreign keys: wp/foreign-keys.md
-      - Linking columns: kb/linking-columns.md
+    - Relationships between tables:
+      - Overview: database/relationships/overview.md
+      - Foreign keys: database/relationships/foreign-keys.md
+      - Linking columns: database/relationships/linking-columns.md
+      - Foreign keys white paper: wp/foreign-keys.md
+    - Loading a database: database/loading-db.md
+    - Historical database (HDB): database/hdb.md
+    - Handling concurrent queries: database/concurrency.md
     - Populating tables:
       - Loading from large files: kb/loading-from-large-files.md
       - Data loaders: wp/data-loaders/index.md
       - From MDB via ODBC: database/mdb-odbc.md
+    - Compression:
+      - File compression: database/file-compression.md
+      - Compression examples: wp/compress/index.md
+      - FSI case study: kb/compression/fsicasestudy.md
+    - Storage tiering: database/tiering.md
+    - Encryption:
+      - Data-at-rest encryption: database/dare.md
+      - Encryption white paper: kb/dare.md
+    - Query audit: database/query-audit.md
+    - Atomicity and integrity: database/atomicity.md
     - Maintenance:
+      - Database maintenance: database/maintenance.md
       - Data management: wp/data-management.md
-      - Data-At-Rest Encryption: kb/dare.md
-      - Compression:
-        - File compression: kb/file-compression.md
-        - Compression examples: wp/compress/index.md
-        - FSI case study: kb/compression/fsicasestudy.md
+      - Working with sym files: database/symfiles.md
+      - Sym files white paper: wp/symfiles.md
+      - Compacting HDB sym: kb/compacting-hdb-sym.md
       - Permissions: wp/permissions/index.md
       - Query optimization: wp/columnar-database/index.md
       - Query scaling: wp/query-scaling.md
       - Time-series simplification: wp/ts-shrink/index.md
-      - Compacting HDB sym: kb/compacting-hdb-sym.md
-      - Working with sym files: wp/symfiles.md
   - Reference:
     - Index: ref/index.md
     - By topic: basics/by-topic.md

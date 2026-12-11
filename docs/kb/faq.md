@@ -302,7 +302,7 @@ Only primary keys of keyed tables can be used as a foreign key.
 But there are other ways to link table columns.
 
 :fontawesome-solid-database:
-[Linking columns](../kb/linking-columns.md)
+[Linking columns](../database/relationships/linking-columns.md)
 <br>
 :fontawesome-regular-map:
 [The application of foreign keys and linked columns in kdb+](../wp/foreign-keys.md)

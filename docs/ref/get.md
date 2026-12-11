@@ -100,7 +100,7 @@ t     table
 y     (any)            any q object
 ```
 
-[Compression parameters `alg`, `lbs`, and `lvl`](../kb/file-compression.md#compression-parameters)
+[Compression parameters `alg`, `lbs`, and `lvl`](../database/file-compression.md#compression-parameters)
 <br>
 
 [Encryption parameters `alg` and `lbs`](../kb/dare.md#configuration)
@@ -171,7 +171,7 @@ To splay a table `t` to directory `dir`:
 - Columns of `t` must be vectors or [compound lists](../basics/glossary.md#compound-list)
 - Symbol columns in `t` must be fully enumerated
 
-[Splayed tables](../kb/splayed-tables.md)
+[Splayed tables](../database/splayed-tables.md)
 
 ### Format
 
@@ -200,7 +200,7 @@ The following forms write `y` or splay `t` with compression or encryption:
 (dir;lbs;alg;lvl) set t   / splay t to dir, compressed and/or encrypted
 ```
 
-Arguments `lbs`, `alg`, and `lvl` are [compression parameters](../kb/file-compression.md#compression-parameters) and/or [encryption parameters](../kb/dare.md#configuration).
+Arguments `lbs`, `alg`, and `lvl` are [compression parameters](../database/file-compression.md#compression-parameters) and/or [encryption parameters](../kb/dare.md#configuration).
 
 Splay table `t` to directory `ztbl/` with gzip compression:
 
@@ -235,14 +235,14 @@ q)(`:ztbl/;dic) set t               / splay table compressed
 
 !!! warning "Compression and performance"
 
-    Compression can make `set` faster or slower. The [performance impact](../kb/file-compression.md#performance) depends mainly on the data characteristics and the storage speed.
+    Compression can make `set` faster or slower. The [performance impact](../database/file-compression.md#measure-the-impact-on-your-own-hardware) depends mainly on the data characteristics and the storage speed.
 
 ----
 
 [File system](../basics/files.md)
 <br>
 
-[File compression](../kb/file-compression.md)
+[File compression](../database/file-compression.md)
 <br>
 
 [Data at rest encryption (DARE)](../kb/dare.md)

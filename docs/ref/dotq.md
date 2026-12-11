@@ -657,10 +657,10 @@ Tables splayed across a directory must be fully enumerated and not keyed. The so
 [`save`](save.md)
 <br>
 
-[Enumerating symbol columns in a table](../kb/splayed-tables.md#enumerating-symbol-columns)
+[Enumerating symbol columns in a table](../database/splayed-tables.md#enumerating-symbol-columns)
 <br>
 
-[Splayed tables](../kb/splayed-tables.md)
+[Splayed tables](../database/splayed-tables.md)
 <br>
 
 [Working with sym files](../wp/symfiles.md#enumeration)
@@ -1809,7 +1809,7 @@ q).Q.pv!flip .Q.pn
 2010.01.02| 100
 ```
 
-[Table counts](../kb/partition.md#table-counts)
+[Table counts](../database/partition.md#table-counts)
 
 ## `prf0` (code profiler)
 

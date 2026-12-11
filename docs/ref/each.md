@@ -121,7 +121,7 @@ You can also use **streaming execute** ([`-11!`](../basics/internal.md#-11-strea
 [Parallel processing](../basics/peach.md)
 <br>
 
-[Table counts in a partitioned database](../kb/partition.md#table-counts)
+[Table counts in a partitioned database](../database/partition.md#table-counts)
 <br>
 
 _Q for Mortals_
