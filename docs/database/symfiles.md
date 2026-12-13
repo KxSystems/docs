@@ -166,6 +166,31 @@ q)get `:hdb_manual/manualSym
 
 This is the tidy route to the per-table sym files discussed under [keep sym files healthy](#keep-sym-files-healthy), since each table can enumerate against a domain of its own.
 
+### Keep each column on one domain
+
+Different tables, and different columns, can use different sym files. A single column cannot. q compares and joins enumerations over different domains by symbol, but it keeps them as different values, so if the partitions of a table enumerate the same column against different domains, queries return a mixed list and grouping splits each symbol in two:
+
+```q
+q)s1:`a`b`c; s2:`c`b`a
+q)`:db/2026.01.01/pt/ set ([] k:`s1$`a`b`c; v:1 2 3)
+`:db/2026.01.01/pt/
+q)`:db/2026.01.02/pt/ set ([] k:`s2$`a`b`c; v:4 5 6)
+`:db/2026.01.02/pt/
+q)`:db/s1 set s1; `:db/s2 set s2;
+q)\l db
+q)select count i by k from pt
+k     | x
+------| -
+`s1$`a| 1
+`s1$`b| 1
+`s1$`c| 1
+`s2$`a| 1
+`s2$`b| 1
+`s2$`c| 1
+```
+
+Pick the domain of a column once, and pass the same one to `.Q.ens` for every partition. See [several domains](../basics/enumerations.md#several-domains) for how q treats enumerations over different domains.
+
 ## Compact a sym file
 
 A sym file only ever grows. Symbols enter it and are never removed, so over time it accumulates entries nothing references any more — delisted instruments, retired venue codes, columns that have since been dropped.
@@ -351,7 +376,9 @@ That breaks the next write-down. When [compressing a database](file-compression.
 
     One global sym file is a single point of failure: corrupt it and every table in the database becomes unreadable. Giving each table — or each small group of related tables — its own domain limits the damage to that table, reduces contention when several processes enumerate at once, and makes individual tables safe to move between databases.
 
-    The cost is that a symbol shared by two tables is stored twice, and that queries joining across domains must de-enumerate first. Decide per database which matters more.
+    Several sym files do not stop the growth. Each sym file still only grows, and collects symbols that nothing references any more. What changes is the scope: a column of high-cardinality data bloats only its own sym file, and each sym file can be compacted on its own.
+
+    The cost is that a symbol used by two tables is stored in both sym files, and there are more files to load and back up. Comparisons and joins across domains still match by symbol, but [match, join and grouping behave differently](../basics/enumerations.md#several-domains). Decide per database which matters more, and whatever you choose, [keep each column on one domain](#keep-each-column-on-one-domain).
 
 ## Next steps
 

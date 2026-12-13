@@ -388,7 +388,11 @@ No `sym`, and no `trade.v2$`. The suffix is the only thing that hides an entry: 
 
 ## The sym file
 
-Splaying a table requires its symbol columns to be **enumerated**: each distinct symbol is stored once in a `sym` file at the database root, and the column holds indexes into it. Because symbols repeat heavily in a historical database, this saves both space and comparison time.
+Splaying a table requires its symbol columns to be **enumerated**: each distinct symbol is stored once in a `sym` file at the database root, and the column holds indexes into it. The columns of splayed and partitioned tables are memory-mapped, and mapping needs fixed-width values, which the text of a symbol is not. An [enumeration](../basics/enumerations.md) stores a 64-bit index per item instead, and because symbols repeat heavily in a historical database, this saves both space and comparison time.
+
+A flat table is loaded whole, so it stores plain symbols and needs no enumeration. An enumerated column in a flat table only ties it to the sym file: see [`set` and `get`](../learn/basics/work_with_files/kdb-files.md#set-and-get).
+
+By convention, every symbol column of every table is enumerated against the one sym file, `sym`. Tables can have sym files of their own, which limits the damage if one is corrupted and keeps one table's symbols out of the others, but a column must keep the same sym file in every partition.
 
 [`.Q.en`](../ref/dotq.md#en-enumerate-varchar-cols) does the enumeration, and [`dsave`](../ref/dsave.md) and [`.Q.dpft`](../ref/dotq.md#dpft-save-table) call it for you. See [manage sym files](symfiles.md) for how to populate, verify, migrate, and compact one.
 

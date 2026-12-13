@@ -185,6 +185,29 @@ As that last example shows, `set` creates any missing directories in the path, a
 
     The slash matters on reading too, where it selects [deferred rather than immediate memory mapping](#immediate-and-deferred-memory-mapping).
 
+!!! tip "Save symbol columns as symbols, not enumerations"
+
+    A table saved to a single file stores its symbol columns as symbols and needs nothing else to be read. [Enumerations](../data_structures/atoms.md#text-data-characters-strings-and-symbols) are needed only by splayed and partitioned tables. In a single file they have no technical benefit and add a dependency: the file cannot be read correctly without its sym file, and it has to be rewritten whenever the [sym file is compacted](../../../database/symfiles.md#compact-a-sym-file).
+
+    An enumeration usually gets into a single file by accident. A query of a splayed or partitioned table returns its symbol columns still enumerated, and `set` writes them as they are. [`meta`](../../../ref/meta.md) shows such a column as `s`, like a symbol column, so check it with `type`:
+
+    ```q
+    q)`:db/cities/ set .Q.en[`:db] cities
+    `:db/cities/
+    q)big:select from get `:db/cities/ where pop>27000000
+    q)type big`city                 / enumeration, not symbol (11h)
+    20h
+    ```
+
+    De-enumerate with [`value`](../../../ref/value.md) before saving:
+
+    ```q
+    q)`:bigcities set update value city from big
+    `:bigcities
+    q)type (get `:bigcities)`city
+    11h
+    ```
+
 ## Loading a directory of files
 
 `load` on a directory of individual object files gives a dictionary keyed by file name:
