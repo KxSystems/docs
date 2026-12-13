@@ -234,7 +234,9 @@ q)count `abc    / a symbol is an atom
 1
 ```
 
-Symbols are interned: each distinct symbol is stored once in a global pool and referenced by an index. Comparison is then an integer comparison rather than a character-by-character walk, and storage is constant per value, so symbols are the natural choice for repeated, low-cardinality values such as instrument names. They are also the basis of [enumerations](../../../basics/enumerations.md). The cost is that the pool never shrinks during a session, so avoid creating symbols out of unbounded, high-cardinality data.
+Symbols are interned: each distinct symbol is stored once in a global pool and referenced by an index. Comparison is then an integer comparison rather than a character-by-character walk, and storage is constant per value, so symbols are the natural choice for repeated, low-cardinality values such as instrument names. The cost is that the pool never shrinks during a session, so avoid creating symbols out of unbounded, high-cardinality data.
+
+Symbols are also the basis of [enumerations](../../../basics/enumerations.md). An enumeration stores each symbol as an integer index into a list of distinct symbols, its _domain_. q needs one only for the symbol columns of splayed and partitioned tables, whose domain is the database's [sym file](../../../database/index.md#the-sym-file). In memory, and in a table saved to a [single file](../work_with_files/kdb-files.md#set-and-get), plain symbols are all you need.
 
 A symbol never matches a string, and comparing the two raises an error:
 
