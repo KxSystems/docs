@@ -109,7 +109,7 @@ QLIC     | folder searched for `k4.lic` or `kc.lic` license key file | `$QHOME`:
 ```
 
 
-## [Interprocess communication](ipc.md)
+## [Interprocess communication](../learn/io_and_communication/overview.md)
 
 <div markdown="1" class="typewriter">
 [\p](syscmds.md#p-listening-port)  [-p](cmdline.md#-p-listening-port)          listen to port

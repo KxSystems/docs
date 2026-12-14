@@ -38,7 +38,7 @@ But how?
 
 ### Interprocess communication
 
-Applications directly communicating with each other is known as [interprocess communication](../../basics/ipc.md) (IPC). A typical kdb+ architecture consists of several kdb+ processes sharing data with each other using IPC. A kdb+ server process listens on a specific port; a client kdb+ process establishes a connection with the server process by opening a handle:
+Applications directly communicating with each other is known as [interprocess communication](../../learn/io_and_communication/overview.md) (IPC). A typical kdb+ architecture consists of several kdb+ processes sharing data with each other using IPC. A kdb+ server process listens on a specific port; a client kdb+ process establishes a connection with the server process by opening a handle:
 
 ```q
 q)h:hopen `::5001 

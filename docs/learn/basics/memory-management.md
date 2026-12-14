@@ -181,7 +181,7 @@ A function that modifies its argument works on a copy whenever the caller still 
 
 ### Deep copy
 
-Copy-on-write means q code almost never needs an explicit copy: `b:a` is safe, because changing `b` later leaves `a` untouched. A physically separate copy is mainly useful in benchmarking, for example to time an update without the copy that copy-on-write would add. Production code needs one only in exceptional cases. To make one, serialize the object and deserialize it with [`-9!-8!`](../../basics/internal.md#-8x-to-bytes). This builds the object again from scratch, as sending it over [interprocess communication (IPC)](../../basics/ipc.md) would:
+Copy-on-write means q code almost never needs an explicit copy: `b:a` is safe, because changing `b` later leaves `a` untouched. A physically separate copy is mainly useful in benchmarking, for example to time an update without the copy that copy-on-write would add. Production code needs one only in exceptional cases. To make one, serialize the object and deserialize it with [`-9!-8!`](../../basics/internal.md#-8x-to-bytes). This builds the object again from scratch, as sending it over [interprocess communication (IPC)](../io_and_communication/overview.md) would:
 
 ```q
 q)s:`a`b`c

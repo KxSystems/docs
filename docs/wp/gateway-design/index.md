@@ -179,7 +179,7 @@ Whilst both the pass-through and connection-manager methods can incorporate simi
 
 ## Synchronous vs asynchronous
 
-With each of the communications, outlined in Figure. 3, between the client and the gateway (1,8), gateway and load balancer (2,3), and gateway and service (4-7), we have the option of making [synchronous](../../basics/ipc.md#sync-request-get) or [asynchronous](../../basics/ipc.md#async-message-set) requests. 
+With each of the communications, outlined in Figure. 3, between the client and the gateway (1,8), gateway and load balancer (2,3), and gateway and service (4-7), we have the option of making [synchronous](../../learn/io_and_communication/overview.md#synchronous-requests) or [asynchronous](../../learn/io_and_communication/async.md) requests. 
 
 In addition to the standard asynchronous request type we can also make use of blocking-asynchronous requests where the client sends a request asynchronously and blocks until it receives a callback from the server. Which method is used is largely driven by the communication between the client and the gateway.
 

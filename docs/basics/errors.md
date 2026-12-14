@@ -98,7 +98,7 @@ close
 [](){#con}
 con
 
-:   qcon client is not supported when kdb+ is in [multithreaded input mode](listening-port.md#multi-threaded-input-mode)
+:   qcon client is not supported when kdb+ is in [multithreaded input mode](../learn/io_and_communication/listening-port.md#multi-threaded-input-mode)
 
 [](){#cond}
 cond
@@ -604,7 +604,7 @@ XXX
 
 ## System errors
 
-From file ops and [IPC](ipc.md)
+From file ops and [IPC](../learn/io_and_communication/overview.md)
 
 error        | explanation
 -------------|------------

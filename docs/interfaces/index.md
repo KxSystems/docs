@@ -54,7 +54,7 @@ Our Fusion interfaces are
 
 !!! info "Interprocess communication"
 
-	A kdb+ process can communicate with other processes through [TCP/IP](../basics/ipc.md), which is baked into the q language. 
+	A kdb+ process can communicate with other processes through [TCP/IP](../learn/io_and_communication/overview.md), which is baked into the q language. 
 
 :fontawesome-regular-hand-point-right: [General index](../github.md) of open-source repositories
 

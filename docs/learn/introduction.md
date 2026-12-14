@@ -844,7 +844,7 @@ Benchmarks can also help you tune your own system. KX Nano measures storage and 
 
 ## Acting as a database
 
-While this guide so far has used q primarily as a standalone analysis tool, it can also act as a [high-performance database server](../database/hdb.md). By specifying a port with the `-p` parameter, you can enable [network connectivity](../basics/ipc.md):
+While this guide so far has used q primarily as a standalone analysis tool, it can also act as a [high-performance database server](../database/hdb.md). By specifying a port with the `-p` parameter, you can enable [network connectivity](io_and_communication/overview.md):
 
 ```bash
 q /tmp/kdbdb -s 4 -p 5100
@@ -869,7 +869,7 @@ In a separate terminal, start a second q session. Use the `hopen` function to cr
 q)h: hopen 5100     / Opens a connection to localhost:5100. 'h' is the handle.
 ```
 
-You can [send commands](../basics/ipc.md#send-messages) through that handle. The simplest way is to pass a query as a string:
+You can [send commands](io_and_communication/overview.md#send-requests) through that handle. The simplest way is to pass a query as a string:
 
 ```q
 q)h "select nr: count i by sym from trade"

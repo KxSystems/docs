@@ -59,7 +59,7 @@ The `.z` [namespace](../basics/namespaces.md) contains environment variables and
 
 Prior to kdb+, `.z` was a pseudo-namespace that could not be retrieved or enumerated using the language features (such as ```key `.z``` or ```value `.z```). In kdb+, `.z` is a proper namespace that acts like all other namespaces.
 
-[Callbacks](../kb/callbacks.md)
+[Callbacks](../learn/io_and_communication/async.md#asynchronous-callbacks)
 [Using `.z`](../kb/using-dotz.md)
 <br>
 
@@ -165,7 +165,7 @@ An HTTP callback to handle the original request is not called.
 Fallback to [basic access authentication](https://en.wikipedia.org/wiki/Basic_access_authentication#Client_side), where the username/password are base64 decoded and processed via the [`-u`](../basics/cmdline.md#-u-usr-pwd-local)/[`-U`](../basics/cmdline.md#-u-usr-pwd) file and [`.z.pw`](#zpw-validate-user) (if defined).
 If the user is not permitted, the client is sent a default 401 HTTP unauthorized response. Since V4.0 2021.07.12.
 
-[HTTP](../kb/http.md)
+[HTTP](../learn/io_and_communication/http.md)
 
 [](){#zb-dependencies}
 
@@ -235,7 +235,7 @@ Displays information on the following:
 - `LOCAL_CERT` contains information on the local certificate, if one is selected during the connection handshake. It contains a dictionary with key values `SUBJECT`,`ISSUER`,`SERIALNUMBER`,`NOTVALIDBEFORE` and `NOTVALIDAFTER`. Since kdbx 2026.01.22.
 
 For example, the following connects to a server, then runs `.z.e` on the server to gain information on the TLS connection handle used by the client. Therefore `CERT` is the client certificate (peer of the server). 
-If [`SSL_VERIFY_CLIENT`](../kb/ssl.md#ssl_verify_client) is not enabled on the server, the client certificate is not requested by the server, and therefore would not be displayed.
+If [`SSL_VERIFY_CLIENT`](../learn/io_and_communication/ssl.md#ssl_verify_client) is not enabled on the server, the client certificate is not requested by the server, and therefore would not be displayed.
 
 ```q
 q)h:hopen `:tcps://localhost:5000
@@ -261,7 +261,7 @@ For example, the following implements the connection open callback ([`.z.po`](#z
 .z.po:{show"SSL server connection info:";show .z.e;show"SSL client connection info:";show .z.w".z.e"}
 ```
 
-`.z.w".z.e"` is used to run `.z.e` on the client (via a [sync request](../basics/ipc.md#sync-request-get) over the connection provided by [`.z.w`](#zw-handle))
+`.z.w".z.e"` is used to run `.z.e` on the client (via a [sync request](../learn/io_and_communication/overview.md#synchronous-requests) over the connection provided by [`.z.w`](#zw-handle))
 
 Since V3.4 2016.05.16. `CERT` details of `VERIFIED`,`VERIFYERROR` available since 4.1t 2024.02.07.
 
@@ -705,7 +705,7 @@ Since V3.6 and V3.5 2019.11.13, the default implementation calls [`.h.val`](doth
 [`.h` namespace](doth.md)
 <br>
 
-[HTTP](../kb/http.md)
+[HTTP](../learn/io_and_communication/http.md)
 <br>
 
 _Q for Mortals_
@@ -764,7 +764,7 @@ For the POST method use [.z.pp](#zpp-http-post), and for GET use [.z.ph](#zph-ht
 
 [`.z.ph`](#zph-http-get) (HTTP get), [`.z.pp`](#zpp-http-post) (HTTP post), [`.z.ac`](#zac-http-auth) (HTTP auth)
 <br>
-[HTTP](../kb/http.md)
+[HTTP](../learn/io_and_communication/http.md)
 
 ## `.z.po` (open)
 
@@ -803,7 +803,7 @@ Allows empty requests since 4.1t 2021.03.30 (previously signalled `length` error
 [`.h` namespace](doth.md)
 <br>
 
-[HTTP](../kb/http.md)
+[HTTP](../learn/io_and_communication/http.md)
 <br>
 
 _Q for Mortals_
@@ -987,7 +987,7 @@ q)m[1;1]:0
 Dictionary of IPC handles with the number of bytes waiting in their output queues.
 [`.z.H`](#zh-active-sockets) is a lower cost method if the size of the output queue is not required.
 
-The following demonstrates a client connection which has created [async requests](../basics/ipc.md#async-message-set), causing pending data in its connection output queue.
+The following demonstrates a client connection which has created [async requests](../learn/io_and_communication/async.md), causing pending data in its connection output queue.
 
 ```q
 q)h:hopen ...
@@ -1033,7 +1033,7 @@ q).z.w
 ```
 
 When called from code executing a client callback function due to a client request, for example [`.z.pg`](#zpg-get), it returns the handle of the client connection.
-This can be used for performing tasks such as sending a [sync/async request](../basics/ipc.md#send-messages) to the client or recording the handle upon which a request should be later fulfilled.
+This can be used for performing tasks such as sending a [sync/async request](../learn/io_and_communication/overview.md#send-requests) to the client or recording the handle upon which a request should be later fulfilled.
 
 [`.z.H`](#zh-active-sockets) (active sockets), [`.z.W`](#zw-handles) (handles), [`-38!`](../basics/internal.md#-38x-socket-table) (socket table)
 
@@ -1094,7 +1094,7 @@ Sending a websocket message is limited to async messages only (sync is `'nyi`). 
 [`.z.ac`](#zac-http-auth) (HTTP auth)
 <br>
 
-[WebSockets](../kb/websockets.md)
+[WebSockets](../learn/io_and_communication/websockets.md)
 
 ## `.z.X` (raw command line)
 
@@ -1256,7 +1256,7 @@ Shorthand forms:
 
 ---
 
-[Callbacks](../kb/callbacks.md),
+[Callbacks](../learn/io_and_communication/async.md#asynchronous-callbacks),
 [Using `.z`](../kb/using-dotz.md)
 <br>
 

@@ -12,7 +12,7 @@ date: [March 2020, February 2023]
 
 ## :fontawesome-solid-bolt: Multithreaded primitives
 
-kdb+ has been multithreaded for more than 15 years, and users could leverage this explicitly through [`peach`](../ref/each.md), or via the [multithreaded input mode](../basics/listening-port.md#multi-threaded-input-mode).
+kdb+ has been multithreaded for more than 15 years, and users could leverage this explicitly through [`peach`](../ref/each.md), or via the [multithreaded input mode](../learn/io_and_communication/listening-port.md#multi-threaded-input-mode).
 
 kdb+ 4.0 adds an additional level of multithreading via primitives.
 It is fully transparent to the user, requiring no code change by the user to exploit it. The underlying framework currently uses the number of threads configured as secondary threads on the command line.

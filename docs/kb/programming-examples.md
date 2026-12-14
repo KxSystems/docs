@@ -12,7 +12,7 @@ keywords: example, kdb+, programming, q
 
 [`.Q.hg`](../ref/dotq.md#hg-http-get) sends an HTTP GET request and returns the response body as a string. It handles proxy settings and decompresses a gzipped payload.
 
-HTTPS requests need the OpenSSL libraries and a CA certificate file. See [SSL/TLS](ssl.md).
+HTTPS requests need the OpenSSL libraries and a CA certificate file. See [SSL/TLS](../learn/io_and_communication/ssl.md).
 
 The following example downloads English Premier League results from [football-data.co.uk](https://www.football-data.co.uk/) and parses the CSV text into a table.
 

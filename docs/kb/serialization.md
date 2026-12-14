@@ -362,5 +362,5 @@ bytes (in hexadecimal) | semantics
 
 ----
 :fontawesome-solid-book-open:
-[Interprocess communication](../basics/ipc.md)
+[Interprocess communication](../learn/io_and_communication/overview.md)
 

@@ -12,7 +12,7 @@ _This page explains how to serve a loaded kdb+ database to other users as an HDB
 
 [Loading a database](loading-db.md) in a single session is for that session's own use — a q prompt, a script, or a Python process using [PyKX](https://code.kx.com/pykx/). There is no server, and most analysis never needs one.
 
-The step to take this into production is to keep such a process running and let other people query it. A q process that has loaded a database and serves queries over [IPC](../basics/ipc.md) is conventionally called an **HDB** (historical database) when the data it serves is historical. It is the same [`\l`](loading-db.md#loading-with-l) and the same [mapping](loading-db.md#what-l-maps); what changes is that the process outlives the question and answers on behalf of others. There is still no database server to install — an HDB is just q, started against a database directory.
+The step to take this into production is to keep such a process running and let other people query it. A q process that has loaded a database and serves queries over [IPC](../learn/io_and_communication/overview.md) is conventionally called an **HDB** (historical database) when the data it serves is historical. It is the same [`\l`](loading-db.md#loading-with-l) and the same [mapping](loading-db.md#what-l-maps); what changes is that the process outlives the question and answers on behalf of others. There is still no database server to install — an HDB is just q, started against a database directory.
 
 Beyond the data, an HDB almost always loads a script of its own:
 
@@ -42,7 +42,7 @@ By default a q process is single-threaded and handles incoming messages sequenti
 
 !!! warning "Multithreaded input mode rarely solves this"
 
-    q has a [multithreaded input queue mode](../basics/listening-port.md#multi-threaded-input-mode) that gives each connection its own thread. An HDB can use it on uncompressed data, but one query that exceeds the memory limit aborts every query in the process, the number of concurrent queries cannot be capped, the [query timeout](#query-timeout) is not available, and on compressed data concurrent queries run slower than they would one at a time. See [multithreaded input mode](concurrency.md#multithreaded-input-mode-one-process-many-threads) for the details, and for why a pool of HDBs is usually the better choice.
+    q has a [multithreaded input queue mode](../learn/io_and_communication/listening-port.md#multi-threaded-input-mode) that gives each connection its own thread. An HDB can use it on uncompressed data, but one query that exceeds the memory limit aborts every query in the process, the number of concurrent queries cannot be capped, the [query timeout](#query-timeout) is not available, and on compressed data concurrent queries run slower than they would one at a time. See [multithreaded input mode](concurrency.md#multithreaded-input-mode-one-process-many-threads) for the details, and for why a pool of HDBs is usually the better choice.
 
 ## Handling concurrent queries
 
@@ -90,7 +90,7 @@ A single query can keep a q process busy for a very long time — an unbounded `
 
 The [`-T` command-line option](../basics/cmdline.md#-t-timeout) puts a ceiling on it: `-T n` aborts any client call still running after `n` seconds with `'stop` and leaves the process free to take the next request, so a runaway query costs one client an error instead of stalling everybody. The default is `0`, meaning no limit, and [`\T`](../basics/syscmds.md#t-timeout) changes it in a running process.
 
-Note that it applies only to calls arriving over [IPC](../basics/ipc.md) — work typed at the console or run from a startup script is never interrupted, so testing `-T` in a local session appears to do nothing.
+Note that it applies only to calls arriving over [IPC](../learn/io_and_communication/overview.md) — work typed at the console or run from a startup script is never interrupted, so testing `-T` in a local session appears to do nothing.
 
 In practice it is rarely possible to choose a limit that separates good queries from bad ones. A valid analysis over months of data can legitimately run for minutes, and from its running time alone it looks no different from a query that is long only because it forgot to constrain the date. A limit low enough to stop the accidental queries also stops the legitimate long ones, and a limit high enough to let those through no longer protects the other users much. So treat `-T` as a safety net that is set well above the longest expected query, not as a way to keep the HDB responsive. Keeping it responsive is better done by checking queries before they run, and by sending long-running work to HDBs of its own. A [gateway](concurrency.md#a-kdb-gateway-the-standard-option) can do both.
 

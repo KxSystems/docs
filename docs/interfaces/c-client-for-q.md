@@ -584,8 +584,8 @@ if(handle==-3){
 }
 ```
 
-The lib is sensitive to the same environment variables as kdb+, noted at [Knowledge Base: SSL/TLS](../kb/ssl.md). 
-Using `khpunc` for SSL/TLS connections can be used from the initialization thread only, see [SSL/TLS thread](../kb/ssl.md#thread-support) support for more details.
+The lib is sensitive to the same environment variables as kdb+, noted at [Knowledge Base: SSL/TLS](../learn/io_and_communication/ssl.md). 
+Using `khpunc` for SSL/TLS connections can be used from the initialization thread only, see [SSL/TLS thread](../learn/io_and_communication/ssl.md#threading-support) support for more details.
 
 The OpenSSL libs are loaded dynamically,  the first time a TLS connection is requested. It may be forced on startup with
 

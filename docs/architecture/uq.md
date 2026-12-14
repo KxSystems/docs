@@ -95,7 +95,7 @@ Actions performed:
 * find interested client handles for table `x` and any filter they may have (using [`.u.w`](#variables))
 * for each client
     * filter `y` using [`.u.sel`](#usel) (if client specified a filter at subscription time)
-    * publish [asynchronously](../basics/ipc.md#async-message-set) to client, calling their `upd` function with parameters _table name_ and _table data_.
+    * publish [asynchronously](../learn/io_and_communication/async.md) to client, calling their `upd` function with parameters _table name_ and _table data_.
 
 
 ### .u.add

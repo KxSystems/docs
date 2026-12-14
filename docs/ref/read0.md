@@ -106,7 +106,7 @@ q)hclose h
 
 [Connection handles](../basics/handles.md),
 [File system](../basics/files.md),
-[Interprocess communication](../basics/ipc.md)
+[Interprocess communication](../learn/io_and_communication/overview.md)
 <br>
 
 _Q for Mortals_

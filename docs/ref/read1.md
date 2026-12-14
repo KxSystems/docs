@@ -93,4 +93,4 @@ q)hclose h
 ----
 
 [File system](../basics/files.md),
-[Interprocess communication](../basics/ipc.md)
+[Interprocess communication](../learn/io_and_communication/overview.md)

@@ -50,10 +50,10 @@ All tests were run using kdb+ version 3.3 (2015.11.03)
 ## Technical overview
 
 Interaction between the user and a gateway
-occurs through [deferred synchronous communication](../../basics/ipc.md#deferred-sync), allowing multiple
+occurs through [deferred synchronous communication](../../learn/io_and_communication/deferred-response.md), allowing multiple
 users to interact with a single gateway at the same time. With
 exception to the interaction between the user and the gateway, all
-processes in our system communicate via [asynchronous messaging](../../basics/ipc.md#async-message-set).
+processes in our system communicate via [asynchronous messaging](../../learn/io_and_communication/async.md).
 
 ![Overview of system framework](img/image3.png)  
 <small>_Overview of system framework_</small>
@@ -106,7 +106,7 @@ order to emphasize the functionality of the Load Balancer. We will
 require the user to send her query to the gateway handle by calling
 the function `userQuery` with a two-item list parameter: the required
 service and the query to be executed. The user interacts with the
-gateway using [deferred synchronous messaging](../../basics/ipc.md#deferred-sync). 
+gateway using [deferred synchronous messaging](../../learn/io_and_communication/deferred-response.md). 
 
 Further information can be found at the Knowledge Base article on [load balancing](../../kb/load-balancing.md).
 
@@ -524,7 +524,7 @@ to the gateway. Calling `nh[]` after sending the result causes the
 outgoing message queue for this handle to be flushed immediately. 
 
 :fontawesome-regular-hand-point-right:
-Basics: [Interprocess communications](../../basics/ipc.md)
+Basics: [Interprocess communications](../../learn/io_and_communication/overview.md)
 
 Like our gateway, the [`.z.pc`](../../ref/dotz.md#zpc-close) handle is set to reconnect to the Load
 Balancer on disconnect. The [`.z.ts`](../../ref/dotz.md#zts-timer) function retries to connect to the

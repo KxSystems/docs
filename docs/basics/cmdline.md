@@ -149,7 +149,7 @@ Since V3.4.
 [`\E` system command](syscmds.md#e-tls-server-mode)
 <br>
 :fontawesome-solid-graduation-cap:
-[SSL/TLS](../kb/ssl.md#tls-server-mode)
+[SSL/TLS](../learn/io_and_communication/ssl.md#step-2-configure-and-start-the-server)
 
 
 ## `-g` (garbage collection)
@@ -234,7 +234,7 @@ _Set listening port_
 
 See 
 :fontawesome-solid-book-open:
-[Listening port](listening-port.md) for detail.
+[Listening port](../learn/io_and_communication/listening-port.md) for detail.
 
 :fontawesome-solid-book:
 [`hopen`](../ref/hopen.md)
@@ -243,7 +243,7 @@ See
 [`\p` system command](syscmds.md#p-listening-port)
 <br>
 :fontawesome-solid-graduation-cap:
-[Multithreaded input mode](listening-port.md#multi-threaded-input-mode),
+[Multithreaded input mode](../learn/io_and_communication/listening-port.md#multi-threaded-input-mode),
 [Changes in 3.5](../releases/ChangesIn3.5.md#socket-sharding)
 <br>
 :fontawesome-regular-map:

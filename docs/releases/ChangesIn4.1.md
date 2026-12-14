@@ -192,7 +192,7 @@ q)\ts:10000 h”2+2"
 
 ## :fontawesome-solid-lock: Enhanced TLS Support and Updated OpenSSL
 
-Enhanced TLS Support and Updated OpenSSL Support [feature](../kb/ssl.md) in our latest release.
+Enhanced TLS Support and Updated OpenSSL Support [feature](../learn/io_and_communication/ssl.md) in our latest release.
 
 Support for OpenSSL 1.0, 1.1.x, and 3.x, coupled with dynamic searching for OpenSSL libraries and TCP and UDS encryption, provides a robust solution for industries where data integrity and confidentiality are non-negotiable.
 

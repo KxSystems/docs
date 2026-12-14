@@ -56,7 +56,7 @@ As end-of-day causes a file roll, a process should be put in place to remove old
 
 ### Publishing to a tickerplant
 
-Feed handlers publish ticks to the tickerplant using [IPC](../basics/ipc.md). These can be a kdb+ process or clients written in any number of different languages that use one of the available client APIs.
+Feed handlers publish ticks to the tickerplant using [IPC](../learn/io_and_communication/overview.md). These can be a kdb+ process or clients written in any number of different languages that use one of the available client APIs.
 Each feed sends data to the tickerplant  by calling the [`.u.upd`](#uupd) function. The call can include one or many ticks. For example, publishing from kdb+:
 
 ```q
@@ -68,7 +68,7 @@ q)neg[h](".u.upd";`trade;(10#.z.n;10?`MSFT`AMZN;10?10000f;10?100i;10?`B`S))  / a
 
 ### Subscribing to a tickerplant
 
-Clients, such as a RDB or RTE, can subscribe by calling [`.u.sub`](uq.md#usub) over [IPC](../basics/ipc.md).
+Clients, such as a RDB or RTE, can subscribe by calling [`.u.sub`](uq.md#usub) over [IPC](../learn/io_and_communication/overview.md).
 
 ```q
 q)h:hopen 5010                          / connect to TP on port 5010 of same host
