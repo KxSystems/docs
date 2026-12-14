@@ -198,4 +198,4 @@ These benchmarks complement, but do not replace, the representative workload def
 - [Optimize q code](code-optimization.md): vectorize, parallelize, cache, and avoid unnecessary work.
 - [Tune Linux and the BIOS](os.md) after measuring the host defaults.
 - [Choose hardware](hardware.md): storage, memory, CPU, and network.
-- Follow the [query performance guidelines](../../basics/qsql.md#performance) for constraint order, columns, and attributes.
+- Follow the [query performance guidelines](../querying/select.md#performance) for constraint order, columns, and attributes.

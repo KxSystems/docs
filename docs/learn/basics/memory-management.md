@@ -330,6 +330,6 @@ q)system"grep -E 'VmHWM|VmRSS' /proc/",string[.z.i],"/status"
 
 ## Next steps
 
-- Reduce the memory a query needs with the [performance tips](../../kb/performance-tips.md).
+- Reduce the memory a query needs with the [performance tips](../performance/overview.md).
 - Size memory for a deployment with the [Linux production notes](../../kb/linux-production.md).
 - Schedule garbage collection for a server process in [historical database (HDB)](../../database/hdb.md#garbage-collection).

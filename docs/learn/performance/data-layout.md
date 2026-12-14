@@ -41,7 +41,7 @@ Do not use symbols for values that are mostly unique or grow without a bound, su
 
 ## Design for on-disk queries
 
-kdb+ stores a [splayed table](../../database/splayed-tables.md) as one file per column. A query maps only the columns that it refers to, so selecting two columns can avoid reading the rest of a wide table. Keep frequently filtered and returned data in simple columns, and [select only the columns required](../../basics/qsql.md#performance).
+kdb+ stores a [splayed table](../../database/splayed-tables.md) as one file per column. A query maps only the columns that it refers to, so selecting two columns can avoid reading the rest of a wide table. Keep frequently filtered and returned data in simple columns, and [select only the columns required](../querying/select.md#select-only-the-columns-you-need).
 
 For a data set too large for one splayed table, use a [partitioned database](../../database/partition.md). Each partition contains a splayed table, and the partition value is reconstructed from the directory name rather than stored in every row.
 
@@ -134,7 +134,7 @@ Before adopting a layout, test it with the important workload and verify:
 
 ## Next steps
 
-- Follow the [qSQL performance guidelines](../../basics/qsql.md#performance) so queries use the layout.
+- Follow the [qSQL performance guidelines](../querying/select.md#performance) so queries use the layout.
 - [Choose storage and memory](hardware.md) for the resulting working set and I/O pattern.
 - Configure [file-system, read-ahead, NUMA, and resource limits](os.md).
 - [Optimize q code](code-optimization.md) after the schema prevents unnecessary reads.

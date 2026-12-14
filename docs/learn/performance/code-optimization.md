@@ -99,7 +99,7 @@ Keep data in simple typed vectors so these operations stay vectorized. See [choo
 
 ## Make qSQL use the schema
 
-q evaluates constraints in the order you write them. Follow the complete [qSQL performance guidelines](../../basics/qsql.md#performance); the essential rules are:
+q evaluates constraints in the order you write them. Follow the complete [qSQL performance guidelines](../querying/select.md#performance); the essential rules are:
 
 - On a partitioned table, constrain the unmodified partition column first.
 - Put a constraint that can use an attribute next, with the unmodified column on the left.

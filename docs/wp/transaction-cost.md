@@ -345,7 +345,7 @@ q)\ts select date, sym, bar, firstTradePrice, volume, openBid, openAsk
 ```
 
 :fontawesome-regular-hand-point-right:
-Knowledge Base: [Performance tips](../kb/performance-tips.md)
+Knowledge Base: [Performance tips](../learn/performance/overview.md)
 
 On subsequent runs, when the data is now in the operating-system cache, the speed-up is even more pronounced at almost 500×. If this is a calculation, which is repeatedly performed, the argument to pre-calculate is even stronger.
 

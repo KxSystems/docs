@@ -77,7 +77,7 @@ Different kdb+ components need different CPU properties:
 - **Cache capacity and latency** help small hot tables, indexes, and repeated work. Keeping the working set compact improves cache use.
 - **Instruction throughput** affects compiled q primitives and compute-heavy analytics. Measure the whole expression; large vector operations are often limited by memory instead.
 
-[`.z.c`](../../ref/dotz.md#zc-cores) returns the number of logical CPUs that q may run on, counting each SMT thread, so it can be twice the physical core count. It reflects CPU affinity and container CPU sets, but not CPU quotas, virtual-machine overcommitment, license, or other workload limits. Check `.Q.lim` and the host controls as well.
+[`.z.c`](../../ref/dotz.md#zc-cores) returns the number of logical CPUs that q may run on, counting each SMT thread, so it can be twice the physical core count. It reflects CPU affinity and container CPU sets, but not CPU quotas, virtual-machine overcommitment, license, or other workload limits.
 
 ## Network
 

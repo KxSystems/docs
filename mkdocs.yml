@@ -158,6 +158,11 @@ nav:
       - WebSockets: learn/io_and_communication/websockets.md
       - HTTP: learn/io_and_communication/http.md
       - IPC protocol details: learn/io_and_communication/ipc-protocol.md
+    - Querying:
+      - Overview: learn/querying/overview.md
+      - Select: learn/querying/select.md
+      - Exec, update, and delete: learn/querying/exec-update-delete.md
+      - Pivot and unpivot: learn/querying/pivot.md
     - Performance:
       - Overview: learn/performance/overview.md
       - Data layout: learn/performance/data-layout.md
@@ -230,7 +235,6 @@ nav:
       - Coding:
         - Geospatial indexing: kb/geospatial.md
         - Linear programming: kb/lp.md
-        - Pivoting tables: kb/pivoting-tables.md
         - Temporal data: kb/temporal-data.md
         - Timezones: kb/timezones.md
         - Unicode: kb/unicode.md
@@ -241,7 +245,6 @@ nav:
         - Log Files: kb/logging.md
         - Multi-threading: wp/multi-thread/index.md
         - Multiple versions: kb/versions.md
-        - Performance tips: kb/performance-tips.md
         - Surveillance latency: wp/surveillance-latency/index.md
         - Windows service: kb/windows-service/index.md
       # - Environment: basics/environment.md

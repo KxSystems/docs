@@ -3,7 +3,7 @@ title: How to run kdb+ in containers and virtual machines
 description: How container and virtual-machine limits affect kdb+ CPU, memory, storage, kernel settings, and IPC, and how to configure containers and guests for performance.
 date: November 2026
 author: KX Systems, Inc., a subsidiary of KX Software Limited
-keywords: [q, performance, container, Docker, Kubernetes, Podman, cgroup, virtual machine, VM, kdbx-q, CPU quota, throttling, memory limit, page cache, OOM, bind mount, volume, sysctl, ulimit, IPC compression, .Q.ipc]
+keywords: [q, performance, container, Docker, Kubernetes, Podman, cgroup, virtual machine, VM, kdbx-q, CPU quota, throttling, memory limit, page cache, OOM, bind mount, volume, sysctl, ulimit, IPC compression]
 ---
 
 # How to run kdb+ in containers and virtual machines
@@ -116,15 +116,7 @@ q's [Unix domain sockets](../io_and_communication/listening-port.md#unix-domain-
 
 q [compresses eligible IPC messages](../io_and_communication/ipc-protocol.md#compression) to a peer it sees as remote. A container on a bridge or overlay network sees the host and other containers as remote, so q compresses in both directions although the data never leaves the host. Between q processes on the same host, compression typically isn't worth it: compressing takes longer than the transfer it saves.
 
-From KDB-X 5.0.20260706, disable compression per handle with the two-argument form of [`.Q.ipc`](../../ref/dotq.md#ipc-ipc-settings). Each side compresses only what it sends, so set it on both the client and the server:
-
-```q
-h:hopen `:tp:5010
-.Q.ipc[h;([z:0b])]                      / client: do not compress what it sends
-.z.po:{.Q.ipc[.z.w;([z:0b])]}           / server: do not compress replies or published updates
-```
-
-Keep compression for connections that do cross a slower network. Measure CPU at both ends as well as throughput; see [IPC compression](os.md#ipc-compression) for the trade-off.
+Where compression is a cost, connect over `localhost` or a Unix domain socket, which q doesn't compress. Both need the processes to share a network namespace. Measure CPU at both ends as well as throughput; see [IPC compression](os.md#ipc-compression) for the trade-off.
 
 ## Virtual machines
 

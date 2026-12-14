@@ -3,7 +3,7 @@ title: How to tune Linux and the BIOS for kdb+
 description: How to measure and tune NUMA placement, file systems, disk layout, read-ahead, huge pages, SMT, CPU power, resource limits, swap, and networking for kdb+.
 date: November 2026
 author: KX Systems, Inc., a subsidiary of KX Software Limited
-keywords: [q, performance, Linux, BIOS, NUMA, numactl, file system, ext4, XFS, ZFS, Btrfs, F2FS, LVM, RAID, read-ahead, transparent huge pages, SMT, ulimit, vm.max_map_count, swappiness, socket buffers, tcp_rmem, tcp_wmem, udp_mem, netdev_max_backlog, somaxconn, sysctl, IPC compression, .Q.ipc]
+keywords: [q, performance, Linux, BIOS, NUMA, numactl, file system, ext4, XFS, ZFS, Btrfs, F2FS, LVM, RAID, read-ahead, transparent huge pages, SMT, ulimit, vm.max_map_count, swappiness, socket buffers, tcp_rmem, tcp_wmem, udp_mem, netdev_max_backlog, somaxconn, sysctl, IPC compression]
 ---
 
 # How to tune Linux and the BIOS for kdb+
@@ -338,19 +338,9 @@ These values come from one workload. Derive your own from the `softnet_stat` and
 
 q compresses an eligible outgoing IPC message to a remote peer by default. The [compression rules](../io_and_communication/ipc-protocol.md#compression) include a minimum size of 2000 bytes, and the compressed message must be under half the original size. Compression trades CPU at both ends for fewer bytes. It helps when the network is the bottleneck and can reduce throughput on a fast path. Compressing one compressible 8 MB vector with [`-18!`](../../basics/internal.md#-18x-compress-bytes) took about 6 ms on a test host, so a single connection could compress only about 1.3 GB/s.
 
-From KDB-X 5.0.20260706, use the two-argument form of [`.Q.ipc`](../../ref/dotq.md#ipc-ipc-settings) to choose per handle. Each side compresses only what it sends, so set it at both ends: on the handle from `hopen` at the client, and on [`.z.w`](../../ref/dotz.md#zw-handle) in [`.z.po`](../../ref/dotz.md#zpo-open) at the server:
-
-```q
-h:hopen `:tp.svc:5010
-.Q.ipc[h;([z:0b])]                      / client: do not compress what it sends
-.z.po:{.Q.ipc[.z.w;([z:0b])]}           / server: do not compress replies or published updates
-```
-
 Processes in different containers on the same host usually see each other as remote, so q compresses between them although the data never leaves the host. See [IPC compression in containers](containers.md#ipc-compression).
 
-Enabling compression with `([z:1b])` also applies to a connection through `localhost` or a Unix domain socket. Use it when such a connection does reach a slower network, for example through a sidecar proxy or an SSH tunnel.
-
-Compare throughput, latency, and CPU at both ends with compression enabled and disabled, using the workload's own messages. Compression depends on the data: random floats rarely compress to under half their size, so q sends them uncompressed anyway, after spending the time trying.
+Compare throughput, latency, and CPU at both ends with the workload's own messages, over a remote connection and over a `localhost` connection that q doesn't compress. Compression depends on the data: random floats rarely compress to under half their size, so q sends them uncompressed anyway, after spending the time trying.
 
 ### Measure the network
 
