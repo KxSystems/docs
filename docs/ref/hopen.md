@@ -110,7 +110,7 @@ SSL/TLS
 : tcp with SSL/TLS encryption
 : `` `:unixs://port ``
 : unix domain socket with SSL/TLS encryption
-:  [SSL/TLS](../kb/ssl.md)
+:  [SSL/TLS](../learn/io_and_communication/ssl.md)
 
 
 FIFO/named pipe
@@ -197,11 +197,11 @@ neg[h][];hclose h;
 [Communication handle](../basics/glossary.md#communication-handle),
 [Connection handle](../basics/glossary.md#connection-handle),
 [File system](../basics/files.md),
-[Interprocess communication](../basics/ipc.md)
+[Interprocess communication](../learn/io_and_communication/overview.md)
 <br>
 
-[Named pipes](../kb/named-pipes.md),
-[SSL/TLS](../kb/ssl.md)
+[Named pipes](../learn/basics/work_with_files/text-files.md#from-a-pipe),
+[SSL/TLS](../learn/io_and_communication/ssl.md)
 <br>
 
 _Q for Mortals_

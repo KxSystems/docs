@@ -176,7 +176,7 @@ A handle to a connection opened to a communication handle or object in the file 
 :fontawesome-solid-book-open:
 [Connection handles](handles.md),
 [File system](files.md),
-[Interprocess communication](ipc.md)
+[Interprocess communication](../learn/io_and_communication/overview.md)
 
 
 ## Console

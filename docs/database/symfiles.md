@@ -114,7 +114,7 @@ position sym  index
 
 Two databases built independently have **different** sym files: `AAPL` might be index 0 in one and index 37 in the other. Copying a column file from one to the other therefore silently changes what the data means — the same failure mode as [reordering a foreign key's parent](relationships/foreign-keys.md#referential-integrity).
 
-The safe route is to **de-enumerate** to symbols and **re-enumerate** against the destination. Interprocess communication ([IPC](../basics/ipc.md)) does the first half for free: q converts enumerations to symbols when it sends them.
+The safe route is to **de-enumerate** to symbols and **re-enumerate** against the destination. Interprocess communication ([IPC](../learn/io_and_communication/overview.md)) does the first half for free: q converts enumerations to symbols when it sends them.
 
 Start the source database as a server:
 

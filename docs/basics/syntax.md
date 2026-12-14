@@ -550,7 +550,7 @@ if[type[x]<0; :x];  / if atom, return it
 
 ### Colons in names
 
-The functions associated with I/O and [interprocess communication](ipc.md) are denoted by a colon following a digit, as in `0:` and `1:`.
+The functions associated with I/O and [interprocess communication](../learn/io_and_communication/overview.md) are denoted by a colon following a digit, as in `0:` and `1:`.
 
 The q operators are all binary functions.
 They inherit unary forms from k, denoted by a colon suffix, e.g. (`#:`).

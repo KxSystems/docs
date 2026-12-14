@@ -182,7 +182,7 @@ The uploaded sketch gathers temperature, pressure, humidity, and light readings 
 
 The origins of the serial communication protocol data back to 1960. It is still in use in devices due to its simplicity.
 
-Reading the serial data in kdb+ is quick using [named pipe](../../kb/named-pipes.md) support:
+Reading the serial data in kdb+ is quick using [named pipe](../../learn/basics/work_with_files/text-files.md#from-a-pipe) support:
 
 ```q
 q)ser:hopen`$":fifo://",COM

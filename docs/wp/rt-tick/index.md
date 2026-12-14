@@ -113,14 +113,14 @@ The RTE can be run as `q vwap.q -p 5041` after starting a tickerplant, but prior
 
 #### Subscribing to a TP
 
-Connect to the TP using [IPC](../../basics/ipc.md#connecting) (via the [hopen](../../ref/hopen.md) command). 
+Connect to the TP using [IPC](../../learn/io_and_communication/overview.md#open-a-connection) (via the [hopen](../../ref/hopen.md) command). 
 For example the following connects to another process on the current host using port 5000:
 ```q
 h:hopen `::5000;
 ```
 
 Once connected, a subcription to the required data is created by calling the [`.u.sub`](../../architecture/uq.md#usub) 
-function in the TP using a [synchronous request](../../basics/ipc.md#sync-request-get).
+function in the TP using a [synchronous request](../../learn/io_and_communication/overview.md#synchronous-requests).
 
 A RTE should subscribe to the least amount of data required to perform there task. 
 To aid this, the default mechanism allows filtering both by table name and by symbol names being
@@ -216,7 +216,7 @@ a b
 q)upd[`not_handled;([]a:1 2 3;b:4 5 6)];             / update with no corresponding handler
 ```
 
-The RTE could also be integrated with other processes using [IPC](../../basics/ipc.md) to call a function when specific conditions occur (i.e. an alert).
+The RTE could also be integrated with other processes using [IPC](../../learn/io_and_communication/overview.md) to call a function when specific conditions occur (i.e. an alert).
 
 #### End of day
 
@@ -234,7 +234,7 @@ In the VWAP example, it logs that the end-of-day has occurred and clears the tab
 
 The RTE can provide a client API consisting of one or more functions that can be used by a client to retrieve the results of our calculation. Rather than have each client request a specific calculation is performed. It also hides the data structures used to record data, leaving them self contained for future improvements.
 
-The VWAP example defines a `getVWAP` function that can take a list of symbols. A RTE client can use [IPC](../../basics/ipc.md) to retrieve the current VWAP calculation for one or many symbols, for example
+The VWAP example defines a `getVWAP` function that can take a list of symbols. A RTE client can use [IPC](../../learn/io_and_communication/overview.md) to retrieve the current VWAP calculation for one or many symbols, for example
 ```q
 q)h:hopen `::5041
 q)h("getVWAP";`MSFT.O)

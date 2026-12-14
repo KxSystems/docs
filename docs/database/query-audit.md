@@ -23,7 +23,7 @@ The example on this page writes the log with a small logger defined in the same 
 
 - kdb+ 4.1
 - [Datagen](https://github.com/KxSystems/datagen/blob/main/docs/references/capmkts.md#q-41-compatibility) (`core.q`), to build the sample database in [Verify results](#verify-results)
-- Familiarity with [IPC basics](../basics/ipc.md): opening a handle and sending a synchronous request
+- Familiarity with [IPC basics](../learn/io_and_communication/overview.md): opening a handle and sending a synchronous request
 
 ## Define a logger
 

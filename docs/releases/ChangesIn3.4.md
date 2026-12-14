@@ -16,8 +16,8 @@ Below is a summary of changes from V3.4.
 
 -   IPC message size limit raised from 2GB to 1TB.
 -   supports IPC via [Unix domain sockets](../ref/hopen.md) for lower latency, higher throughput local IPC connections.
--   can use both incoming and outgoing encrypted connections using [Secure Sockets Layer(SSL)/Transport Layer Security(TLS)](../kb/ssl.md).
--   can read directly from [NamedPipes](../kb/named-pipes.md) (e.g. avoid unzipping a CSV to disk, can pipe it directly into kdb+).
+-   can use both incoming and outgoing encrypted connections using [Secure Sockets Layer(SSL)/Transport Layer Security(TLS)](../learn/io_and_communication/ssl.md).
+-   can read directly from [NamedPipes](../learn/basics/work_with_files/text-files.md#from-a-pipe) (e.g. avoid unzipping a CSV to disk, can pipe it directly into kdb+).
 -   `varchar~\:x` and `x~/:varchar` are now ~10x faster.
 -   improved performance by ~10x for `like` on nested char vectors on disk.
 -   can utilize the [snappy](http://google.github.io/snappy/) compression algorithm as algo \#3 for [File Compression](../database/file-compression.md).

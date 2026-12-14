@@ -67,7 +67,7 @@ Every approach on this page runs q without an interactive terminal. Four q behav
 
 **`SIGKILL` and crashes skip `.z.exit`.** A process killed with `kill -9`, by the kernel out-of-memory killer, or by a crash, ends without running `.z.exit`, and its exit status reports the signal (`137` for `SIGKILL` in a shell). State held only in memory is lost. Design a writer so that it can rebuild its state after a restart: a tickerplant's subscribers, for example, [replay its log](../../wp/data-recovery.md).
 
-A client can also end the process by sending `exit 0`, or `exit` with any other code, over [IPC](../../basics/ipc.md). To prevent that, start q with [`-u 1`](../../basics/cmdline.md#-u-usr-pwd-local), which also restricts file access, or control what clients may run with [message handlers](../../wp/permissions/index.md).
+A client can also end the process by sending `exit 0`, or `exit` with any other code, over [IPC](../io_and_communication/overview.md). To prevent that, start q with [`-u 1`](../../basics/cmdline.md#-u-usr-pwd-local), which also restricts file access, or control what clients may run with [message handlers](../../wp/permissions/index.md).
 
 ## Run in the background
 
@@ -493,7 +493,7 @@ Kubernetes has a lot to learn and run. It is worth the effort when you operate m
 
 `inetd`, and its successor `xinetd`, listen on a port on behalf of a service, and start a program to handle each connection. A q process run this way serves a single client: it starts when the client connects, and exits when the client disconnects. This gives each client a private server, at the cost of a process start, and a database load, for each connection.
 
-Only the q [IPC](../../basics/ipc.md) protocol is supported under `inetd` or `xinetd`, not HTTP or WebSockets. TLS is supported since kdb+ 4.1 2025.11.25.
+Only the q [IPC](../io_and_communication/overview.md) protocol is supported under `inetd` or `xinetd`, not HTTP or WebSockets. TLS is supported since kdb+ 4.1 2025.11.25.
 
 !!! warning "Standard output goes to the client"
 

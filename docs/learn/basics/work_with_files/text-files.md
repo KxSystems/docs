@@ -290,7 +290,25 @@ q).Q.fsn[{0N!x};`:numbers;3i]
 
 ### From a pipe
 
-[`.Q.fps`](../../../ref/dotq.md#fps-pipe-streaming) and [`.Q.fpn`](../../../ref/dotq.md#fpn-pipe-streaming) are the counterparts that read from a [named pipe](../../../kb/named-pipes.md) rather than a file. This lets another process produce the data, so it can decompress an archive straight into q without ever writing the expanded file to disk.
+A named pipe, or FIFO, is a Unix file that one process writes to and another reads from. Open one for reading with a `` `:fifo:// `` [handle](../../../ref/hopen.md) and read it with [`read1`](../../../ref/read1.md). Each `read1` blocks until data arrives and reads into a 64 KB buffer, or into a buffer of the size you give. It returns an empty byte vector at the end of the file.
+
+```q
+q)h:hopen`:fifo://fifo   / read-only; note the fifo prefix
+q)read1 h                 / one blocking read into a 64 KB buffer
+q)read1 (h;n)             / read at most n bytes, perhaps fewer
+q)hclose h                / close the handle to clean up
+```
+
+A `` `:fifo:// `` handle also reads non-seekable or zero-length system files and devices that the regular `read1` can't, such as `/dev/urandom`:
+
+```q
+q)a:hopen`:fifo:///dev/urandom
+q)count read1 (a;8)
+8
+q)hclose a
+```
+
+[`.Q.fps`](../../../ref/dotq.md#fps-pipe-streaming) and [`.Q.fpn`](../../../ref/dotq.md#fpn-pipe-streaming) are the counterparts that read from a named pipe rather than a file. This lets another process produce the data, so it can decompress an archive straight into q without ever writing the expanded file to disk.
 
 Given `t.csv` compressed into `t.zip`, `unzip -p` writes to `stdout`, which the named pipe carries to `.Q.fps`:
 

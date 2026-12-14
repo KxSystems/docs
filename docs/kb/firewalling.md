@@ -56,7 +56,7 @@ Log connections and consider using [fail2ban](http://www.fail2ban.org/wiki/index
 
 ---
 :fontawesome-solid-graduation-cap:
-[Callbacks](../kb/callbacks.md),
+[Callbacks](../learn/io_and_communication/async.md#asynchronous-callbacks),
 [Using `.z`](../kb/using-dotz.md)
 <br>
 :fontawesome-regular-map:

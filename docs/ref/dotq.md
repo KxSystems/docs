@@ -880,7 +880,7 @@ Where
 
 Reads `z`-sized lumps of complete `"\n"` delimited records from a pipe and applies a function to each record. This enables you to implement a streaming algorithm for various purposes such as converting a large compressed CSV file into an on-disk kdb+ database without holding the data in memory all at once or using disk space required for the uncompressed file.
 
-[Streaming data from named pipes](../kb/named-pipes.md#streaming)
+[Streaming data from named pipes](../learn/basics/work_with_files/text-files.md#from-a-pipe)
 
 !!! tip "`.Q.fps` is a projection of `.Q.fpn` with the chunk size set to 131000 bytes."
 
@@ -1204,7 +1204,7 @@ N.B. HTTPS is not supported across proxies which require `CONNECT`.
 Since 4.0 2019.10.22, gzip compression is supported. Requests include the HTTP header "Accept-Encoding: gzip".
 The server then decides whether to gzip the returned payload, which is uncompressed prior to .Q.hg returning.
 
-[HTTP](../kb/http.md)
+[HTTP](../learn/io_and_communication/http.md)
 
 [](){#host-hostname}
 
@@ -1292,7 +1292,7 @@ q).Q.hp["http://google.com";.h.ty`json]"my question"
 "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewpo..
 ```
 
-[HTTP](../kb/http.md)
+[HTTP](../learn/io_and_communication/http.md)
 
 ## `id` (sanitize)
 
@@ -1414,7 +1414,7 @@ Compression can be turned on or off for a given handle. This enables or disables
 Where `x` is a connection handle and `y` is a dictionary. The dictionary uses a key of symbol `z` for compression, with a boolean value to turn compression on or off, for example `.Q.ipc[h;([z:0b])]` switches off compression for handle `h`.
 Connection handles are returned from [`hopen`](hopen.md) when creating a connection, or within callback functions using [`.z.w`](dotz.md#zw-handle).
 
-The standard [compression rules](../basics/ipc.md#compression) still apply when compression enabled i.e. data should be >2000bytes and compress to less than half the size in order to be compressed.
+The standard [compression rules](../learn/io_and_communication/ipc-protocol.md#compression) still apply when compression enabled i.e. data should be >2000bytes and compress to less than half the size in order to be compressed.
 
 Since 4.1 2026.07.06, kdbx 2026.07.06.
 

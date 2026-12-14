@@ -277,7 +277,7 @@ complete mirror of the production system (feedhandler, tickerplant,
 and real-time subscriber), and when any critical process goes down,
 the secondary is able to take over. Switching from production to
 disaster recovery systems can be implemented seamlessly using kdb+
-[interprocess communication](../../basics/ipc.md) (via [`.z.pc`](../../ref/dotz.md#zpc-close)).
+[interprocess communication](../../learn/io_and_communication/overview.md) (via [`.z.pc`](../../ref/dotz.md#zpc-close)).
 
 An alternative method is to have a parent control process monitoring
 everything within the system with heart-beating: a simple message sent

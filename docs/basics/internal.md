@@ -182,7 +182,7 @@ q)-16!a
 
 ## `-18!x` (compress bytes)
 
-Returns the IPC byte representation of `x` according to [`-8!x`](#-8x-to-bytes), applying compression based on [IPC compression rules](ipc.md#compression):
+Returns the IPC byte representation of `x` according to [`-8!x`](#-8x-to-bytes), applying compression based on [IPC compression rules](../learn/io_and_communication/ipc-protocol.md#compression):
 
 * Uncompressed serialized data has a length greater than 2000 bytes
 * Size of compressed data is less than &frac12; the size of uncompressed data
@@ -370,7 +370,7 @@ In the result, all keys except `SSLEAY_VERSION` are initialized from their corre
 [`.z.e` TLS connection status](../ref/dotz.md#ze-tls-connection-status)
 <br>
 :fontawesome-solid-graduation-cap:
-[SSL](../kb/ssl.md)
+[SSL](../learn/io_and_communication/ssl.md)
 
 
 ## `-27!(x;y)` (IEEE754 precision format)
@@ -433,7 +433,7 @@ q)-30!(8i;0b;`hello`world) / try to send a response of (0b;`hello`world)
 ```
 
 :fontawesome-solid-graduation-cap:
-[Deferred response](../kb/deferred-response.md)
+[Deferred response](../learn/io_and_communication/deferred-response.md)
 
 
 ## `-33!x` (SHA-1 hash)

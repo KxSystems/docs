@@ -179,7 +179,7 @@ q)).z.s
 {[p] inner p}
 ```
 
-That matters because the source is not always available. The function might have been defined at a prompt, sent over interprocess communication ([IPC](../../basics/ipc.md)), or generated at runtime. You might also be on a machine that does not have the repository checked out. The backtrace shows a source line only when q can find the file — `.z.s` gives you the definition regardless.
+That matters because the source is not always available. The function might have been defined at a prompt, sent over interprocess communication ([IPC](../io_and_communication/overview.md)), or generated at runtime. You might also be on a machine that does not have the repository checked out. The backtrace shows a source line only when q can find the file — `.z.s` gives you the definition regardless.
 
 Being a value, it composes. [`value`](../../ref/value.md#lambda) on it exposes the internals, of which the most useful is the defining script — the **third element from the end**, so take it relative to the length rather than by a fixed index:
 

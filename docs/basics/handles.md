@@ -133,7 +133,7 @@ q)read0 `:data/new         /hopen created file path
 -   `neg[h] x` sends string `x` as an async request (set)
 
 :fontawesome-solid-book-open:
-[Interprocess communication](ipc.md)
+[Interprocess communication](../learn/io_and_communication/overview.md)
 
 
 ## Read
