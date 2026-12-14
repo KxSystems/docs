@@ -651,7 +651,7 @@ For processes:
 
 :fontawesome-solid-book-open:
 [`-s` command-line option](cmdline.md#-s-secondary-threads),
-[Parallel processing](peach.md)
+[Parallel processing](../learn/performance/code-optimization.md#peach)
 
 
 ## `\S` (random seed)

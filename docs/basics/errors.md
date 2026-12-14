@@ -197,7 +197,7 @@ hop
 [](){#hwr}
 hwr
 
-:   Handle write error, can’t write inside a [`peach`](peach.md)
+:   Handle write error, can’t write inside a [`peach`](../learn/performance/code-optimization.md#peach)
 
 [](){#IJS}
 IJS
@@ -331,7 +331,7 @@ no `` `g#``
 :   E.g. ``{`g#x}peach 2#enlist 0 1``
 
 :    A thread other than the main q thread has attempted to add a group [attribute](syntax.md#attributes) to a vector.
-    Seen with [`peach`](peach.md)+secondary threads or multithreaded input queue
+    Seen with [`peach`](../learn/performance/code-optimization.md#peach)+secondary threads or multithreaded input queue
 
 [](){#noupdate}
 noupdate
@@ -340,7 +340,7 @@ noupdate
 
 :    Updates blocked by the [`-b` cmd line arg](cmdline.md#-b-blocked),
     or [`reval`](../ref/eval.md#reval) code or a thread other than the main thread has attempted to update a global variable
-    when in [`peach`](peach.md)+secondary threads or multithreaded input queue.
+    when in [`peach`](../learn/performance/code-optimization.md#peach)+secondary threads or multithreaded input queue.
     Update not allowed when using [negative port number](syscmds.md#p-listening-port).
 
 [](){#nosocket}

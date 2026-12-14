@@ -208,7 +208,7 @@ timebucketedpivot:{[startdate; enddate; symbols; timebucket]
 ```
 
 :fontawesome-regular-hand-point-right:
-[Pivoting tables](../kb/pivoting-tables.md)
+[Pivoting tables](../learn/querying/pivot.md)
 
 An example is:
 

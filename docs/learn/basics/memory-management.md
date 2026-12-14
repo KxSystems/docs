@@ -23,7 +23,7 @@ q).Q.w[]`used`heap`peak
 444400 67108864 67108864
 ```
 
-[Secondary threads](../../basics/syscmds.md#s-number-of-secondary-threads) each have their own heap. Several [`peach`](../../basics/peach.md#memory-usage) calls can therefore hold several working sets at once. To see every heap, call `.Q.w` once in each secondary thread and join the results to the main thread's statistics. In this session, started with `q -s 4`, each thread has just built and freed a list of a different size:
+[Secondary threads](../../basics/syscmds.md#s-number-of-secondary-threads) each have their own heap. Several [`peach`](../performance/code-optimization.md#limits-of-peach) calls can therefore hold several working sets at once. To see every heap, call `.Q.w` once in each secondary thread and join the results to the main thread's statistics. In this session, started with `q -s 4`, each thread has just built and freed a list of a different size:
 
 ```q
 q){v:til 10000000*1+x; 0} peach til 4;
@@ -330,6 +330,6 @@ q)system"grep -E 'VmHWM|VmRSS' /proc/",string[.z.i],"/status"
 
 ## Next steps
 
-- Reduce the memory a query needs with the [performance tips](../../kb/performance-tips.md).
+- Reduce the memory a query needs with the [performance tips](../performance/overview.md).
 - Size memory for a deployment with the [Linux production notes](../../kb/linux-production.md).
 - Schedule garbage collection for a server process in [historical database (HDB)](../../database/hdb.md#garbage-collection).

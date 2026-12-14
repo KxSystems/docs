@@ -32,7 +32,7 @@ q)(+\)peach(2 3 4;(5 6;7 8);9 10 11 12)
 
 `each` and `peach` perform the same computation and return the same result.
 
-`peach` divides the work between the available secondary threads. If q runs without secondary threads, `peach` is the same as `each`. For details, refer to [Parallel processing](../basics/peach.md).
+`peach` divides the work between the available secondary threads. If q runs without secondary threads, `peach` is the same as `each`. For details, refer to [Parallel processing](../learn/performance/code-optimization.md#peach).
 
 `each` is a wrapper for the [Each iterator](maps.md#each).
 `peach` is a wrapper for the [Each Parallel iterator](maps.md#each-parallel).
@@ -118,7 +118,7 @@ You can also use **streaming execute** ([`-11!`](../basics/internal.md#-11-strea
 [`.Q.fc` parallel on cut](dotq.md#fc-parallel-on-cut)
 <br>
 
-[Parallel processing](../basics/peach.md)
+[Parallel processing](../learn/performance/code-optimization.md#peach)
 <br>
 
 [Table counts in a partitioned database](../database/partition.md#table-counts)

@@ -30,3 +30,8 @@ kb/http                     learn/io_and_communication/http
 kb/websockets               learn/io_and_communication/websockets
 kb/named-pipes              learn/basics/work_with_files/text-files#from-a-pipe
 kb/callbacks                learn/io_and_communication/async#asynchronous-callbacks
+kb/cpu-affinity             learn/performance/os#numa
+basics/peach                learn/performance/code-optimization#peach
+kb/performance-tips         learn/performance/overview
+kb/pivoting-tables          learn/querying/pivot
+wp/multi-thread/index       learn/performance/code-optimization#parallelize
