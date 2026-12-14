@@ -34,3 +34,4 @@ kb/cpu-affinity             learn/performance/os#numa
 basics/peach                learn/performance/code-optimization#peach
 kb/performance-tips         learn/performance/overview
 kb/pivoting-tables          learn/querying/pivot
+wp/multi-thread/index       learn/performance/code-optimization#parallelize
