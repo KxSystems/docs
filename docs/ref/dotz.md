@@ -20,12 +20,10 @@ Environment                              Callbacks
  [.z.K    version](#zk-version)                          [.z.po    open](#zpo-open)
  [.z.k    release date](#zk-release-date)                     [.z.pq    qcon](#zpq-qcon)
  [.z.l    license](#zl-license)                          [.z.r     blocked](#zr-blocked)
- [.z.M    module namespace name](#zm-module-namespace-name)            [.z.ps    set](#zps-set)
- [.z.m    module namespace](#zm-module-namespace)                 [.z.pw    validate user](#zpw-validate-user)
- [.z.o    OS version](#zo-os-version)                       [.z.ts    timer](#zts-timer)
- [.z.q    quiet mode](#zq-quiet-mode)                       [.z.vs    value set](#zvs-value-set)
- [.z.s    self](#zs-self)
- [.z.u    user ID](#zu-user-id)
+ [.z.o    OS version](#zo-os-version)                       [.z.ps    set](#zps-set)
+ [.z.q    quiet mode](#zq-quiet-mode)                       [.z.pw    validate user](#zpw-validate-user)
+ [.z.s    self](#zs-self)                                [.z.ts    timer](#zts-timer)
+ [.z.u    user ID](#zu-user-id)                          [.z.vs    value set](#zvs-value-set)
  [.z.X/x  raw/parsed command line](#zx-raw-command-line)
                                          Callbacks (HTTP)
 Environment (Compression/Encryption)      [.z.ac    HTTP auth](#zac-http-auth)
@@ -446,54 +444,6 @@ bannerText     | "name@example.com #59875"
 ```
 
 `bannerText` is the custom text displayed at startup, and always contains the license number as the last token.
-
-## `.z.M` (module namespace name)
-
-Since V5.0.
-
-While loading a module, `.z.M` contains the name of the local namespace of the module as a symbol. Furthermore, `.z.M` suffixed with any name returns that name joined to the module namespace name.
-
-```q
-q)-1 system "cat ~/.kx/mod/foo/init.q";
-f:{.z.M}
-g:{.z.M.f}
-export:([f;g])
-
-q).z.M
-`.
-q)foo:use`foo
-q)foo.f[]
-`.m.foo
-q)foo.g[]
-`.m.foo.f
-```
-
-## `.z.m` (module namespace)
-
-Since V5.0.
-
-While loading a module, `.z.m` represents the local namespace of the module as a dictionary. Elements can be added, removed and retrieved just like with any dictionary. Functions retain the information about which namespace `.z.m` refers to, as opposed to it resolving to the current module at the point of invocation.
-
-```q
-q)-1 system "cat ~/.kx/mod/foo/init.q";
-// log:{-1 string[.z.P]," ",x}  // doesn't work, since log is a reserved name
-.z.m.log:{-1 string[.z.P]," ",x}
-f:{x+1}
-// upd:{.z.m.log"updating";select f a from ([]a:1 2 3)}  // would look for `f` in the user's namespace
-upd:{.z.m.log"updating";select .z.m.f a from ([]a:1 2 3)}
-export:([upd])
-
-q).z.m,:use`foo
-q).z.m
-upd| `.m.foo.export.upd[]
-q)upd[]
-2025.10.08D12:36:17.579634206 updating
-a
--
-2
-3
-4
-```
 
 ## `.z.N` (local timespan)
 

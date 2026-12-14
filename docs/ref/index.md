@@ -255,9 +255,9 @@ HTTP, markup and data conversion.
 
 De/serialize as JSON.
 
-### [`.m`](dotm.md) (modules)
+### [`.m`](dotm.md) (memory domain)
 
-The currently loaded modules. In kdb+ 4.x, `.m` is reserved for memory domain 1 objects. In kdb+ 5.0 and later, `.m` is used for modules.
+Reserved for objects in memory domain 1.
 
 ### [`.Q`](dotq.md) (utils)
 

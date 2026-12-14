@@ -35,9 +35,6 @@ last_updated: January 2026
  [b6       bicameral alphanums](#b6-bicameral-alphanums)      [qp          is partitioned](#qp-is-partitioned)
  [n nA     nums & alphanums](#n-nums)         [qt          is table](#qt-is-table)
 
- **Module support**
- [m.SP     module search path](#msp-module-search-path)
-
  **Debug/Profile**                     **Partitioned database state**
  [bt       backtrace](#bt-backtrace)                [bv          build vp](#bv-build-vp)
  [prf0     code profiler](#prf0-code-profiler)            [bvi         build incremental vp](#bvi-build-incremental-vp)
@@ -1601,20 +1598,6 @@ q).Q.MAP[]
 
 Since 4.1t 2024.01.11, when kdb+ runs with secondary threads, `.Q.MAP` works in parallel over tables and partitions, using [`peach`](each.md).
 
-<!--
-## `m.reuse` (reload module)
-
-An alternative to [`use`](use.md), reloads the specified module even if it was already loaded, but does not affect any transitive dependencies.
-
-[Use and reuse](../integrations/module-framework/modules.md#use-and-reuse)
--->
-
-## `m.SP` (module search path)
-
-Since V5.0.
-
-Contains a list of strings of paths where the module loader should search for modules.
-
 ## `n` (nums)
 
 ## `nA` (alphanums)
@@ -1825,12 +1808,6 @@ Since 4.1t 2022.03.25, if you pass a negative `pid`, `.Q.prf0` doesn't try to st
 Don't use a negative `pid` in a running process.
 
 [Code profiler](../kb/profiler.md)
-
-## `rp` (resolve path)
-
-Given a file symbol, resolves any `::` prefix to the directory of the module currently being loaded. Outside a module, the prefix is simply removed.
-
-Module self-reference
 
 ## `pt` (partitioned tables)
 

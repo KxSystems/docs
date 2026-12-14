@@ -177,7 +177,7 @@ Parallel processing
 
 ```bash
 ❯ q -s 2
-kdb+ 5.0.20251113 2025.11.13 Copyright (C) 1993-2025 Kx Systems
+KDB+ 4.1 2026.10.23 Copyright (C) 1993-2026 Kx Systems
 ...
 ```
 
