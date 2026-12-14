@@ -118,7 +118,7 @@ q){sum x*x} peach (til 5;til 10)
 
 Without secondary threads, `peach` runs on the main thread and behaves exactly like `each`.
 
-`peach` is faster when each call is independent and does enough work to outweigh the cost of handing it to another thread, for example reading separate files or processing separate partitions. A cheap function is usually slower with `peach` than with `each`. See [`peach`](../../basics/peach.md) in the performance guide before you rely on it for speed.
+`peach` is faster when each call is independent and does enough work to outweigh the cost of handing it to another thread, for example reading separate files or processing separate partitions. A cheap function is usually slower with `peach` than with `each`. See [`peach`](../performance/code-optimization.md#peach) in the performance guide before you rely on it for speed.
 
 Like `each`, `peach` takes a unary function. To parallelize a function that takes more than one argument, project [Apply](../../ref/apply.md) (`.`) on it, so that each item supplies the full argument list:
 
@@ -594,6 +594,6 @@ The AAPL buy is filled from the first two ask levels and leaves the third untouc
 
 - Use iterators instead of loops in [control execution](control-execution.md#prefer-an-iterator-to-a-loop), and learn when explicit control flow is still the right choice.
 - Build the functions you pass to iterators with [projections](work-with-functions.md#projections-and-partial-application) and [operator projections](work-with-functions.md#operator-projections).
-- Parallelize work effectively with [`peach`](../../basics/peach.md) and secondary threads.
+- Parallelize work effectively with [`peach`](../performance/code-optimization.md#peach) and secondary threads.
 - Read the [guide to iterators](../../wp/iterators/index.md) for more examples, including iterators on nested columns.
 - Look up the full syntax in the reference: [iterators](../../ref/iterators.md), [maps](../../ref/maps.md), [accumulators](../../ref/accumulators.md), and [`each`, `peach`](../../ref/each.md).

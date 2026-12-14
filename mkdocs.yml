@@ -158,6 +158,13 @@ nav:
       - WebSockets: learn/io_and_communication/websockets.md
       - HTTP: learn/io_and_communication/http.md
       - IPC protocol details: learn/io_and_communication/ipc-protocol.md
+    - Performance:
+      - Overview: learn/performance/overview.md
+      - Data layout: learn/performance/data-layout.md
+      - Hardware: learn/performance/hardware.md
+      - Operating system: learn/performance/os.md
+      - Code optimization: learn/performance/code-optimization.md
+      - Containers and VMs: learn/performance/containers.md
     - Q for quants: learn/brief-introduction.md
     - Q for Mortals 3: https://code.kx.com/q4m3/
     - Q for All (video): learn/q-for-all.md
@@ -228,14 +235,12 @@ nav:
         - Timezones: kb/timezones.md
         - Unicode: kb/unicode.md
       - DevOps:
-        - CPU affinity: kb/cpu-affinity.md
         - Firewalling: kb/firewalling.md
         - Linux production notes: kb/linux-production.md
         - File system comparison: kb/filesystemTestByNano.md
         - Log Files: kb/logging.md
         - Multi-threading: wp/multi-thread/index.md
         - Multiple versions: kb/versions.md
-        - Parallel processing: basics/peach.md
         - Performance tips: kb/performance-tips.md
         - Surveillance latency: wp/surveillance-latency/index.md
         - Windows service: kb/windows-service/index.md
