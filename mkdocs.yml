@@ -119,6 +119,7 @@ nav:
   - Learn:
     - Overview: learn/index.md
     - Brief introduction: learn/introduction.md
+    - Q by Examples: learn/q-by-examples.md
     - Basics:
       - Use the q terminal (REPL): learn/basics/use-the-q-terminal.md
       - Data structures:
@@ -158,7 +159,6 @@ nav:
       - HTTP: learn/io_and_communication/http.md
       - IPC protocol details: learn/io_and_communication/ipc-protocol.md
     - Q for quants: learn/brief-introduction.md
-    - Q by Examples: learn/q-by-examples.md
     - Q for Mortals 3: https://code.kx.com/q4m3/
     - Q for All (video): learn/q-for-all.md
     - Examples:
