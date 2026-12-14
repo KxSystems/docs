@@ -1,26 +1,27 @@
 ---
 title: Enumerations – Basics – kdb+ and q documentation
-description: An enumeration stores a list of symbols as integer indexes into a list of distinct symbols, its domain. How to create, extend, resolve and compare enumerations, and how several domains interact.
+description: An enumeration stores a list of symbols as integer indices into a list of distinct symbols, its domain. How to create, extend, resolve and compare enumerations, and how several domains interact.
+author: KX Systems, Inc., a subsidiary of KX Software Limited
 keywords: enumerate, enumeration, enumerations, domain, extend, sym, sym file, kdb+, q
 ---
 # Enumerations
 
 _This page explains what an enumeration is, how to create and resolve one, how enumerations behave in expressions, and what changes when data is enumerated against more than one domain._
 
-An **enumeration** stores a list of symbols as integer indexes into a list of distinct symbols, called its **domain**. The domain holds each symbol once, and the enumeration holds one index per item. Together they carry the same information as the original list.
+An **enumeration** stores a list of symbols as integer indices into a list of distinct symbols, called its **domain**. The domain holds each symbol once, and the enumeration holds one index per item. Together they carry the same information as the original list.
 
 This is what you could do by hand with [Find](../ref/find.md) and [Index](../ref/apply.md#index):
 
 ```q
 q)y:`a`b`c`b`a`b`c`c`c`c`c`c`c
 q)x:distinct y
-q)show i:x?y                    / the indexes an enumeration stores
+q)show i:x?y                    / the indices an enumeration stores
 0 1 2 1 0 1 2 2 2 2 2 2 2
-q)x i                           / the domain and the indexes give back y
+q)x i                           / the domain and the indices give back y
 `a`b`c`b`a`b`c`c`c`c`c`c`c
 ```
 
-An enumeration packages the two: it records the **name** of the domain together with the indexes, and displays the symbols they stand for.
+An enumeration packages the two: it records the **name** of the domain together with the indices, and displays the symbols they stand for.
 
 ```q
 q)`x$y
@@ -37,7 +38,7 @@ operator | name                          | semantics
 ---------|-------------------------------|------------------------------------------------------------------
 `$`      | [Enumerate](../ref/enumerate.md)     | enumerate symbols that are all in the domain
 `?`      | [Enum Extend](../ref/enum-extend.md) | add missing symbols to the domain, then enumerate
-`!`      | [Enumeration](../ref/enumeration.md) | build an enumeration from indexes
+`!`      | [Enumeration](../ref/enumeration.md) | build an enumeration from indices
 
 The left argument is the name of the domain, a global variable (in the root or another namespace) holding a list of distinct symbols. A local variable cannot be a domain.
 
@@ -51,7 +52,7 @@ q)`sym?`a`d                     / adds `d to sym
 `sym$`a`d
 q)sym
 `a`b`c`d
-q)`sym!0 2 3                    / from indexes
+q)`sym!0 2 3                    / from indices
 `sym$`a`c`d
 ```
 
@@ -70,7 +71,7 @@ The operators apply to a symbol atom or a simple symbol list. To enumerate a nes
 
 ## Inspect and resolve an enumeration
 
-An enumeration over any domain has type `20h` (`-20h` for an atom). [`key`](../ref/key.md) returns the name of the domain, [`value`](../ref/value.md) the symbols, and a cast to long the indexes:
+An enumeration over any domain has type `20h` (`-20h` for an atom). [`key`](../ref/key.md) returns the name of the domain, [`value`](../ref/value.md) the symbols, and a cast to long the indices:
 
 ```q
 q)e:`sym$`a`b`a`c
@@ -86,7 +87,7 @@ q)`long$e
 
 `value` de-enumerates.
 
-The domain is resolved by name each time the enumeration is used. Without the domain variable, the enumeration shows as bare indexes:
+The domain is resolved by name each time the enumeration is used. Without the domain variable, the enumeration shows as bare indices:
 
 ```q
 q)delete sym from `.
@@ -97,7 +98,7 @@ q)e
 
 ## Use an enumeration like symbols
 
-Enumerations work in place of the symbols they stand for. Comparisons, searches and sorts use the symbols, not the indexes:
+Enumerations work in place of the symbols they stand for. Comparisons, searches and sorts use the symbols, not the indices:
 
 ```q
 q)sym:`c`b`a
@@ -137,7 +138,7 @@ q)e
 
 ## Change the domain
 
-Because an enumeration stores indexes, changing a symbol in the domain changes every item that refers to it, while the indexes stay the same:
+Because an enumeration stores indices, changing a symbol in the domain changes every item that refers to it, while the indices stay the same:
 
 ```q
 q)sym:`a`b`c

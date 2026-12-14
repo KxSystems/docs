@@ -109,7 +109,7 @@ q).Q.addmonths[2007.10.16;6 7]
 2008.04.16 2008.05.16
 ```
 
-If the date `x` is near the end of the month and (`x.month + y`)’s month has fewer days than `x.month`, the result may spill over to the following month.
+If `x` is near the end of a month and the month `y` months later has fewer days, the result spills over into the following month.
 
 ```q
 q).Q.addmonths[2006.10.29;4]
@@ -131,59 +131,56 @@ q).Q.addmonths[2006.10.29;4]
 
 Where `x` is a hostname or IP address as a symbol atom, returns the IP address as an integer.
 
-The dotted-decimal string representation can be obtained from an integer using [`vs`](vs.md#integer-based-ip-address).
-
-If the symbol represents a standard IPv4 dotted decimal notation, it returns the IP as integer without any DNS look-ups required.
+If the symbol is an IPv4 address in dotted-decimal notation, `.Q.addr` returns it as an integer without a DNS lookup. To convert the integer back to a dotted-decimal string, use [`vs`](vs.md#integer-based-ip-address).
 
 ```q
 q).Q.addr`$"127.0.0.1"
 2130706433i
 ```
 
-When given a host name, the underlying operating system will govern how the look-up occurs. The IP address will be returned as an integer.
+For a host name, the operating system controls the lookup, and `.Q.addr` returns the IP address as an integer.
 
 ```q
 q).Q.addr`localhost
 2130706433i
 ```
 
-If the host cannot be resolved, -1 will be returned
+If the host can't be resolved, `.Q.addr` returns `-1i`.
 
 ```q
 q).Q.addr`blah
 -1i
 ```
 
-Each underlying operating system deals with IP to hostname (and vice-versa) in different ways.
+Each operating system resolves host names and IP addresses in its own way.
 
 **Linux**
 
-Consults `/etc/nsswitch.conf` to find the `host` entry (consult the man page on `/etc/nsswitch.conf` for further details).
-This configuration and look-up order can be different for each distribution. For example, an entry may exist for the following:
+Consults the `host` entry of `/etc/nsswitch.conf`. See the man page for details. The configuration and lookup order can differ between distributions. For example, an entry can exist for each of the following:
 
-* `hosts` consults `/etc/hosts` which can contain multiple hostnames for a given IP
-* `dns` use DNS resolver (`/etc/resolv.conf`)
+* `hosts` consults `/etc/hosts`, which can contain multiple host names for a given IP address
+* `dns` uses the DNS resolver (`/etc/resolv.conf`)
 
-Return first entry found to match the provided IP.
+`.Q.addr` returns the first entry that matches the IP address.
 
 **macOS**
 
-Returns first entry found when consulting the following:
+Returns the first entry found when consulting the following:
 
-* `/etc/hosts` which can contain multiple hostnames for a given IP
-* consults system settings
-* consults [mDNSResponder](https://github.com/apple-oss-distributions/mDNSResponder)
+* `/etc/hosts`, which can contain multiple host names for a given IP address
+* system settings
+* [mDNSResponder](https://github.com/apple-oss-distributions/mDNSResponder)
 
 **Microsoft Windows**
-These can be adjusted by system settings or policies, but typical order is:
 
-* check Windows DNS Client Service (dnscache) for recent query result
-* check hosts file `C:\Windows\System32\drivers\etc\hosts`
-* reverse dns
-* optionally configured services, for example NetBIOS/LLMNR/WINS
+System settings or policies can change the order, but the typical order is:
 
-If multiple addresses available, it uses a [prefix policy table](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/configure-ipv6-in-windows)
-and dynamically adjusts preference based on interface reachability and past success.
+* the Windows DNS Client service (`dnscache`), for a recent query result
+* the hosts file `C:\Windows\System32\drivers\etc\hosts`
+* reverse DNS
+* optionally configured services, for example NetBIOS, LLMNR, or WINS
+
+If several addresses are available, Windows uses a [prefix policy table](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/configure-ipv6-in-windows) and adjusts the preference dynamically based on interface reachability and past success.
 
 [`.Q.host`](#host-ip-to-hostname) (IP to hostname), [`.z.h`](dotz.md#zh-host) (host), [`.z.a`](dotz.md#za-ip-address) (IP address), [`vs`](vs.md#byte-representation) (Byte representation)
 
@@ -193,9 +190,9 @@ and dynamically adjusts preference based on interface reachability and past succ
 .Q.atob x
 ```
 
-Decodes base64 data. Accepts char or byte vector, returns byte vector. Throws domain error if data is not correctly padded.
+Decodes base64 data. Takes a char or byte vector and returns a byte vector. Signals a `domain` error if the data is not correctly padded.
 
-The following decodes a padded base64 value and [`casts`](cast.md) it to a char vector.
+The following decodes a padded base64 value and [casts](cast.md) the result to a char vector.
 
 ```q
 q)10h$.Q.atob "aGVsbG8="
@@ -212,7 +209,7 @@ Since 4.1 2025.11.25.
 .Q.b6
 ```
 
-Returns upper- and lower-case alphabet and numerics.
+Returns the upper- and lower-case alphabet, the digits, and `+` and `/`.
 
 ```q
 q).Q.b6
@@ -227,7 +224,7 @@ Used for [binhex](#j10-encode-binhex) encoding and decoding.
 .Q.bt[]
 ```
 
-Dumps the backtrace to stdout at any point during execution or debug.
+Prints the backtrace to stdout at any point during execution or debugging.
 
 ```q
 q)f:{{.Q.bt[];x*2}x+1}
@@ -279,18 +276,21 @@ Since V3.6 2018.05.18.
 .Q.bv[`]
 ```
 
-In partitioned DBs, construct the dictionary [`.Q.vp`](#vp-missing-partitions) of table schemas for tables with missing partitions. Optionally allow tables to be missing from partitions, by scanning partitions for missing tables and taking the tables’ prototypes from the last partition.
+In partitioned databases, constructs the dictionary [`.Q.vp`](#vp-missing-partitions) of table schemas for tables with missing partitions. It lets tables be missing from partitions: it scans the partitions for missing tables and takes each table's prototype from the last partition.
 
-After loading/re-loading from the filesystem, invoke `.Q.bv[]` to (re)populate `.Q.vt`/`.Q.vp`, which are used inside `.Q.p1` during the partitioned select `.Q.ps`.
-(Since V2.8 2012.01.20, modified  V3.0 2012.01.26)
+After loading or reloading from the filesystem, call `.Q.bv[]` to repopulate `.Q.vt` and `.Q.vp`, which `.Q.p1` uses during the partitioned select `.Q.ps`.
 
-If your table exists at least in the latest partition (so there is a prototype for the schema), you could use `.Q.bv[]` to create empty tables on the fly at run-time without having to create those empties on disk.
+(Since V2.8 2012.01.20, modified V3.0 2012.01.26)
 
-``.Q.bv[`]`` (with argument) will use prototype from first partition instead of last. (Since V3.2 2014.08.22.)
+If a table exists in at least the latest partition, which provides a prototype for its schema, `.Q.bv[]` creates the empty tables at run time, so you don't need to create them on disk.
 
-!!! note "Some admins prefer to see errors instead of auto-manufactured empties for missing data, which is why `.Q.bv` is not the default behavior."
+With an argument, ``.Q.bv[`]`` takes the prototype from the first partition instead of the last. (Since V3.2 2014.08.22.)
 
-`.Q.bv` does not currently work with linked columns.
+!!! note "`.Q.bv` is not the default"
+
+    Some administrators prefer errors to automatically created empty tables for missing data.
+
+`.Q.bv` doesn't work with linked columns.
 
 ```q
 q)n:100
@@ -306,16 +306,22 @@ q)tt
 q)@[get;"select from tt";-2@]; / error
 ./2010.01.01/tt/sym: No such file or directory
 q).Q.bv[]
-q).Q.vp
-tt| +`date`sym`time`num!(`date$();`sym$();`time$();`long$())
+q)key .Q.vp
+`s#`t`tt
+q).Q.vp`tt
++`date`sym`time`num!(`date$();`p#`sym$();`time$();`long$())
 q)@[get;"select from tt";-2@]; / no error
 ```
 
 ## `bvi` (build incremental vp)
 
-It offers the same functionality as [`.Q.bv`](#bv-build-vp), but scans only new partitions loaded in the hdb since the last time `.Q.bv` or `.Q.bvi` was run. Since v4.1 2024.09.13.
+```syntax
+.Q.bvi[]
+```
 
-`.Q.bvi` does not currently work with linked columns.
+Works like [`.Q.bv`](#bv-build-vp), but scans only the partitions loaded since the last call to `.Q.bv` or `.Q.bvi`. Since v4.1 2024.09.13.
+
+`.Q.bvi` doesn't work with linked columns.
 
 ## `Cf` (create empty nested char file)
 
@@ -335,7 +341,7 @@ A projection of [`.Q.Xf`](#xf-create-file): i.e. ``.Q.Xf[`char;]``
 .Q.chk x
 ```
 
-Where `x` is a HDB as a filepath, fills tables missing from partitions using the most recent partition containing the table as a template, and reports which partitions (but not which tables) it is fixing.
+Where `x` is the file symbol of an HDB directory, fills tables missing from partitions, using the most recent partition that contains the table as a template. It reports which partitions (but not which tables) it fixes.
 
 ```q
 q).Q.chk[`:hdb]
@@ -345,15 +351,15 @@ q).Q.chk[`:hdb]
 ,`:/db/2009.01.03
 ```
 
-!!! tip "Q must have write permission for the HDB area to create missing tables"
+!!! tip "The q process needs write permission for the HDB"
 
-    If it signals an error similar to
+    If `.Q.chk` signals an error similar to
 
     ```q
     './2010.01.05/tablename/.d: No such file or directory
     ```
 
-    check the process has write permissions for that filesystem.
+    check that the process has write permission on that filesystem.
 
 _Q for Mortals_
 [§14.5.2 `.Q.chk`](/q4m3/14_Introduction_to_Kdb+/#1457-qchk)
@@ -372,9 +378,9 @@ Where `x` is a partitioned table, passed by value, returns its count. Populates 
 .Q.D
 ```
 
-In segmented DBs, contains a list of the partitions – conformant to [`.Q.P`](#p-segments) – that are present in each segment.
+In segmented databases, contains a list of the partitions that are present in each segment, conforming to [`.Q.P`](#p-segments).
 
-`.Q.P!.Q.D` can be used to create a dictionary of partition-to-segment information.
+`.Q.P!.Q.D` creates a dictionary of partition-to-segment information.
 
 ```q
 q).Q.P
@@ -397,7 +403,7 @@ q).Q.P!.Q.D
 .Q.dd[x;y]
 ```
 
-Shorthand for `` ` sv x,`$string y``. Useful for creating filepaths, suffixed stock symbols, etc.
+Shorthand for `` ` sv x,`$string y``. Use it to create file symbols and suffixed stock symbols.
 
 ```q
 q).Q.dd[`:dir]`file
@@ -425,7 +431,7 @@ _Default values and type checks for command-line arguments parsed with [`.Q.opt`
 
 Where `x` is a dictionary of default parameter names and values, and `y` is the output of `.Q.opt`.
 
-Types are inferred from the default values provided, which must be an atom type.
+The types come from the default values, which must be atoms.
 
 ```bash
 q -abc 123 -xyz 321
@@ -438,7 +444,7 @@ xyz| 321f
 efg| `a
 ```
 
-If a command-line value cannot be [converted to the data type](tok.md) of the default value, a [null](../basics/datatypes.md) is produced
+If a command-line value can't be [converted to the data type](tok.md) of the default value, `.Q.def` uses a [null](../basics/datatypes.md).
 
 ```bash
 q -param1 11 -param2 2000.01.01 -param3 wrong
@@ -472,17 +478,17 @@ Where
 
 * `d` is a directory file symbol
 * `p` is a partition of a database
-* `f` a field of the table (required to be present in table since 4.1t 2021.09.03) named by `t` below
-* `t`, the name (as a symbol) of a simple table whose columns are vectors or compound lists
+* `f` is a column of table `t`, which must be present in `t` (required since 4.1t 2021.09.03)
+* `t` is the name, as a symbol, of a simple table whose columns are vectors or compound lists
 * `s` is the file symbol of a symtable
 
 saves `t` splayed to partition `p`.
 
-!!! warning "The table cannot be keyed."
+!!! warning "The table can't be keyed"
 
-    This would signal an `'unmappable` error if there are columns which are not vectors or simple nested columns (e.g. char vectors for each row).
+    `.Q.dpft` signals an `'unmappable` error if any column is not a vector or a simple nested column, for example a list of char vectors.
 
-It also rearranges the columns of the table so that the column specified by `f` is second in the table (the first column in the table will be the virtual column determined by the partitioning e.g. date).
+It also rearranges the columns so that `f` is the second column. The first column is the virtual column that the partitioning determines, for example `date`.
 
 Returns the table name if successful.
 
@@ -510,7 +516,7 @@ date       sym time         price    size
 2007.07.23 c   11:36:28.032 90.12859 600
 ```
 
-If you are getting an `'unmappable` error, you can identify the offending columns and tables:
+If you get an `'unmappable` error, this query identifies the offending tables and columns:
 
 ```q
 q)/ Create 2 example tables
@@ -523,7 +529,7 @@ table columns
 t     b
 ```
 
-`.Q.dpfts` allows the enum domain to be specified. Since V3.6 (2018.04.13)
+`.Q.dpfts` lets you specify the enumeration domain. Since V3.6 (2018.04.13)
 
 ```q
 q)show t:([]a:10?`a`b`c;b:10?10)
@@ -563,7 +569,7 @@ loops `.Q.M&1000000` rows at a time.
 
 [`.Q.M`](#m-chunk-size) (chunk size)
 
-For example, loading TAQ DVD:
+The following loads a TAQ DVD:
 
 ```q
 q)d:(`:/dst/taq;2000.10.02;`trade)
@@ -597,39 +603,36 @@ When `dir` is a file symbol, the function
 * writes `sym` to file in `dir`
 * returns `table` with columns enumerated (for `.Q.ens`, against `name`)
 
-    !!! warning "Locking ensures two processes do not write to the sym file at the same time"
+`.Q.en` locks the `sym` file, so two processes don't write to it at the same time.
 
-    The following example uses `.Q.en` to enumerate to both the in-memory and disk `sym` domain, while
-    saving the table output using [`set`](get.md#set):
+The following example uses `.Q.en` to enumerate against both the in-memory and the on-disk `sym` domain, and saves the table with [`set`](get.md#set):
 
-    ```q
-    q)t1:([]col1:`a`b`c;col2:1 2 3)
-    q)`:/tmp/db/t1/ set .Q.en[`:/tmp/db;t1];
-    q)sym                                     / contents of in-memory sym populated from symbols in table
-    `a`b`c
-    q)get `:/tmp/db/sym                       / on-disk sym same as in-memory sym
-    `a`b`c
-    q)get `:/tmp/db/t1/col1                   / col1 enumerated against sym domain
-    `sym$`a`b`c
-    ```
+```q
+q)t1:([]col1:`a`b`c;col2:1 2 3)
+q)`:/tmp/db/t1/ set .Q.en[`:/tmp/db;t1];
+q)sym                                     / contents of in-memory sym populated from symbols in table
+`a`b`c
+q)get `:/tmp/db/sym                       / on-disk sym same as in-memory sym
+`a`b`c
+q)get `:/tmp/db/t1/col1                   / col1 enumerated against sym domain
+`sym$`a`b`c
+```
 
-    Providing a new or updated table against an existing `sym` domain will read the existing on-disk sym domain before updating.
-    Both the in-memory and on-disk version are updated to reflect the new state. Continuing with the same example shows the
-    existing `sym` domain being altered:
+If you enumerate a new or updated table against an existing `sym` domain, `.Q.en` reads the existing on-disk `sym` domain first, then updates both the in-memory and on-disk versions. Continuing the example shows the `sym` domain changing:
 
-    ```q
-    q)t2:([]col1:`a`d`e;col2:1 2 3)
-    q)`:/tmp/db/t2/ set .Q.en[`:/tmp/db;t2];  / enumerate additional table against existing sym domain
-    q)sym                                     / in-memory sym now contains additional symbols
-    `a`b`c`d`e
-    q)get `:/tmp/db/sym                       / on-disk sym same as in-memory sym
-    `a`b`c`d`e
-    ```
+```q
+q)t2:([]col1:`a`d`e;col2:1 2 3)
+q)`:/tmp/db/t2/ set .Q.en[`:/tmp/db;t2];  / enumerate additional table against existing sym domain
+q)sym                                     / in-memory sym now contains additional symbols
+`a`b`c`d`e
+q)get `:/tmp/db/sym                       / on-disk sym same as in-memory sym
+`a`b`c`d`e
+```
 
 When `dir` is a generic null (since 4.1 2025.01.17), the function
 
-* does not read/write/lock the `sym` file
-* enumerates against in-memory `sym` using the symbols in `table`, for example
+* doesn't read, write or lock the `sym` file
+* enumerates against the in-memory `sym` using the symbols in `table`, for example
 
     ```q
     q)t1:([]a:`a`b`c;b:1 2 3)
@@ -642,15 +645,18 @@ When `dir` is a generic null (since 4.1 2025.01.17), the function
     `a`b`c`d`e
     ```
 
-    !!! note "on-disk sym files should be kept in sync with in-memory enum domain"
+    !!! note "Keep sym files in sync"
 
-`.Q.ens` allows enumeration against domains (and therefore filenames) other than `sym`.
+        Keep the on-disk `sym` file in sync with the in-memory enumeration domain.
+
+`.Q.ens` enumerates against domains, and so file names, other than `sym`.
 
 ```q
 q)([]sym:`mysym$`a`b`c)~.Q.ens[`:db;([]sym:`a`b`c);`mysym]
+1b
 ```
 
-Tables splayed across a directory must be fully enumerated and not keyed. The solution is to enumerate columns of type varchar before saving the table splayed.
+A splayed table must be fully enumerated and not keyed. Enumerate its symbol columns before you save the table splayed.
 
 [`dsave`](dsave.md),
 [Enum Extend](enum-extend.md),
@@ -684,7 +690,7 @@ Where
 
 returns `y` as a string formatted as a float to `x` decimal places.
 
-Because of the limits of precision in a double, for `y` above `1e13` or the limit set by [`\P`](../basics/syscmds.md#p-precision), formats in scientific notation.
+Because a double has limited precision, `.Q.f` formats `y` in scientific notation when `y` is above `1e13` or the limit set by [`\P`](../basics/syscmds.md#p-precision).
 
 ```q
 q)\P 0
@@ -698,7 +704,7 @@ q).Q.f[2;]each 9.996 34.3445 7817047037.90 781704703567.90 -.02 9.996 -0.0001
 "-0.00"
 ```
 
-The `1e13` limit is dependent on `x`. The maximum then becomes `y*10 xexp x` and that value must be less than `1e17` – otherwise you'll see sci notation or overflow.
+The `1e13` limit depends on `x`. The maximum becomes `y*10 xexp x`, which must be less than `1e17`. Otherwise you get scientific notation or overflow.
 
 ```q
 q)10 xlog 0Wj-1
@@ -717,10 +723,10 @@ q)10 xlog 0Wj-1
 
 Where
 
-* `x` is is a unary atomic function
+* `x` is a unary atomic function
 * `y` is a list
 
-returns the result of evaluating `f vec` – using multiple threads if possible. (Since V2.6)
+returns the result of applying `x` to `y`, using multiple threads if possible. (Since V2.6)
 
 ```q
 q)\s
@@ -733,7 +739,7 @@ q)\t .Q.fc[f]vec
 6
 ```
 
-In this case the overhead of creating threads in [`peach`](each.md) significantly outweighs the computational benefit of parallel execution.
+Here the overhead of dividing the work in [`peach`](each.md) outweighs the benefit of parallel execution.
 
 ```q
 q)\t f peach vec
@@ -748,41 +754,41 @@ q)\t f peach vec
 
 Where
 
-* `x` is table to modify
-* `y` is a table of columns to add to `x` and set to null
+* `x` is the table to modify
+* `y` is a table of columns to add to `x`
 
-returns `x`, with all new columns in `y`, with values in new columns set to null of the appropriate type.
+returns `x` with the columns of `y` added, and the values in each new column set to a null of the appropriate type.
 
-If there is a common column in `x` and `y`, the column from `x` is kept (i.e. it will not null any columns that exist in `x`).
+If `x` and `y` have a column in common, `.Q.ff` keeps the column from `x`. It doesn't null existing columns of `x`.
 
 ```q
-q)src:0N!flip`sym`time`price`size!10?'(`3;.z.t;1000f;10000)
- sym time         price    size
- ------------------------------
- mil 10:30:32.148 470.7883 6360
- igf 00:28:17.727 634.6716 7885
- kao 06:52:34.397 967.2398 4503
- baf 10:07:47.382 230.6385 4204
- kfh 00:45:40.134 949.975  6210
- jec 05:12:49.761 439.081  8740
- kfm 16:31:50.104 575.9051 8732
- lkk 04:54:11.685 591.9004 4756
- kfi 13:01:04.698 848.1567 3998
- fgl 05:18:45.828 389.056  9342
+q)show src:flip`sym`time`price`size!10?'(`3;.z.t;1000f;10000)
+sym time         price    size
+-----------------------------
+mil 10:30:32.148 470.7883 6360
+igf 00:28:17.727 634.6716 7885
+kao 06:52:34.397 967.2398 4503
+baf 10:07:47.382 230.6385 4204
+kfh 00:45:40.134 949.975  6210
+jec 05:12:49.761 439.081  8740
+kfm 16:31:50.104 575.9051 8732
+lkk 04:54:11.685 591.9004 4756
+kfi 13:01:04.698 848.1567 3998
+fgl 05:18:45.828 389.056  9342
 
 q).Q.ff[src] enlist `sym`ratioA`ratioB!3#1
- sym time         price    size ratioA ratioB
- --------------------------------------------
- mil 10:30:32.148 470.7883 6360
- igf 00:28:17.727 634.6716 7885
- kao 06:52:34.397 967.2398 4503
- baf 10:07:47.382 230.6385 4204
- kfh 00:45:40.134 949.975  6210
- jec 05:12:49.761 439.081  8740
- kfm 16:31:50.104 575.9051 8732
- lkk 04:54:11.685 591.9004 4756
- kfi 13:01:04.698 848.1567 3998
- fgl 05:18:45.828 389.056  9342
+sym time         price    size ratioA ratioB
+--------------------------------------------
+mil 10:30:32.148 470.7883 6360
+igf 00:28:17.727 634.6716 7885
+kao 06:52:34.397 967.2398 4503
+baf 10:07:47.382 230.6385 4204
+kfh 00:45:40.134 949.975  6210
+jec 05:12:49.761 439.081  8740
+kfm 16:31:50.104 575.9051 8732
+lkk 04:54:11.685 591.9004 4756
+kfi 13:01:04.698 848.1567 3998
+fgl 05:18:45.828 389.056  9342
 ```
 
 ## `fk` (foreign key)
@@ -814,7 +820,7 @@ q).Q.fmt[6;2]each 1 234
 "234.00"
 ```
 
-To format the decimal data in a column to 2 decimal places, change it to string.
+To format the decimal data in a column to two decimal places, convert it to a string.
 
 ```q
 q)fix:{.Q.fmt'[x+1+count each string floor y;x;y]}
@@ -825,7 +831,7 @@ q)fix[2]1.2 123 1.23445 -1234578.5522
 "-1234578.55"
 ```
 
-Also handy for columns:
+To right-align the results:
 
 ```q
 q)align:{neg[max count each x]$x}
@@ -836,13 +842,7 @@ q)align fix[2]1.2 123 1.23445 -1234578.5522
 "-1234578.55"
 ```
 
-Example: persist a table with float values to file as character strings of length 9, e.g. 34.3 to
-
-```q
-"     34.3"
-```
-
-Keep as much precision as possible, i.e. persist 343434.3576 as `"343434.36"`.
+To persist float values as character strings of length 9, for example `34.3` as `"     34.3"`, and keep as much precision as possible, for example `343434.3576` as `"343434.36"`:
 
 ```q
 q)fmt:{.Q.fmt[x;(count 2_string y-i)&x-1+count string i:"i"$y]y}
@@ -873,16 +873,18 @@ _[`.Q.fs`](#fs-file-streaming) for pipes_
 Where
 
 * `x` is a unary function
-* `y` is a filepath to a fifo (named pipe)
+* `y` is a file symbol of a FIFO (named pipe)
 * `z` is an integer
 
 (Since V3.4)
 
-Reads `z`-sized lumps of complete `"\n"` delimited records from a pipe and applies a function to each record. This enables you to implement a streaming algorithm for various purposes such as converting a large compressed CSV file into an on-disk kdb+ database without holding the data in memory all at once or using disk space required for the uncompressed file.
+Reads lumps of `z` bytes of complete newline-delimited records from a pipe and applies `x` to each lump. This lets you implement a streaming algorithm, for example to convert a large compressed CSV file into an on-disk kdb+ database without holding all the data in memory or using the disk space that the uncompressed file needs.
 
 [Streaming data from named pipes](../learn/basics/work_with_files/text-files.md#from-a-pipe)
 
-!!! tip "`.Q.fps` is a projection of `.Q.fpn` with the chunk size set to 131000 bytes."
+!!! tip "Default chunk size"
+
+    `.Q.fps` is a projection of `.Q.fpn` with the chunk size set to 131000 bytes.
 
 [](){#fs-streaming-algorithm}
 
@@ -900,14 +902,16 @@ Reads `z`-sized lumps of complete `"\n"` delimited records from a pipe and appli
 Where
 
 * `x` is a unary function
-* `y` is a filepath
+* `y` is a file symbol
 * `z` is an integer
 
-loops over file `y`, grabs `z`-sized lumps of complete `"\n"` delimited records, applies `x` to each record, and returns the size of the file as given by [`hcount`](hcount.md). This enables you to implement a streaming algorithm for various purposes such as converting a large CSV file into an on-disk kdb+ database without holding the data in memory all at once.
+loops over file `y`, reads lumps of `z` bytes of complete newline-delimited records, applies `x` to each lump, and returns the size of the file as given by [`hcount`](hcount.md). This lets you implement a streaming algorithm, for example to convert a large CSV file into an on-disk kdb+ database without holding all the data in memory.
 
-`.Q.fsn` is almost identical to `.Q.fs` but takes an extra argument `z`, the size in bytes that chunks will be read in. This is particularly useful for balancing load speed and RAM usage.
+`.Q.fsn` works like `.Q.fs` but takes an extra argument `z`, the size in bytes of each chunk it reads. Use it to balance load speed against memory use.
 
-!!! tip "`.Q.fs` is a projection of `.Q.fsn` with the chunk size set to 131000 bytes."
+!!! tip "Default chunk size"
+
+    `.Q.fs` is a projection of `.Q.fsn` with the chunk size set to 131000 bytes.
 
 For example, assume that the file `potamus.csv` contains the following:
 
@@ -916,15 +920,16 @@ Take, a,   hippo, to,   lunch, today,        -1, 1941-12-07
 A,    man, a,     plan, a,     hippopotamus, 42, 1952-02-23
 ```
 
-If you call `.Q.fs` on this file with the function `0N!`, you get the following list of rows:
+If you call `.Q.fs` on this file with [`show`](show.md), you see the rows:
 
 ```q
-q).Q.fs[0N!]`:potamus.csv
-("Take, a,   hippo, to,   lunch, today,        -1, 1941-12-07";"A,    man, a,..
+q).Q.fs[show]`:potamus.csv
+"Take, a,   hippo, to,   lunch, today,        -1, 1941-12-07"
+"A,    man, a,     plan, a,     hippopotamus, 42, 1952-02-23"
 120
 ```
 
-`.Q.fs` can also be used to read the contents of the file into a list of columns.
+You can also use `.Q.fs` to read the file into a list of columns:
 
 ```q
 q).Q.fs[{0N!("SSSSSSID";",")0:x}]`:potamus.csv
@@ -942,12 +947,12 @@ q).Q.fs[{0N!("SSSSSSID";",")0:x}]`:potamus.csv
 
 Where
 
+* `x` is a unary function that takes a simple table
 * `y` is a keyed table
-* `x` is a unary function `x[t]` in which `t` is a simple table
 
-returns a table with at least as many key columns as `t`.
+applies `x` to `y` as a simple table, and returns a keyed table with at least as many key columns as `y`.
 
-As an example, note that you can index into a simple table with row indices, but not into a keyed table – for that you should use a select statement. To illustrate the method, the following example shows an indexing function being applied to a keyed table named `sp` (script [`sp.q`](https://raw.githubusercontent.com/KxSystems/kdb/master/sp.q) is used to populate the table).
+You can index a simple table with row indices, but you can't index a keyed table that way. For a keyed table you would use a select statement. The following example uses the script [`sp.q`](https://raw.githubusercontent.com/KxSystems/kdb/master/sp.q) to define the simple table `sp` and the keyed table `s`, and applies an indexing function to `s`.
 
 ```q
 q)\l sp.q
@@ -962,8 +967,7 @@ q)s 2 3            / index keyed table fails
 'length
 ```
 
-Now create an indexing function, and wrap it in `.Q.ft`.
-This works on both types of table:
+Now wrap an indexing function in `.Q.ft`. The result works on both types of table:
 
 ```q
 q).Q.ft[{x 2 3};s]
@@ -973,7 +977,7 @@ s3| blake 30     paris
 s4| clark 20     london
 ```
 
-Equivalent select statement:
+The equivalent select statement:
 
 ```q
 q)select from s where i in 2 3
@@ -1007,26 +1011,26 @@ q)r1~r2
 
 !!! warning "Not suitable for all unary functions"
 
-    `.Q.fu` applies `x` to the distinct items of `y`.
-    Where for any index `i`, the result of `x y i` depends on no other item of `y`, then `.Q.fu` works as intended. Where this is not so, the result is unlikely to be expected or useful.
+    `.Q.fu` works as intended only if, for every index `i`, the result of `x y i` depends on no other item of `y`. Otherwise the result is unlikely to be useful.
 
-    To explore this, study `.Q.fu[avg;] (4 3#12?100)10?4`.
+    To see why, study `.Q.fu[avg;] (4 3#12?100)10?4`.
 
 ## `gc` (garbage collect)
 
 ```syntax
 .Q.gc[]
+.Q.gc[0]
 ```
 
-Run garbage-collection and returns the amount of memory that was returned to the OS.
-<!-- (Since V2.7 2010.08.05, enhanced with coalesce in V2.7 2011.09.15, and executes in secondary threads since V2.7 2011.09.21) -->
+Runs garbage collection and returns the number of bytes returned to the OS.
 It attempts to coalesce pieces of the heap into their original allocation units and returns any units ≥64MB to the OS.
 Refer to [`\g`](../basics/syscmds.md#g-garbage-collection-mode) (garbage collection mode) for details on how memory is created on the heap.
 
-When secondary threads are configured and `.Q.gc[]` is invoked in the main thread, `.Q.gc[]` is automatically invoked in each secondary thread.
-If the call is instigated in a secondary thread, it affects that thread’s local heap only.
+It tries to coalesce pieces of the heap back into their original allocation units, and returns any unit of 64 MB or more to the OS. Refer to [`\g`](../basics/syscmds.md#g-garbage-collection-mode) (garbage collection mode) for details of how memory is created on the heap.
 
-Example of garbage collection in the default `deferred` mode, using [`.Q.w[]`](#w-memory-stats) to view memory stats:
+When secondary threads are configured and you call `.Q.gc[]` in the main thread, q also calls `.Q.gc[]` in each secondary thread. If you call it in a secondary thread, it affects only that thread’s local heap.
+
+The following example shows garbage collection in the default `deferred` mode, using [`.Q.w[]`](#w-memory-stats) to view memory stats:
 
 ```q
 q)a:til 10000000      / create an object that is ≥64MB
@@ -1039,7 +1043,7 @@ mmap| 0
 mphy| 17179869184
 syms| 689
 symw| 37406
-q).Q.gc[]             / garbage collection doesnt return any memory to OS
+q).Q.gc[]             / garbage collection doesn't return any memory to the OS
 0
 q)delete a from `.    / delete the original object, placing it on the heap
 `.
@@ -1065,7 +1069,7 @@ syms| 690
 symw| 37436
 ```
 
-Depending on your data, memory can become fragmented and therefore difficult to release back to the OS. The following demonstrates an example:
+Depending on your data, memory can become fragmented and difficult to release to the OS. The following example demonstrates this:
 
 ```q
 q).Q.w[]              / initial memory stats
@@ -1116,12 +1120,11 @@ syms| 690
 symw| 37436
 ```
 
-If you have nested data, e.g. columns of char vectors, or much grouping, you may be fragmenting memory.
+Nested data, for example columns of char vectors, and heavy grouping can fragment memory.
 
-Since V3.3 2015.08.23 (Linux only) unused pages in the heap are dropped from RSS during `.Q.gc[]`.
+Since V3.3 2015.08.23, on Linux `.Q.gc[]` also drops unused pages in the heap from the resident set size (RSS).
 
-Since 4.1t 2022.07.01, `.Q.gc[0]` can be used to perform a subset of operations performed by `.Q.gc[]` (i.e. only return unused blocks >= 64MB to os).
-This has the advantage of running return faster than `.Q.gc[]`, but with the disadvantage of not defragmenting unused memory blocks of a smaller size (therefore may not free as much unused memory).
+Since 4.1t 2022.07.01, `.Q.gc[0]` performs a subset of the operations of `.Q.gc[]`: it returns only unused blocks of 64 MB or more to the OS. It runs faster, but it doesn't defragment smaller unused blocks, so it may free less memory.
 
 [`.Q.w`](#w-memory-stats) (memory stats),
 [`\g`](../basics/syscmds.md#g-garbage-collection-mode) (garbage collection mode),
@@ -1137,7 +1140,7 @@ This has the advantage of running return faster than `.Q.gc[]`, but with the dis
 
 Where
 
-* `cbv` is a char vector (or byte vector since 4.1t 2021.09.03,4.0 2021.10.01)
+* `cbv` is a char vector (or byte vector since 4.1t 2021.09.03, 4.0 2021.10.01)
 * `cl` is compression level \[1-9\] as a long
 
 returns, for
@@ -1162,11 +1165,11 @@ q).Q.gz{0N!count x;x}[.Q.gz(9;10000#"helloworld")]
 .Q.hdpf[historicalport;directory;partition;`p#field]
 ```
 
-The function:
+`.Q.hdpf`
 
 * saves all tables to disk, by calling [`.Q.dpft`](#dpft-save-table) (saves as splayed tables to a partition)
 * clears in-memory tables
-* sends reload message to HDB, by opening a temporary connection and sending [`\l .`](../basics/syscmds.md#l-load-file-or-directory)
+* sends a reload message to the HDB: it opens a temporary connection and sends [`\l .`](../basics/syscmds.md#l-load-file-or-directory)
 
 ## `hg` (HTTP get)
 
@@ -1174,35 +1177,33 @@ The function:
 .Q.hg x
 ```
 
-Where `x` is a URL as a symbol atom or (since V3.6 2018.02.10) a string, returns a string for the result of an HTTP[S] GET query.
+Where `x` is a URL as a symbol atom or (since V3.6 2018.02.10) a string, returns the result of an HTTP or HTTPS GET query as a string.
+
 (Since V3.4)
 
 ```q
-q).Q.hg`:http://www.google.com
-q)count a:.Q.hg`:http:///www.google.com
-212
-q)show a
-"<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>4..
+q)a:.Q.hg`:http://www.google.com
+q)type a
+10h
 q).Q.hg ":http://username:password@www.google.com"
 ```
 
-If you have configured SSL/TLS, HTTPS can also be used.
+If you have configured SSL/TLS, you can also use HTTPS.
 
 ```q
 q).Q.hg ":https://www.google.com"
 ```
 
-`.Q.hg` will utilize proxy settings from the environment, lower-case versions taking precedence:
+`.Q.hg` uses proxy settings from the environment. Lower-case variable names take precedence:
 
 environment variable       | use
 ---------------------------|----
 `http_proxy`, `HTTP_PROXY` | The URL of the HTTP proxy to use
 `no_proxy`, `NO_PROXY`     | Comma-separated list of domains for which to disable use of proxy
 
-N.B. HTTPS is not supported across proxies which require `CONNECT`.
+HTTPS isn't supported across proxies that require `CONNECT`.
 
-Since 4.0 2019.10.22, gzip compression is supported. Requests include the HTTP header "Accept-Encoding: gzip".
-The server then decides whether to gzip the returned payload, which is uncompressed prior to .Q.hg returning.
+Since 4.0 2019.10.22, `.Q.hg` supports gzip compression. Requests include the HTTP header `Accept-Encoding: gzip`. The server decides whether to gzip the returned payload, and `.Q.hg` uncompresses it before it returns.
 
 [HTTP](../learn/io_and_communication/http.md)
 
@@ -1221,7 +1222,7 @@ q).Q.host 2130706433i
 `localhost
 ```
 
-The operator [`$`](tok.md#ip-address) (tok) can be used to convert an IP address in dotted-decimal string representation to an integer
+Use the [tok](tok.md#ip-address) operator `$` to convert an IP address in dotted-decimal string form to an integer:
 
 ```q
 q)"I"$"104.130.139.23"
@@ -1230,38 +1231,35 @@ q).Q.host "I"$"104.130.139.23"
 `netbox.com
 ```
 
-Each underlying operating system deals with resolving a hostname to IP (and vice-versa) in different ways, reference [`.Q.addr`](#addr-iphost-as-int) for details.
+Each operating system resolves host names and IP addresses in its own way. See [`.Q.addr`](#addr-iphost-as-int) for details.
 
-When the resolving leads to consulting a DNS server, the DNS server can also have rules on which IP (or the sort order of IPs) it can return when multiple IPs associated with one host.
-Therefore performing an IP lookup from a given hostname, then using the resuling IP to get its hostname, can return a different hostname.
-For example:
+When resolving consults a DNS server, the server can have its own rules about which IP address, or in what order, it returns when several addresses are associated with one host. So looking up an IP address from a host name, then using that address to look up a host name, can return a different host name. For example:
 
 ```q
 q).Q.host .Q.addr `$"www.yahoo.co.uk"
 `a7de0457831fd11f7.awsglobalaccelerator.com   / alternative hostname for IP
 ```
 
-When using `/etc/hosts` on macOS/Linux, the order in which multiple hosts are associated with an IP will effect the value returned.
-For example, `/etc/hosts` with the entry
+With `/etc/hosts` on macOS or Linux, the order in which several host names are associated with an IP address affects the value returned. For example, `/etc/hosts` with the entry
 
 ```bash
 172.17.0.4      test1 test2
 ```
 
-will cause 172.17.0.4 to be resolved to test1
+resolves 172.17.0.4 to `test1`:
 
 ```q
 q).Q.host "I"$"172.17.0.4"
 `test1
 ```
 
-but `/etc/hosts` with the machine names in a different order
+while the same host names in the opposite order
 
 ```bash
 172.17.0.4      test2 test1
 ```
 
-will cause 172.17.0.4 to be resolved to test2
+resolve it to `test2`:
 
 ```q
 q).Q.host "I"$"172.17.0.4"
@@ -1278,14 +1276,15 @@ q).Q.host "I"$"172.17.0.4"
 
 Where
 
-* `x` is a URL as a symbol handle or string (since V3.6 2018.02.10)
+* `x` is a URL as a symbol atom or a string (since V3.6 2018.02.10)
 * `y` is a MIME type as a string
 * `z` is the POST query as a string
 
-Returns a string for the result of an HTTP[S] POST query.
+returns the result of an HTTP or HTTPS POST query as a string.
+
 (Since V3.4)
 
-Uses proxy settings (if defined) and compression handling, as described in [hg (HTTP get)](#hg-http-get).
+`.Q.hp` uses proxy settings, if defined, and handles compression as [`.Q.hg`](#hg-http-get) does.
 
 ```q
 q).Q.hp["http://google.com";.h.ty`json]"my question"
@@ -1302,25 +1301,25 @@ q).Q.hp["http://google.com";.h.ty`json]"my question"
 
 Where `x` is
 
-* a **symbol atom**, returns `x` with items sanitized to valid q names
+* a **symbol atom**, returns `x` sanitized to a valid q name
 
     ```q
     q).Q.id each `$("ab";"a/b";"two words";"2drifters";"2+2")
     `ab`ab`twowords`a2drifters`a22
     ```
 
-* a **table**, returns `x` with column names sanitized by removing characters that interfere with `select/exec/update` and adding `"1"` to column names which clash with commands in the `.q` namespace. Updated in V3.2 to include [`.Q.res`](#res-keywords) for checking collisions.
+* a **table**, returns `x` with its column names sanitized: `.Q.id` removes characters that interfere with `select`, `exec` and `update`, and appends `1` to column names that clash with the keywords in [`.Q.res`](#res-keywords).
 
     ```q
     q).Q.id flip (5#.Q.res)!(5#())
-    in1 within1 like1 bin1 binr1
-    ----------------------------
+    abs1 acos1 asin1 atan1 avg1
+    ---------------------------
     q).Q.id flip(`$("a";"a/b"))!2#()
     a ab
     ----
     ```
 
-* a **dictionary** (since v4.1 2024.09.13), supports the same rules as `table` above
+* a **dictionary** (since v4.1 2024.09.13), returns `x` with its keys sanitized by the same rules as for a table
 
     ```q
     q).Q.id (5#.Q.res)!(5#())
@@ -1331,23 +1330,23 @@ Where `x` is
     avg1 | 
     ```
 
-Since 4.1t 2022.03.25,4.0 2022.10.26 produces a symbol `a` when the input contains a single character that is not in [.Q.an](#an-all-alphanumerics) (it previously produced an empty sym) e.g.
+Since 4.1t 2022.03.25, 4.0 2022.10.26, when the input is a single character that is not in [`.Q.an`](#an-all-alphanumerics), `.Q.id` returns the symbol `` `a``:
 
 ```q
 q).Q.id`$"+"
-a  / previous version returned `
+`a
 ```
 
-Table processing also has additional logic to cater for duplicate column names (names are now appended with 1,2,etc. when matched against previous columns) after applying previously defined rules e.g.
+For a table, `.Q.id` also makes duplicate column names unique: after it applies the other rules, it appends 1, 2 and so on to a name that matches an earlier column.
 
 ```q
 q)cols .Q.id(`$("count+";"count*";"count1"))xcol([]1 2;3 4;5 6)
-`count1`count11`count12  / previous version returned `count1`count1`count1
+`count1`count11`count12
 q)cols .Q.id(`$("aa";"=";"+"))xcol([]1 2;3 4;5 6)
-`aa`a`a1                / previous version returned `aa`1`1
+`aa`a`a1
 ```
 
-Since 4.1t 2022.11.01,4.0 2022.10.26, the same rule is applied when the provided name begins with either an underscore or a numerical character. Previously, it could produce an invalid column name.
+Since 4.1t 2022.11.01, 4.0 2022.10.26, the same rule applies when a name begins with an underscore or a digit:
 
 ```q
 q).Q.id`$"_"
@@ -1365,19 +1364,17 @@ q)cols .Q.id(`$("3aa";"_aa";"_aa"))xcol([]1 2;3 4;5 6)
 Where
 
 * `x` is a partitioned table
-* `y` is a **long** int vector of row indices into `x`
+* `y` is a long vector of row indices into `x`
 
 returns rows `y` from `x`.
 
-When picking individual records from an in-memory table you can simply use the special virtual field `i`:
+To pick individual rows from an in-memory table, use the virtual column `i`:
 
 ```q
 select from table where i<100
 ```
 
-But you cannot do that directly for a partitioned table.
-
-`.Q.ind` comes to the rescue here, it takes a table and indexes into the table – and returns the appropriate rows.
+You can't do that directly for a partitioned table. Use `.Q.ind` instead. It indexes into the table and returns the rows:
 
 ```q
 .Q.ind[trade;2 3]
@@ -1397,7 +1394,7 @@ q)(select from trade where date=2010.01.07)~.Q.ind[trade;(exec first sum x from 
 
 !!! tip "Continuous row intervals"
 
-    If you are selecting a continuous row interval, for example if iterating over all rows in a partition, instead of using `.Q.ind` you might as well use
+    To select a continuous interval of rows, for example when you iterate over all rows in a partition, you can use a select with `i within` instead of `.Q.ind`:
 
     ```q
     q)select from trade where date=2010.01.07,i within(start;start+chunkSize)
@@ -1405,16 +1402,15 @@ q)(select from trade where date=2010.01.07)~.Q.ind[trade;(exec first sum x from 
 
 ## `ipc` (ipc settings)
 
-Compression can be turned on or off for a given handle. This enables or disables ipc compression for outgoing data.
+Turns IPC compression on or off for outgoing data on a given handle.
 
 ```syntax
 .Q.ipc[x;y]
 ```
 
-Where `x` is a connection handle and `y` is a dictionary. The dictionary uses a key of symbol `z` for compression, with a boolean value to turn compression on or off, for example `.Q.ipc[h;([z:0b])]` switches off compression for handle `h`.
-Connection handles are returned from [`hopen`](hopen.md) when creating a connection, or within callback functions using [`.z.w`](dotz.md#zw-handle).
+Where `x` is a connection handle and `y` is a dictionary with the key `` `z`` and a boolean value that turns compression on or off. For example, `.Q.ipc[h;([z:0b])]` switches off compression for handle `h`. [`hopen`](hopen.md) returns connection handles when you create a connection, and callbacks can get the handle from [`.z.w`](dotz.md#zw-handle).
 
-The standard [compression rules](../learn/io_and_communication/ipc-protocol.md#compression) still apply when compression enabled i.e. data should be >2000bytes and compress to less than half the size in order to be compressed.
+The standard [compression rules](../learn/io_and_communication/ipc-protocol.md#compression) still apply when compression is on: q compresses data only if it is more than 2000 bytes and compresses to less than half its size.
 
 Since 4.1 2026.07.06, kdbx 2026.07.06.
 
@@ -1428,15 +1424,15 @@ Since 4.1 2026.07.06, kdbx 2026.07.06.
 
 ```syntax
 .Q.j10 s     .Q.j12 s
-.Q.x10 s     .Q.x12 s
+.Q.x10 n     .Q.x12 n
 ```
 
-Where `s` is a string, these functions return `s` encoded (`j10`, `j12`) or decoded (`x10`, `x12`) against restricted alphabets:
+Where `s` is a string and `n` is a long, `.Q.j10` and `.Q.j12` encode `s` as a long, and `.Q.x10` and `.Q.x12` decode `n` back to a string. They use restricted alphabets:
 
-* `…10` en/decodes against the alphabet `.Q.b6`, this is a base-64 encoding - see [BinHex](https://en.wikipedia.org/wiki/BinHex) and [Base64](https://en.wikipedia.org/wiki/Base64) for more details than you ever want to know about which characters are where in the encoding. To keep the resulting number an integer the maximum length of `s` is 10.
-* `-12` en/decodes against `.Q.nA`, a base-36 encoding. As the alphabet is smaller `s` can be longer – maximum length 12.
+* The `10` functions use the alphabet `.Q.b6`, a base-64 encoding. See [BinHex](https://en.wikipedia.org/wiki/BinHex) and [Base64](https://en.wikipedia.org/wiki/Base64) for the order of the characters. The maximum length of `s` is 10, so that the result is an integer.
+* The `12` functions use the alphabet `.Q.nA`, a base-36 encoding. The alphabet is smaller, so `s` can be longer: the maximum length is 12.
 
-The main use of these functions is to encode long alphanumeric identifiers (CUSIP, ORDERID..) so they can be quickly searched – but without filling up the symbol table with vast numbers of single-use values.
+Use these functions to encode long alphanumeric identifiers, for example CUSIPs or order IDs, so that you can search them quickly without filling the symbol table with many single-use values.
 
 ```q
 q).Q.x10 12345
@@ -1451,11 +1447,11 @@ q).Q.j12 .Q.x12 12345
 12345
 ```
 
-!!! tip
+!!! tip "Change the alphabets"
 
-    If you don’t need the default alphabets it can be very convenient to change them to have a blank as the first character, allowing the identity `0` <-> `" "`.
+    If you don’t need the default alphabets, you can change them to have a blank as the first character. That gives the identity `0` <-> `" "`.
 
-    If the values are not going to be searched (or will be searched with `like`) then keeping them as nested character is probably going to be simpler.
+    If you won't search the values, or will search them with `like`, keeping them as nested char vectors is probably simpler.
 
 ## `K` (version date)
 
@@ -1482,10 +1478,9 @@ q).Q.k
 .Q.l x
 ```
 
-Where `x` is a hsym or symbol atom naming a directory in the current directory, loads
-it recursively as in [`load`](load.md), but into the default namespace.
+Where `x` is a file symbol or symbol atom naming a directory in the current directory, loads it recursively as [`load`](load.md) does, but into the default namespace.
 
-(Implements system command [`\l`](../basics/syscmds.md#l-load-file-or-directory).)
+`.Q.l` implements the system command [`\l`](../basics/syscmds.md#l-load-file-or-directory).
 
 ## `ld` (load and group)
 
@@ -1493,8 +1488,9 @@ it recursively as in [`load`](load.md), but into the default namespace.
 .Q.ld x
 ```
 
-Exposes logic used by [`\l`](../basics/syscmds.md#l-load-file-or-directory) to group script lines for evaluation.
-Since 4.1t 2022.11.01,4.0 2023.03.28.
+Where `x` is a list of strings, the lines of a script, exposes the logic that [`\l`](../basics/syscmds.md#l-load-file-or-directory) uses to group script lines for evaluation. It returns a dictionary from the line number of the first line of each group to the group, as a string.
+
+Since 4.1t 2022.11.01, 4.0 2023.03.28.
 
 ```q
 q).Q.ld read0`:funcs.q
@@ -1508,12 +1504,14 @@ q).Q.ld read0`:funcs.q
 .Q.li[partitions]
 ```
 
-In the current hdb, adds any partition(s) which are both in the list supplied and on disk. Partitions can be a list or atomic variable. For example:
+Adds to the current HDB any partitions that are both in the list you supply and on disk. The argument can be a list or an atom. For example:
 
 ```q
 q)`:/tmp/db/2001.01.01/t/ set tt:.Q.en[`:/tmp/db]([]sym:10?`A`B`C;time:10?.z.T;price:10?10f)
+`:/tmp/db/2001.01.01/t/
 q)\l /tmp/db
 q)`:2001.01.02/t/`:2001.01.03/t/ set\:tt
+`:2001.01.02/t/`:2001.01.03/t/
 q)date
 ,2001.01.01
 q).Q.li[2001.01.02];date
@@ -1536,11 +1534,11 @@ Since v4.1 2024.09.20.
 
 Where
 
-* `database` is a hsym or symbol atom (as per parameter to [.Q.l](#l-load))
-* `cd` is a boolean flag indicating whether to cd to the database dir
-* `scripts` is a boolean flag indicating whether to execute any scripts in the database dir
+* `database` is a file symbol or symbol atom, as for [`.Q.l`](#l-load)
+* `cd` is a boolean flag: whether to change to the database directory
+* `scripts` is a boolean flag: whether to run the scripts in the database directory
 
-Load a database without changing directory and/or loading scripts in the database (since 4.1t 2023.03.01).
+Loads a database, optionally without changing directory or running the scripts in the database (since 4.1t 2023.03.01).
 
 ```q
 q)\cd
@@ -1579,35 +1577,29 @@ q)0W~.Q.M  / defaults to long infinity
 .Q.MAP[]
 ```
 
-Keeps partitions mapped to avoid the overhead of repeated file system calls during a `select`.
+Keeps partitions mapped to avoid the overhead of repeated filesystem calls during a `select`.
 (Since V3.1.)
 
-For use with partitioned HDBS, used in tandem with [`\l dir`](../basics/syscmds.md#l-load-file-or-directory)
+Use it with partitioned HDBs, together with [`\l dir`](../basics/syscmds.md#l-load-file-or-directory):
 
 ```q
 q)\l .
 q).Q.MAP[]
 ```
 
-<!-- 
-When using `.Q.MAP[]` you can’t access the date column outside of the usual:
+`.Q.MAP` has these limitations:
 
-```q
-select … [by date,…] from … where [date …]
-```
- -->
+* It doesn't work with linked columns.
+* It doesn't work with virtual partition columns.
+* Don't use it with compressed files, because q retains the uncompressed maps in memory.
 
-.Q.MAP currently has the following limitations:
+!!! note "Raise the open-file and file-map limits"
 
-* .Q.MAP does not work with linked columns
-
-* .Q.MAP does not work with virtual partition columns
-
-* Use of .Q.MAP with compressed files is not recommended, as the uncompressed maps will be retained in memory
+    You may need to increase the number of available open files and file maps. On Linux, see `vm.max_map_count`.
 
 !!! detail "You may need to increase the number of available file handles, and also the number of available file maps (for Linux see `vm.max_map_count`)"
 
-Since 4.1t 2024.01.11 parallelized over tables and partitions with [peach](each.md) when kdb+ running with secondary threads.
+Since 4.1t 2024.01.11, when kdb+ runs with secondary threads, `.Q.MAP` works in parallel over tables and partitions, using [`peach`](each.md).
 
 <!--
 ## `m.reuse` (reload module)
@@ -1649,7 +1641,7 @@ q).Q.nA
 .Q.opt .z.x
 ```
 
-Presents command-line arguments as a dictionary, using the output of [`.z.x`](dotz.md#zx-argv). Defaults can be added using [`.Q.def`](#def-command-defaults).
+Returns the command-line arguments from [`.z.x`](dotz.md#zx-argv) as a dictionary. Use [`.Q.def`](#def-command-defaults) to add defaults.
 
 ```bash
 q -param1 val1 -param2 val2
@@ -1664,7 +1656,7 @@ q)params`param1
 "val1"
 ```
 
-Example of a command-line parameter with no value and a parameter with multiple values:
+A parameter with no value and a parameter with several values:
 
 ```bash
 q -param1 -param2 as asd -param3
@@ -1685,7 +1677,7 @@ param3| ()
 .Q.P
 ```
 
-In segmented DBs, returns a list of the segments (i.e. the contents of `par.txt`).
+In segmented databases, contains the list of segments, that is, the contents of `par.txt`.
 
 ```q
 q).Q.P
@@ -1700,24 +1692,24 @@ q).Q.P
 
 Where
 
-* `dir` is a directory filepath
+* `dir` is a file symbol of the database directory
 * `part` is a date
 
-returns the expected location of `table`. (Sensitive to `par.txt`.)
+returns the expected location of `table`, which depends on `par.txt`.
 
 ```q
 q).Q.par[`:.;2010.02.02;`quote]
 `:/data/taq/2010.02.02/quote
 ```
 
-Can assist in checking `` `p`` attribute is present on all partitions of a table in an HDB
+Use it to check that the `` `p`` attribute is present on all partitions of a table in an HDB:
 
 ```q
 q)all{`p=attr .Q.par[`:.;x;`quote]`sym}each  date
 1b
 ```
 
-!!! warning "Does not look into the segment directories."
+!!! warning "`.Q.par` doesn't look into the segment directories"
 
     The function calculates only the path, based on the partition and the contents of `par.txt` in a round-robin fashion. It does not check the contents of the segments to see if the partition is there. See [Segmented databases](../database/segment.md#considerations) for details.
 
@@ -1727,9 +1719,9 @@ q)all{`p=attr .Q.par[`:.;x;`quote]`sym}each  date
 .Q.PD
 ```
 
-In partitioned DBs, a list of partition locations – conformant to [`.Q.PV`](#pv-partition-values) – which represents the partition location for each partition.
-(In non-segmented DBs, this will be simply ``count[.Q.PV]#`:.``.)
-`.Q.PV!.Q.PD` can be used to create a dictionary of partition-to-location information.
+In partitioned databases, a list of the location of each partition, conforming to [`.Q.PV`](#pv-partition-values). In non-segmented databases it is ``count[.Q.PV]#`:.``.
+
+`.Q.PV!.Q.PD` creates a dictionary of partition-to-location information.
 
 ```q
 q).Q.PV
@@ -1752,7 +1744,7 @@ q).Q.PV!.Q.PD
 .Q.pd
 ```
 
-In partitioned DBs, [`.Q.PD`](#pd-partition-locations) as modified by [`.Q.view`](#view-subview).
+In partitioned databases, [`.Q.PD`](#pd-partition-locations) as modified by [`.Q.view`](#view-subview).
 
 ## `pf` (partition field)
 
@@ -1760,8 +1752,7 @@ In partitioned DBs, [`.Q.PD`](#pd-partition-locations) as modified by [`.Q.view`
 .Q.pf
 ```
 
-In partitioned DBs, the partition field.
-Possible values are `` `date`month`year`int``.
+In partitioned databases, the partition field: `` `date``, `` `month``, `` `year`` or `` `int``.
 
 ## `pn` (partition counts)
 
@@ -1769,11 +1760,11 @@ Possible values are `` `date`month`year`int``.
 .Q.pn
 ```
 
-In partitioned DBs, returns a dictionary of cached partition counts – conformant to [`.Q.pt`](#pt-partitioned-tables), each conformant to [`.Q.pv`](#pv-modified-partition-values) – as populated by [`.Q.cn`](#cn-count-partitioned-table).
+In partitioned databases, a dictionary of the cached partition counts, as populated by [`.Q.cn`](#cn-count-partitioned-table). Its keys conform to [`.Q.pt`](#pt-partitioned-tables), and each value conforms to [`.Q.pv`](#pv-modified-partition-values).
 
 Cleared by [`.Q.view`](#view-subview).
 
-`.Q.pv!flip .Q.pn` can be used to create a crosstab of table-to-partition-counts once `.Q.pn` is fully populated.
+Once `.Q.pn` is fully populated, `.Q.pv!flip .Q.pn` creates a crosstab of partition counts by table.
 
 ```q
 q)n:100
@@ -1817,7 +1808,7 @@ q).Q.pv!flip .Q.pn
 .Q.prf0 pid
 ```
 
-Where `pid` is a process ID, returns a table representing a snapshot of the call stack at the time of the call in another kdb+ process `pid`, with columns
+Where `pid` is a process ID, returns a table that is a snapshot of the call stack of the kdb+ process `pid` at the time of the call, with columns
 
 ```txt
 name   assigned name of the function
@@ -1828,11 +1819,10 @@ text   function definition or source string
 pos    execution position (caret) within text
 ```
 
-This process must be started from the same binary as the one running `.Q.prf0`, otherwise `binary mismatch` is signalled.
+The process must be started from the same binary as the one that runs `.Q.prf0`. Otherwise `.Q.prf0` signals `binary mismatch`.
 
-Since 4.1t 2022.03.25, .Q.prf0 will not try to stop the process if passed a negative `pid`.
-This should be used when a kdb+ process is already stopped under control of something other than `.Q.prf0` (for example, in a debugger or a native-code profiler).
-A negative `pid` should not be used in a running process.
+Since 4.1t 2022.03.25, if you pass a negative `pid`, `.Q.prf0` doesn't try to stop the process. Use this when the kdb+ process is already stopped under the control of something other than `.Q.prf0`, for example a debugger or a native-code profiler.
+Don't use a negative `pid` in a running process.
 
 [Code profiler](../kb/profiler.md)
 
@@ -1856,9 +1846,7 @@ Returns a list of partitioned tables.
 .Q.pv
 ```
 
-A list of the values of the partition domain: the values corresponding to the slice directories actually found in the root.
-
-In partitioned DBs, [`.Q.PV`](#pv-partition-values) as modified by [`.Q.view`](#view-subview).
+In partitioned databases, a list of the values of the partition domain, that is, the values that correspond to the slice directories found in the root. It is [`.Q.PV`](#pv-partition-values) as modified by [`.Q.view`](#view-subview).
 
 _Q for Mortals_
 [§14.5.3 `.Q.pv`](/q4m3/14_Introduction_to_Kdb+/)
@@ -1869,8 +1857,7 @@ _Q for Mortals_
 .Q.PV
 ```
 
-In partitioned DBs, returns a list of partition values – conformant to [`.Q.PD`](#pd-partition-locations) – which represents the partition value for each partition.
-(In a date-partitioned DB, unless the date has been modified by [`.Q.view`](#view-subview), this is simply date.)
+In partitioned databases, a list of the partition value of each partition, conforming to [`.Q.PD`](#pd-partition-locations). In a date-partitioned database it is `date`, unless [`.Q.view`](#view-subview) has modified it.
 
 ```q
 q).Q.PD
@@ -1892,25 +1879,21 @@ q).Q.PV
 .Q.qp x
 ```
 
-Where `x`
+Where `x` is
 
-* is a partitioned table, returns `1b`
+* a partitioned table, returns `1b`
 * a splayed table, returns `0b`
-* anything else, returns 0
+* anything else, returns `0`
+
+In the following, `t` is a partitioned table, `S` is a splayed table, and the last argument is an in-memory table:
 
 ```q
-q)\
-  B
-+`time`sym`price`size!`B
-  C
-+`sym`name!`:C/
-  \
-q).Q.qp B
+q).Q.qp t
 1b
-q).Q.qp select from B
-0
-q).Q.qp C
+q).Q.qp S
 0b
+q).Q.qp ([]a:1 2)
+0
 ```
 
 ## `qt` (is table)
@@ -1927,7 +1910,7 @@ Where `x` is a table, returns `1b`, else `0b`.
 .Q.res
 ```
 
-Returns the control words and keywords as a symbol vector. ``key `.q`` returns the functions defined to extend k to the q language. Hence to get the full list of reserved words for the current version:
+Returns the control words and keywords of k as a symbol vector. ``key `.q`` returns the functions defined to extend k into the q language. Together they make the full list of reserved words for the current version:
 
 ```q
 q).Q.res,key`.q
@@ -1959,6 +1942,11 @@ Occasionally useful for undoing _Studio for kdb+_ tabular formatting.
 
 Returns a string representation of `x`.
 
+```q
+q).Q.s1 `a`b!1 2
+"`a`b!1 2"
+```
+
 [`show`](show.md),
 [`string`](string.md)
 
@@ -1968,9 +1956,7 @@ Returns a string representation of `x`.
 .Q.sbt x
 ```
 
-Where `x` is a [backtrace object](#trp-extend-trap-at) returns it as a string formatted for display.
-
-Since V3.5 2017.03.15.
+Where `x` is a [backtrace object](#trp-extend-trap-at), returns it as a string formatted for display.
 
 [Debugging](../learn/basics/debug.md)
 
@@ -1980,7 +1966,7 @@ Since V3.5 2017.03.15.
 .Q.sha1 x
 ```
 
-Where `x` is a string, returns as a byte list its SHA-1 hash.
+Where `x` is a string, returns its SHA-1 hash as a byte list.
 
 ```q
 q).Q.sha1"Hello World!"
@@ -1995,7 +1981,7 @@ Since V3.6 2018.05.18.
 .Q.t
 ```
 
-List of chars indexed by datatype numbers.
+A list of chars indexed by datatype number.
 
 ```q
 q).Q.t
@@ -2016,7 +2002,7 @@ Where
 * `x` is its argument
 * `g` is a binary function
 
-extends [Trap At](apply.md#trap-at) (`@[f;x;g]`) to collect backtrace: `g` gets called with arguments:
+extends [Trap At](apply.md#trap-at) (`@[f;x;g]`) to collect a backtrace: q calls `g` with two arguments:
 
 1. the error string
 2. the backtrace object
@@ -2039,7 +2025,7 @@ backtrace:
 q)
 ```
 
-`.Q.trp` can be used for remote debugging.
+You can use `.Q.trp` for remote debugging.
 
 ```q
 q)h:hopen`::5001   / f is defined on the remote
@@ -2080,12 +2066,11 @@ Since V3.5 2017.03.15.
 
 Where
 
-* `f` is a function of rank
-* `x` is an atom or list of count with items in the domains of f
-
+* `f` is a function of rank _n_
+* `x` is an atom or list of count _n_ with items in the domains of `f`
 * `g` is a binary function
 
-extends [Trap](apply.md#trap) (`.[f;x;g]`) to collect backtrace: `g` is called with arguments:
+extends [Trap](apply.md#trap) (`.[f;x;g]`) to collect a backtrace: q calls `g` with two arguments:
 
 1. the error string
 2. the backtrace object
@@ -2094,20 +2079,20 @@ You can format the backtrace object with [`.Q.sbt`](#sbt-string-backtrace).
 
 ```q
 q).Q.trpd[{x+y};(1;2);{2"error: ",x,"\nbacktrace:\n",.Q.sbt y;-1}]
- 3
+3
 q).Q.trpd[{x+y};(1;`2);{2"error: ",x,"\nbacktrace:\n",.Q.sbt y;-1}]
- error: type
- backtrace:
-   [2]  {x+y}
-          ^
-   [1]  (.Q.trpd)
+error: type
+backtrace:
+  [2]  {x+y}
+         ^
+  [1]  (.Q.trpd)
 
-   [0]  .Q.trpd[{x+y};(1;`2);{2"error: ",x,"\nbacktrace:\n",.Q.sbt y;-1}]
-        ^
- -1
+  [0]  .Q.trpd[{x+y};(1;`2);{2"error: ",x,"\nbacktrace:\n",.Q.sbt y;-1}]
+       ^
+-1
 ```
 
-Use .Q.trp as a simpler form of .Q.trpd, for unary values.
+For unary values, [`.Q.trp`](#trp-extend-trap-at) is a simpler form of `.Q.trpd`.
 
 Since 4.1 2024.03.12.
 
@@ -2121,18 +2106,14 @@ _Apply, with time and space_
 .Q.ts[x;y]
 ```
 
-Where `x` and `y` are valid arguments to [Apply](apply.md) returns a 2-item list:
+Where `x` and `y` are valid arguments to [Apply](apply.md), returns a 2-item list:
 
 1. time and space as [`\ts`](../basics/syscmds.md#ts-time-and-space) would
 2. the result of `.[x;y]`
 
 ```q
-q)\ts .Q.hg `:http://www.google.com
-148 131760
-q).Q.ts[.Q.hg;enlist`:http://www.google.com]
-148 131760
-"<!doctype html><html itemscope=\"\" itemtype=\"http://schema.org/WebPa
-
+q)\ts +[2;3]
+0 80
 q).Q.ts[+;2 3]
 0 80
 5
@@ -2176,8 +2157,8 @@ q).Q.ty each t`a`b`c`d`e
 .Q.u
 ```
 
-* In segmented DBs, returns `1b` if each partition is uniquely found in one segment. (E.g., true if segmenting is date-based, false if name-based.)
-* In partitioned DBs, returns `1b`.
+* In segmented databases, `1b` if each partition is in exactly one segment. For example, it is true if the segmenting is date-based and false if it is name-based.
+* In partitioned databases, `1b`.
 
 ## `V` (table to dict)
 
@@ -2187,8 +2168,8 @@ q).Q.ty each t`a`b`c`d`e
 
 Where `x` is
 
-* a table, returns a dictionary of its column values.
-* a partitioned table, returns only the last partition (N.B. the partition field values themselves are not restricted to the last partition but include the whole range).
+* a table, returns a dictionary of its column values
+* a partitioned table, returns only the last partition. The partition field values themselves cover the whole range, not only the last partition.
 
 [`meta`](meta.md)
 
@@ -2200,7 +2181,7 @@ Where `x` is
 
 Where `x` is
 
-* a filepath, returns the splayed table stored at `x`
+* a file symbol, returns the splayed table stored at `x`
 * any other symbol, returns the global named `x`
 * anything else, returns `x`
 
@@ -2210,17 +2191,17 @@ Where `x` is
 .Q.view x
 ```
 
-Where `x` is a list of partition values that serves as a filter for all queries against any partitioned table in the database, `x` is added as a constraint in the first sub-phrase of the where-clause of every query.
+Where `x` is a list of partition values, makes `x` a filter for all queries against any partitioned table in the database: q adds `x` as a constraint in the first subphrase of the Where phrase of every query.
 
-`.Q.view` is handy when you are executing queries against partitioned or segmented tables. Recall that multiple tables can share the partitioning. `Q.view` can guard against runaway queries that ask for all historical data.
+`.Q.view` is useful for queries against partitioned or segmented tables. Multiple tables can share the partitioning, and `.Q.view` can guard against runaway queries that ask for all historical data.
 
 ```q
 .Q.view 2#date
 ```
 
-Since 4.1t 2022.03.25,4.0 2023.05.26 this would signal an `invalid partition filter` error if partition value(s) resulted in no matches with [.Q.PV](#pv-partition-values).
+Since 4.1t 2022.03.25, 4.0 2023.05.26, `.Q.view` signals an `invalid partition filter` error if the partition values match none of [`.Q.PV`](#pv-partition-values).
 
-`.Q.view`, also used when loading an hdb, now utilizes threads to load .d files (column names) since 4.1t 2023.04.17.
+When loading an HDB, `.Q.view` uses threads to load the `.d` files (column names) (since 4.1t 2023.04.17).
 
 _Q for Mortals_
 [§14.5.8 `Q.view`](/q4m3/14_Introduction_to_Kdb+/)
@@ -2231,7 +2212,7 @@ _Q for Mortals_
 .Q.vp
 ```
 
-In partitioned DBs, returns a dictionary of table schemas for tables with missing partitions, as populated by [`.Q.bv`](#bv-build-vp).
+In partitioned databases, a dictionary of table schemas for tables with missing partitions, as populated by [`.Q.bv`](#bv-build-vp).
 (Since V3.0 2012.01.26.)
 
 ```q
@@ -2248,8 +2229,10 @@ q)tt
 q)@[get;"select from tt";-2@]; / error
 ./2010.01.01/tt/sym: No such file or directory
 q).Q.bv[]
-q).Q.vp
-tt| +`date`sym`time`num!(`date$();`sym$();`time$();`long$())
+q)key .Q.vp
+`s#`t`tt
+q).Q.vp`tt
++`date`sym`time`num!(`date$();`p#`sym$();`time$();`long$())
 q)@[get;"select from tt";-2@]; / no error
 ```
 
@@ -2259,7 +2242,7 @@ q)@[get;"select from tt";-2@]; / no error
 .Q.w[]
 ```
 
-Returns the memory stats from [`\w`](../basics/syscmds.md#w-workspace) into a more readable dictionary. Refer to [`\w`](../basics/syscmds.md#w-workspace) for an explanation of each statistic.
+Returns the memory statistics from [`\w`](../basics/syscmds.md#w-workspace) as a more readable dictionary. Refer to [`\w`](../basics/syscmds.md#w-workspace) for an explanation of each statistic.
 
 ```q
 q).Q.w[]
@@ -2309,7 +2292,7 @@ q)type get`:emptyNestedCharVector
 .Q.x
 ```
 
-Set by [`.Q.opt`](#opt-command-parameters): a list of _non-command_ parameters from the command line, where _command parameters_ are prefixed by `-`.
+Set by [`.Q.opt`](#opt-command-parameters): a list of the _non-command_ parameters from the command line. _Command parameters_ are prefixed by `-`.
 
 ```bash
 q taq.k path/to/source path/to/destn

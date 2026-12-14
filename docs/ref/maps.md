@@ -23,10 +23,9 @@ v2: value (rank 2)         i: vector of ints≥0
 
 The maps are iterators that derive [**uniform**](../basics/glossary.md#uniform-function) functions that apply their [values](../basics/glossary.md#applicable-value) once to each item of a dictionary, a list, or conforming lists.
 
-
 ## Each
 
-_Apply a value item-wise to a dictionary, list, or conforming lists and/or dictionaries._
+_Apply a value item-wise to a dictionary, a list, or conforming lists and dictionaries_
 
 ```syntax
 (v1')x    v1'[x]       v1 each x
@@ -65,10 +64,9 @@ q){x+y*z}'[1000000;1 0 1;5000 6000 7000]    / ternary
 
 !!! warning "Each is redundant with [atomic functions](../basics/atomic.md)."
 
-
 ### `each` keyword
 
-The mnemonic keyword [`each`](each.md) can be used to apply a unary value without parentheses or brackets.
+Use the mnemonic keyword [`each`](each.md) to apply a unary value without parentheses or brackets.
 
 ```q
 q)(count')string `Clash`Fixx`The`Who
@@ -78,7 +76,6 @@ q)count'[string `Clash`Fixx`The`Who]
 q)count each string `Clash`Fixx`The`Who
 5 4 3 3
 ```
-
 
 ## Each Left and Each Right
 
@@ -107,7 +104,7 @@ q)"abcde",\:"XY"             / Each Left
 q)"abcde",/:"XY"             / Each Right
 "abcdeX"
 "abcdeY"
-q)m                          / binary map
+q)show m:("abcd";"efgh";"ijkl")   / binary map
 "abcd"
 "efgh"
 "ijkl"
@@ -119,7 +116,6 @@ q)0 1 m/:2 3
 q)(flip m[0 1;2 3]) ~ 0 1 m/:2 3
 1b
 ```
-
 
 ### Left, right, `cross`
 
@@ -162,7 +158,6 @@ q)raze[a] ~ b
     This is [exposed infrastructure](../basics/exposed-infrastructure.md).
     Use the keywords [`vs`](vs.md) and [`sv`](sv.md) instead.
 
-
 ## Each Parallel
 
 ![Each Parallel](../basics/svg/each-parallel.svg)
@@ -185,6 +180,7 @@ Parallel processing
 kdb+ 5.0.20251113 2025.11.13 Copyright (C) 1993-2025 Kx Systems
 ...
 ```
+
 ```q
 q)\s
 2i
@@ -194,10 +190,9 @@ q)\t inv peach 2 1000 1000#2000000?1f
 1462
 ```
 
-
 ### `peach` keyword
 
-The binary keyword [`peach`](each.md) can be used as a mnemonic alternative.
+The binary keyword [`peach`](each.md) is a mnemonic alternative.
 The following are equivalent.
 
 ```q
@@ -212,7 +207,6 @@ v1 peach list
 
     Alternatively, define the value as a function that takes a parameter dictionary as argument, and pass the derived function a table of parameters to evaluate.
 
-
 [`.Q.fc` parallel on cut](dotq.md#fc-parallel-on-cut)
 <br>
 
@@ -224,7 +218,6 @@ Parallel processing
 
 _Q for Mortals_
 [A.49 `peach`](/q4m3/A_Built-in_Functions/#a68-peach)
-
 
 ## Each Prior
 
@@ -278,14 +271,13 @@ q){x+2*y}':[2 3 4]
 0N 7 10
 ```
 
-
 _Q for Mortals_
 [§6.7.9 Each Prior](/q4m3/6_Functions/#679-each-prior)
 
 
 ### `prior` keyword
 
-The mnemonic keyword [`prior`](prior.md) can be used as an alternative to `':`.
+The mnemonic keyword [`prior`](prior.md) is an alternative to `':`.
 
 ```q
 q)(-':) 5 16 42 103
@@ -295,8 +287,6 @@ q)(-) prior 5 16 42 103
 q)deltas 5 16 42 103
 5 11 26 61
 ```
-
-
 
 ## Case
 
@@ -308,8 +298,8 @@ int'[a;b;c;…]
 
 Where
 
--   `int` is an integer vector
--   $args$ `[a;b;c;…]` are the arguments to the derived function
+- `int` is an integer vector
+- $args$ `[a;b;c;…]` are the arguments to the derived function
 
 the derived function `int'` returns $r$ such that
 $r_i$ is ($args_{int_i})_i$
@@ -352,9 +342,12 @@ q)0 2 0'[`a`b`c!"abc";"xyz";"123";`b`a`c!"789"]
 
 You can use Case to select between record fields according to a test on some other field.
 
-Suppose we have lists `h` and `o` of home and office phone numbers, and a third list `p` indicating at which number the subject prefers to be called.
+Suppose you have lists `h` and `o` of home and office phone numbers, and a third list `p` indicating at which number the subject prefers to be called.
 
 ```q
+q)p:`home`office`office`home`home
+q)h:("(973)-902-8196";"(448)-242-6173";"(649)-678-6937";"(677)-200-5231";"(463)-653-5120")
+q)o:("(431)-158-8403";"(123)-993-9804";"(577)-671-6744";"(546)-864-5636";"(636)-437-2336")
 q)([]pref: p;home: h; office: o; call: (`home`office?p)'[h;o])
 pref   home             office           call
 ---------------------------------------------------------
@@ -397,17 +390,17 @@ q)i'[a;b;c]
 
 [Table counts in a partitioned database](../database/partition.md#table-counts)
 
-
 ## Empty lists
 
 A map’s derived function is uniform. Applied to an empty right argument it returns an empty list _without an evaluation_.
 
 ```q
+q)mt:()
 q)()~{x+y*z}'[`foo;mt;mt]    / generic empty list ()
 1b
 ```
 
-!!! warning "Watch out for type changes when evaluating lists of unknown length."
+Watch out for type changes when evaluating lists of unknown length.
 
 ```q
 q)type (2*')til 5
@@ -417,5 +410,3 @@ q)type (2*')til 0
 q)type (2*)til 0
 7h
 ```
-
-

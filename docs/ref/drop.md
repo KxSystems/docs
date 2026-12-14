@@ -1,15 +1,12 @@
 ---
-title: Drop – Reference – kdb+ and q documentation
+title: Drop | Reference | kdb+ and q documentation
 description: Drop is a q operator that drops items from a list, entries from a dictionary or columns from a table.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 keywords: cut, drop, kdb+, list,q
 ---
 # `_` Drop
 
-
-
-
-_Drop items from a list, entries from a dictionary or columns from a table._
+_Drop items from a list, entries from a dictionary or columns from a table_
 
 ```syntax
 x _ y    _[x;y]
@@ -17,13 +14,12 @@ x _ y    _[x;y]
 
 `_`(drop) is a [multithreaded primitive](../kb/mt-primitives.md).
 
-
 ## Drop leading or trailing items
 
 Where
 
--   `x` is an **int atom**
--   `y` a **list or dictionary**
+- `x` is an **int atom**
+- `y` a **list or dictionary**
 
 returns `y` without the first or last `x` items.
 
@@ -37,42 +33,39 @@ b| 2
 c| 3
 ```
 
-
 ### Drop from a string
 
 ```q
 q)b:"apple: banana: cherry"
-q)(b?":") _ b / find the first ":" and remove the prior portion of the sentence
+q)(b?":") _ b / drop the items before the first ":"
 ": banana: cherry"
 ```
-
 
 ## Drop selected items
 
 Where
 
--   `x` is a **list or dictionary**
--   `y` is an **index or key** of `x`
+- `x` is a **list or dictionary**
+- `y` is an **index or key** of `x`
 
 returns `x` without the items or entries at `y`.
 
 ```q
-q)0 1 2 3 4 5 6 7 8_5      /drop the 5th item
+q)0 1 2 3 4 5 6 7 8_5      /drop the item at index 5
 0 1 2 3 4 6 7 8
 q)(`a`b`c!1 2 3)_`a        /drop the entry for `a
 b| 2
 c| 3
 ```
 
-
 ## Drop keys from a dictionary
 
 Where
 
--   `x` is an **atom or vector of keys** to `y`
--   `y` is a **dictionary**
+- `x` is an **atom or vector of keys** to `y`
+- `y` is a **dictionary**
 
-returns `y` without the entries for `x`. 
+returns `y` without the entries for `x`.
 
 ```q
 q)`a _ `a`b`c!1 2 3
@@ -84,39 +77,36 @@ q)(`a`b`c!1 2 3) _ `a`b
 'type
 ```
 
- 
-_Q for Mortals_: [§5. Dictionaries](/q4m3/5_Dictionaries/#522-extracting-a-sub-dictionary)
-
 !!! warning "Dropping dictionary entries with integer arguments"
 
-        With dictionaries, distinguish the roles of integer arguments to _drop_.
+    With dictionaries, distinguish the roles of integer arguments to _drop_.
 
-        ```q
-        q)d:100 200!\`a\`b
-        q)1 _ d            /drop the first entry
-        200| b
-        q)d _ 1            /drop where key=1
-        100| a
-        200| b
-        q)d _ 100          /drop where key=100
-        200| b
-        q)enlist[1] _ d    /drop where key=1
-        100| a
-        200| b
-        q)enlist[100] _ d  /drop where key=100
-        200| b
-        q)100 _ d          /drop first 100 entries
-        ```
-
+    ```q
+    q)d:100 200!`a`b
+    q)1 _ d            /drop the first entry
+    200| b
+    q)d _ 1            /drop where key=1
+    100| a
+    200| b
+    q)d _ 100          /drop where key=100
+    200| b
+    q)enlist[1] _ d    /drop where key=1
+    100| a
+    200| b
+    q)enlist[100] _ d  /drop where key=100
+    200| b
+    q)count 100 _ d    /drop the first 100 entries: none left
+    0
+    ```
 
 ## Drop columns from a table
 
 Where
 
--   `x` is a **symbol vector of column names** 
--   `y` is a **table**
+- `x` is a **symbol vector of column names**
+- `y` is a **table**
 
-returns `y` without columns `x`.
+returns `y` without the columns `x`.
 
 ```q
 q)t:([]a:1 2 3;b:4 5 6;c:`d`e`f)
@@ -136,7 +126,7 @@ q)t _ `a
 
 !!! tip "Drop in place"
 
-    Assign through Drop to delete in place. 
+    Assign through Drop to delete in place.
 
     ```q
     q)show d:`a`b`c`x!(1;2 3;4;5)
@@ -151,4 +141,7 @@ q)t _ `a
     c| 4
     ```
 
+----
 
+_Q for Mortals_
+[§5.2.2 Extracting a Sub-Dictionary](/q4m3/5_Dictionaries/#522-extracting-a-sub-dictionary)

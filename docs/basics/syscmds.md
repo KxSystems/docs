@@ -1,6 +1,6 @@
 ---
 title: System commands in q | Basics | kdb+ and q documentation
-description: System commands control the q environment.
+description: System commands control the q environment. This page describes each command and its parameters.
 keywords: command, kdb+, q, system
 ---
 # :fontawesome-solid-bullhorn: System commands
@@ -37,11 +37,11 @@ System commands control the q environment. They have the form:
 
 for some command `cmd`, and optional parameter list _`p`_.
 
-Commands with optional parameters that set values, will show the current values if the parameters are omitted.
+Commands with optional parameters that set values show the current values if you omit the parameters.
 
 Some system commands have equivalent command-line parameters.
 
-!!! tip "An alternative method to executing system commands is to use the [`system`](../ref/system.md) keyword. This executes a string representation of a system command and returns its result."
+!!! tip "You can also run a system command with the [`system`](../ref/system.md) keyword, which executes a string representation of the command and returns its result."
 
 ## `\a` (tables)
 
@@ -116,19 +116,22 @@ _List pending dependencies_
 \B ns
 ```
 
-Lists pending dependencies (views) in namespace `ns`, i.e. dependencies not yet referenced, or not referenced after their referents have changed.
+Lists pending dependencies (views) in namespace `ns`: dependencies not yet referenced, or not referenced after their referents have changed.
 Defaults to current namespace.
 
 ```q
 q)a::x+1          / a depends on x
-q)\B              / the dependency is pending
+q)/ the dependency is pending
+q)\B
 ,`a
 q)x:10
-q)\B              / still pending after x is defined
+q)/ still pending after x is defined
+q)\B
 ,`a
 q)a               / use a
 11
-q)\B              / no longer pending
+q)/ no longer pending
+q)\B
 `symbol$()
 ```
 
@@ -146,7 +149,7 @@ Where `size` is a pair of integers: rows and columns,
 these values determine when q truncates output with `..`.
 The values are coerced to the range \[10,2000\].
 
-The default values are as set by environment variables `LINES` and `COLUMNS`.
+The default values are as set by the environment variables `LINES` and `COLUMNS`.
 If the environment variables are undefined, the defaults are
 
 ```txt
@@ -156,14 +159,14 @@ V4.1+          dimensions of the command-shell window
 
 !!! tip "Environment variables `LINES` and `COLUMNS`"
 
-    See Bash documentation for `shopt` parameter `checkwinsize` to make sure they’re reset as needed.
+    See the Bash documentation for the `shopt` parameter `checkwinsize` to make sure they’re reset as needed.
 
 ```q
 q)\c
-45 160
+45 160i
 q)\c 5 5
 q)\c
-10 10
+10 10i
 q)til each 20+til 10
 0 1 2 3..
 0 1 2 3..
@@ -230,21 +233,27 @@ _Current namespace_
 Where `ns` is the name of a namespace, shows or sets the current namespace, also known as directory or context. The namespace can be empty, and a new namespace is created when an object is defined in it. The q session prompt indicates the current namespace.
 
 ```q
-q)\d                  / default namespace
+q)/ default namespace
+q)\d
 `.
-q)\d .o               / change to .o
-q.o)\f
-`Cols`Columns`FG`Fkey`Gkey`Key`Special..
-q.o)\d .              / return to default
+q)/ change to .h
+q)\d .h
+q.h)\f
+`cd`code`data`eb`ec`ed`edsn`es`ex`fram`ha`hb`hc`he`hn`hnz`hp`hr`ht`hta`htac`h..
+q.h)/ return to default
+q.h)\d .
 q)key`                / lists namespaces other than .z
-`q`Q`o`h
-q)\d .s               / change to non-existent namespace
-q.s)key`              / not yet created
-`q`Q`o`h
-q.s)a:1               / create object, also creates namespace
-q.s)key`
-`q`Q`o`h`s
+`q`Q`h`j`o
+q)/ change to a non-existent namespace
+q)\d .test
+q.test)key`           / not yet created
+`q`Q`h`j`o
+q.test)a:1            / create object, also creates namespace
+q.test)key`
+`q`Q`h`j`o`test
 ```
+
+[Namespaces](namespaces.md)
 
 :fontawesome-solid-street-view:
 _Q for Mortals_
@@ -306,7 +315,7 @@ q)f:g:h:{x+2*y}
 q)\f
 `f`g`h
 q)\f .h
-`cd`code`data`eb`ec`ed`es`estr`fram`ha`hb`hc`he`hn`hp`hr`ht`hta`htac`htc`html`http`hu`hu..
+`cd`code`data`eb`ec`ed`edsn`es`ex`fram`ha`hb`hc`he`hn`hnz`hp`hr`ht`hta`htac`h..
 q){x where x like"ht??"}system"f .h"
 `htac`html`http
 ```
@@ -321,32 +330,32 @@ q){x where x like"ht??"}system"f .h"
 
 Show or set garbage-collection mode. The default mode is 0 (deferred). Setting the garbage-collection mode will automatically call [`.Q.gc[]`](../ref/dotq.md#gc-garbage-collect) after setting the provided value.
 
-Q manages its own thread-local heap. Objects in q use reference counting. As soon as there are no references to an object, its memory is eligable to be returned to the heap.
+Q manages its own thread-local heap. Objects in q use reference counting. As soon as there are no references to an object, its memory is eligible to be returned to the heap.
 
 0 (deferred)
 
-: Returns memory to the thread-local heap. Will subsequently return memory to the OS when either `.Q.gc[]` is called or an allocation fails, hence has a performance advantage, but can be more difficult to dimension or manage memory requirements.
+: Returns memory to the thread-local heap. Will subsequently return memory to the OS when either `.Q.gc[]` is called or an allocation fails, hence has a performance advantage, but can make it more difficult to size and manage memory requirements.
 
 1 (immediate)
 
 : As memory is returned to the thread-local heap, if the object is ≥64MB then the memory is returned to the OS instead. This has an associated performance overhead. As per `deferred mode`, memory used by the heap may be subsequently returned to the OS when either `.Q.gc[]` is called or an allocation fails.
 
 When q is denied additional address space from the OS, it invokes `.Q.gc[]` and retries the request to the OS.
-If the subsequent attempt fail, the request exits with [`'wsfull`](../basics/errors.md#wsfull).
+If the subsequent attempt fails, the request exits with [`'wsfull`](../basics/errors.md#wsfull).
 
 !!! detail "Notes on the allocator"
 
     Q’s allocator bins objects in power-of-two size categories, from 16b (e.g. an atom) to 64MB.
 
     In this example, various vectors of longs (8 bytes per long) are created of different sizes using [`til`](../ref/til.md).
-    The memory used for the operation is shown via [`\ts`](#ts-time-and-space). Note that more bytes are reported
-    that only the pure vector size due to other house keeping, for example the type information.
+    The memory used for the operation is shown via [`\ts`](#ts-time-and-space). Note that the memory reported is more
+    than the pure vector size, because of overheads such as the type information.
     ```q
     q)\ts til 800     / 800*8=6400, needs a 2^13=8192 byte slab (too big for a 2^12=4096 byte slab)
     0 8368
     q)\ts til 1000    / 1000*8=8000, needs a 2^13=8192 byte slab (memory same as smaller vector above)
     0 8368
-    q)\ts til 1200    / 1200*8=9600, cant fit in a 2^13=8192 bytes slab, needs 2^14=16384 byte slab
+    q)\ts til 1200    / 1200*8=9600, can't fit in a 2^13=8192 byte slab, needs 2^14=16384 byte slab
     0 16560
     ```
 
@@ -355,7 +364,7 @@ If the subsequent attempt fail, the request exits with [`'wsfull`](../basics/err
     If there are no free slabs available, a new 64MB slab is requested from the system.
     When an object is de-allocated, its memory slab is returned to the corresponding category’s freelist.
 
-    Allocations larger than 64MB are requested from the OS directly, and this is what `-g 1` causes to be immediately returned.
+    Allocations larger than 64MB are requested from the OS directly. This is what `-g 1` causes to be returned immediately.
 
     Note that larger allocations do not cause any fragmentation and in case of `-g 1` always immediately return.
 
@@ -385,7 +394,9 @@ q)a:til 10000000      / need memory ≥64MB to store value again
 q).Q.w[]`used`heap    / heap memory (no increase) as memory used has been taken from the available heap
 134589328 201326592
 ```
-The same example will differ when using `immediate` mode, by returning memory to the OS (as the object free'd is greater than 64MB):
+
+The same example will differ when using `immediate` mode, by returning memory to the OS (as the object freed is greater than 64MB):
+
 ```q
 q).Q.w[]`used`heap    / original memory used and memory reserved by kdb+ at time of test
 371648 67108864
@@ -396,14 +407,15 @@ q)a:1                 / variable assigned different value, old value no longer u
 q).Q.w[]`used`heap    / heap (memory reserved by kdb+) has reduced, it has been returned to OS
 371712 67108864
 q)a:til 10000000      / need memory ≥64MB to store value again
-q).Q.w[]`used`heap    / heap memory has increased (requested from OS) as memory used is more than whats available to use in heap
+q).Q.w[]`used`heap    / heap memory has increased (requested from OS) as memory used is more than what’s available to use in heap
 134589328 201326592
 ```
 `Immediate mode` will not return the memory to the OS when several objects less than 64MB each are freed, even though their sum may be more than 64MB.
 In this situation, `immediate` and `deferred` mode operate identically by adding the freed memory to the heap for future use.
 
-The following examples shows this effect when running in `immediate mode`.
+The following example shows this effect when running in `immediate mode`.
 No memory is returned to the OS on freeing the objects, and only when [`.Q.gc[]`](../ref/dotq.md#gc-garbage-collect) is run is the memory coalesced and freed.
+
 ```q
 q).Q.w[]`used`heap               / original memory used and memory reserved by kdb+ at time of test
 371648 67108864
@@ -441,11 +453,11 @@ Where `name` is the name of a
 -   directory and the value of one of the permitted partition types, the most recent partition directory is inspected for splayed directories and each such directory mapped into memory with the name of the splayed directory
 -   directory containing a kdb+ database, recursively loads whatever it finds there: serialized objects, scripts, splayed tables, etc.
 
-**Current directory** When a directory is opened, it becomes the  current directory.
+**Current directory** When a directory is opened, it becomes the current directory.
 
 **Reload current directory** You can reload the current database with `\l .`. This will ignore scripts and reload only data.
 
-**Never mind the dollars** If a file or directory under the path being loaded has a dollar-sign suffix then it is ignored. e.g. `db/tickdata/myfile$` and `db/tickdata/mydir$` would be ignored on `\l db/tickdata` or on `\l .` if `db/tickdata` is the current directory.
+**Never mind the dollars** If a file or directory under the path being loaded has a dollar-sign suffix then it is ignored. For example, `db/tickdata/myfile$` and `db/tickdata/mydir$` would be ignored on `\l db/tickdata` or on `\l .` if `db/tickdata` is the current directory.
 
 ```q
 q)\l sp.q            / load sp.q script
@@ -459,7 +471,7 @@ q)\a                 / with tables quote and trade
 
 If [logging](../kb/logging.md) is enabled, the command [checkpoints](../kb/logging.md#check-pointing-rolling) the `.qdb` file and empties the log file.
 
-!!! danger "Operating systems may create hidden files, such as `DS_Store`, that block `\l` on a directory."
+!!! danger "Operating systems may create hidden files, such as `.DS_Store`, that block `\l` on a directory."
 
 :fontawesome-solid-book:
 [`load`](../ref/load.md),
@@ -487,7 +499,7 @@ The initial value of `0N` means the machine’s offset is used.
 
 ```q
 q)\o
-0N
+0Ni
 q).z.p                        / UTC
 2010.05.31D23:45:52.086467000
 q).z.P                        / local time is UTC + 8
@@ -539,15 +551,16 @@ See
 \P n
 ```
 
-Show or set display precision for floating-point numbers, i.e. the number of digits shown.
+Show or set display precision for floating-point numbers, that is, the number of digits shown.
 
 The default value of `n` is 7 and possible values are integers in the range \[0,17\].
 A value of 0 means use maximum precision.
-`\P` is applied when [save](../ref/save.md) exports to text files (CSV, JSON, etc.) and whenever a floating-point number is converted to a string.
+`\P` is applied when [save](../ref/save.md) exports to text files, such as CSV and JSON, and whenever a floating-point number is converted to a string.
 
 
 ```q
-q)\P                       / default
+q)/ default
+q)\P
 7i
 q)reciprocal 7             / 7 digits shown
 0.1428571
@@ -565,10 +578,10 @@ q)1%3
 0.3333333333
 ```
 
-!!! tip "Use `.Q.fmt` and `.q.f` to format numbers to given width and precision"
+!!! tip "Use `.Q.fmt` and `.Q.f` to format numbers to given width and precision"
 
     ```q
-    q).Q.fmt[8;6]a            / format to width 8, 6 decimal places
+    q).Q.fmt[8;6]1%7          / format to width 8, 6 decimal places
     "0.142857"
     q).Q.f[2;]each 9.996 34.3445 7817047037.90  / format to 2 decimal places
     "10.00"
@@ -613,7 +626,7 @@ This should not be executed manually otherwise it can disrupt replication. It is
 
 Rename file `src` to `dst`.
 
-It is equivalent to the Unix `mv` command, or the windows `move` command (except that it will not rename to a different disk drive).
+It is equivalent to the Unix `mv` command, or the Windows `move` command (except that it will not rename to a different disk drive).
 
 
 ## `\s` (number of secondary threads)
@@ -623,18 +636,23 @@ It is equivalent to the Unix `mv` command, or the windows `move` command (except
 \s N
 ```
 
-Show or , where `N` is an integer, set the number of secondary threads available for parallel processing, within the limit set by the [`-s` command-line option](cmdline.md#-s-secondary-threads).
-`N` is an integer.
-
-Since V3.5 2017.05.02, secondary threads can be adjusted dynamically up to the maximum specified on the command line. A negative `N` indicates processes should be used, instead of threads.
+Show or set the number of secondary threads available for parallel processing, where `N` is an integer, within the limit set by the [`-s` command-line option](cmdline.md#-s-secondary-threads).
+Since V3.5 2017.05.02, you can adjust the number of secondary threads dynamically, up to the maximum specified on the command line. A negative `N` indicates processes should be used instead of threads.
 
 ```q
-q)0N!("current secondary threads";system"s");system"s 4";0N!("current,max secondary threads";system"s";system"s 0N"); / q -s 8
-("current secondary threads";0i)
-("current,max secondary threads";4i;8i)
-q)system"s 0" / disable secondary threads
-q)system"s 0N" / show max secondary threads
+q)/ started with q -s 8
+q)\s
 8i
+q)\s 4
+q)\s
+4i
+q)/ show the maximum number of secondary threads
+q)\s 0N
+8i
+q)/ disable secondary threads
+q)\s 0
+q)\s
+0i
 ```
 
 ```txt
@@ -670,7 +688,8 @@ Where `n` is
 Note that `\S` displays the last value to which the seed was initialized: it is not updated as the random-number generator (rng) is used.
 
 ```q
-q)\S                       / default
+q)/ default
+q)\S
 -314159i
 q)5?10
 8 1 9 5 4
@@ -679,8 +698,9 @@ q)5?10
 q)\S -314159               / restore default seed
 q)5?10                     / same random numbers generated
 8 1 9 5 4
-q)\S                       / seed is not updated
--314159
+q)/ seed is not updated
+q)\S
+-314159i
 q)x:system "S 0N"          / current value of seed
 q)r:10?10
 q)system "S ",string x     / re-initialize seed
@@ -688,8 +708,7 @@ q)r~10?10
 1b
 ```
 
-Allows user to save and restore state of the rng.
-(Since V3.6 2017.09.26.)
+This lets you save and restore the state of the rng. (Since V3.6 2017.09.26.)
 
 ```q
 q)x:system"S 0N";r:10?10;system"S ",string x;r~10?10
@@ -704,7 +723,7 @@ q)x:system"S 0N";r:10?10;system"S ",string x;r~10?10
 
     In multithreaded input mode, the seed is based on the socket descriptor.
 
-    Instances started on ports 20000 through 20099 (secondary threads, used with e.g. `q -s -4` have the main thread’s default seed based on the port number.
+    Instances started on ports 20000 through 20099 (secondary processes, used with `q -s -4` for example) have the main thread’s default seed based on the port number.
 
 
 ## `\t` (timer)
@@ -727,7 +746,7 @@ If the parameter is omitted, it shows the number of milliseconds between timer t
 
 `[:n] e` (expression)
 
-: A q expression `e` (other than a single integer) is executed and the execution time shown in milliseconds. Since V3.0 2011.11.22, if `n` is specified, `e` is executed `n` times.
+: A q expression `e` (other than a single integer) is executed and the execution time shown in milliseconds. If `n` is specified, `e` is executed `n` times.
 
 ```q
 q)/Show or set timer ticks
@@ -738,7 +757,7 @@ q)\t 1000                      / tick each second
 q)13:12:52
 13:12:53
 13:12:54
-\t 0                           / turn off
+q)\t 0                         / turn off
 
 q)/Time an expression
 q)\t log til 100000            / milliseconds for log of first 100000 numbers
@@ -775,7 +794,6 @@ Note this is in seconds, not milliseconds like `\t`.
 ```
 
 Executes the expression `exp` and shows the execution time in milliseconds and the space used in bytes.
-(Since 3.1 2014.02.07)
 
 ```q
 q)\ts log til 100000
@@ -812,7 +830,7 @@ q)a:1+b:2
 q)\v
 `a`b
 q)\v .h
-`HOME`br`c0`c1`logo`sa`sb`sc`tx`ty
+`HOME`br`c0`c1`d`logo`sa`sb`sc`tx`ty
 q){x where x like"????"}system"v .h"
 `HOME`logo
 ```
@@ -868,9 +886,7 @@ The utility [`.Q.w`](../ref/dotq.md#w-memory-stats) formats all this information
 
 
 **Run-time increase**
-Since 2017.11.06, `\w` allows the workspace limit to be increased at run-time, if it was initialized via the
-[`-w` command-line option](cmdline.md#-w-workspace). For example `\w 128` sets the limit to 128MB if the `-w` command line option was specified
-with a smaller value. The operation will return the current setting in bytes.
+`\w` lets you increase the workspace limit at run time, if it was initialized with the [`-w` command-line option](cmdline.md#-w-workspace). For example, `\w 128` sets the limit to 128MB if the `-w` command-line option was specified with a smaller value. The operation returns the current setting in bytes.
 
 If the system tries to allocate more memory than allowed, it signals `-w abort` and terminates with exit code 1.
 
@@ -920,7 +936,7 @@ q)value each ("\\d .m";"\\w";"\\d .";"\\w")
 \W n
 ```
 
-Show or set the start-of-week offset `n`, where 0 is Saturday. The default is 2, i.e Monday.
+Show or set the start-of-week offset `n`, where 0 is Saturday. The default is 2, that is, Monday.
 
 :fontawesome-solid-book-open:
 [`-W` command-line option](cmdline.md#-w-start-week)
@@ -959,7 +975,7 @@ Show or set the format for `"D"$` date parsing. `0` for mm/dd/yyyy and `1` for d
 
 ```q
 q)\z
-0
+0i
 q)"D"$"06/01/2010"
 2010.06.01
 q)\z 1
@@ -1076,7 +1092,7 @@ q)
 [Debugging](../learn/basics/debug.md)
 
 
-!!! warning "Without a suspension, `\` toggles in an out of the k interpreter."
+!!! warning "Without a suspension, `\` toggles in and out of the k interpreter."
 
 If there is a suspension, this exits one level of the suspension. Otherwise, it toggles between q and k mode. (To switch languages from inside a suspension, type "`\`".)
 
@@ -1132,11 +1148,11 @@ q)
 
 ## Interrupt and terminate
 
-Ctl-c signals an interrupt to the interpreter.
+Ctrl+C signals an interrupt to the interpreter.
 
 Some operations are coded so tightly the interrupt might not be registered.
 
-Ctl-z will kill the q session. Nothing in memory is saved.
+On Unix-like systems, Ctrl+Z suspends the q process. Resume it with `fg`.
 
 
 ## OS commands

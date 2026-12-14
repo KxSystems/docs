@@ -9,15 +9,14 @@ author: KX Systems, Inc., a subsidiary of KX Software Limited
 x%y     %[x;y]
 ```
 
-Returns the
-ratio of the underlying values of `x` and `y` as a float.
+Returns the ratio of the underlying values of `x` and `y` as a float.
 
-Note that this is different from some other programming languages, e.g. C++.
+Unlike in C++ and some other languages, `%` returns a float even when both arguments are integers. For integer division, use [`div`](div.md).
 
 ```q
 q)2%3
 0.6666667
-q)halve:%[;2]                              /projection
+q)halve:%[;2]                              / projection
 q)halve til 5
 0 0.5 1 1.5 2
 
@@ -26,14 +25,14 @@ q)"z"%"a"
 q)1b%0b
 0w
 
-q)00:00:10.000000000 % 00:00:05.000000000  /ratio of timespans
+q)00:00:10.000000000 % 00:00:05.000000000  / ratio of timespans
 2f
 ```
 
 Dates are represented internally as days after 2000.01.01, so the ratio of two dates is the ratio of their respective number of days since 2000.01.01.
 
 ```q
-q)"i"$2010.01.01 2005.01.01                /days since 2000.01.01
+q)"i"$2010.01.01 2005.01.01                / days since 2000.01.01
 3653 1827i
 q)(%/)"i"$2010.01.01 2005.01.01
 1.999453
@@ -62,7 +61,7 @@ q)d%2
 a| 5 -10.5 1.5
 b| 2 2.5   -3
 
-q)d%`b`c!(10 20 30;1000*1 2 3)             /upsert semantics
+q)d%`b`c!(10 20 30;1000*1 2 3)             / upsert semantics
 a| 10   -21  3
 b| 0.4  0.25 -0.2
 c| 1000 2000 3000
@@ -82,7 +81,7 @@ def| 1 1
 ghi| 1 1
 ```
 
-## Range and domains
+## Domain and range
 
 The following shows the resulting output type given the input type of `x` and `y`.
 For the character codes of the datatypes, refer to [Datatypes](../basics/datatypes.md).
@@ -120,7 +119,7 @@ Range: `f`
 <br>
 
 [Mathematics](../basics/math.md)
-<br>q4m
+<br>
 
 _Q for Mortals_
 [§4.4 Basic Arithmetic](/q4m3/4_Operators/#44-basic-arithmetic-)

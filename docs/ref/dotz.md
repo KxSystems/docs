@@ -1,5 +1,5 @@
 ---
-title: the .z namespace | Reference | kdb+ and q documentation
+title: The .z namespace | Reference | kdb+ and q documentation
 description: The .z namespace contains objects that return or set system information, and callbacks for IPC.
 last_updated: January 2026
 author: KX Systems, Inc., a subsidiary of KX Software Limited
@@ -68,18 +68,18 @@ _Q for Mortals:_
 
 ## `.z.a` (IP address)
 
-The IP address as a 32-bit integer
+The IP address as a 32-bit integer.
 
 ```q
 q).z.a
 -1408172030i
 ```
 
-The dotted-decimal string representation can be obtained from an integer using [`vs`](vs.md#integer-based-ip-address).
+You can get the dotted-decimal string representation from the integer with [`vs`](vs.md#integer-based-ip-address).
 
 The return value depends on whether it is invoked in an IPC callback or not.
 
-* **Not invoking in an IPC callback**
+* **Outside an IPC callback**
    <br>Returns the current IP address associated with the hostname.
    <br>This pre-populated value is equivalent to passing [`.z.h`](#zh-host) to [`.Q.addr`](dotq.md#host-ip-to-hostname) to find the IP address of the current host.
    ```q
@@ -89,21 +89,21 @@ The return value depends on whether it is invoked in an IPC callback or not.
    -1408172030i
    ```
 
-* **Invoking in an IPC callback**
-   <br>When invoked inside a `.z.p*` callback via a TCP/IP connection, it is the IP address of the client session, not the current session.
+* **Inside an IPC callback**
+   <br>Inside a `.z.p*` callback on a TCP/IP connection, it is the IP address of the client session, not the current session.
    For example, connecting from a remote machine:
    ```q
    q)h:hopen myhost:1234
    q)h"\"i\"$0x0 vs .z.a"
    192 168 65 1i
    ```
-   or from same machine:
+   or from the same machine:
    ```q
    q)h:hopen 1234
    q)h"\"i\"$0x0 vs .z.a"
    127 0 0 1i
    ```
-   When invoked via a Unix Domain Socket, it is 0.
+   On a Unix domain socket, it is 0.
    ```q
    q)h:hopen `:unix://1234
    q)h".z.a"
@@ -118,43 +118,40 @@ The return value depends on whether it is invoked in an IPC callback or not.
 .z.ac:(requestText;requestHeaderAsDictionary)
 ```
 
-Lets you define custom code to authorize/authenticate an HTTP request.
-e.g. inspect HTTP headers representing oauth tokens, cookies, etc.
-Your custom code can then return different values based on what is discovered.
+Lets you define custom code to authorize or authenticate an HTTP request, for example by inspecting HTTP headers that carry OAuth tokens or cookies.
+Your code can then return different values based on what it finds.
 
-`.z.ac` is a unary function, whose single parameter is a two-element list providing the request text and header.
+`.z.ac` is a unary function. Its single argument is a 2-item list of the request text and header.
 
-!!! note "If .z.ac is not defined, it uses basic access authentication as per `(4;"")` below"
+!!! note "If `.z.ac` is not defined, it uses basic access authentication as per `(4;"")` below"
 
-The function should return a two-element list. The list of possible return values is:
+The function returns a 2-item list. The possible return values are:
 
-* User not authorized/authenticated
+* User not authorized or authenticated
 
 ```q
 (0;"")
 ```
 
-User not authorized. Client is sent default 401 HTTP unauthorized response.
+The user is not authorized. The client receives the default 401 HTTP unauthorized response.
 An HTTP callback to handle the request will not be called.
 
-* User authorized/authenticated
+* User authorized or authenticated
 
 ```q
 (1;"username")
 ```
 
-The provided username is used to set [`.z.u`](#zu-user-id).
-The relevant HTTP callback to handle this request will be allowed.
+The provided username sets [`.z.u`](#zu-user-id), and the HTTP callback for the request is allowed to run.
 
-* User not authorized/authenticated (custom response)
+* User not authorized or authenticated (custom response)
 
 ```q
 (2;"response text")
 ```
 
-The custom response to be sent should be provided in the "response text" section.
-The response text should be comprised of a valid HTTP response message, for example a 401 response with a customised message.
-An HTTP callback to handle the original request is not called.
+Put the response to send in the "response text" item. It must be a valid HTTP response message, for example a 401 response with a customized message.
+The HTTP callback for the original request is not called.
 
 * Fallback to basic authentication
 
@@ -162,8 +159,8 @@ An HTTP callback to handle the original request is not called.
 (4;"")
 ```
 
-Fallback to [basic access authentication](https://en.wikipedia.org/wiki/Basic_access_authentication#Client_side), where the username/password are base64 decoded and processed via the [`-u`](../basics/cmdline.md#-u-usr-pwd-local)/[`-U`](../basics/cmdline.md#-u-usr-pwd) file and [`.z.pw`](#zpw-validate-user) (if defined).
-If the user is not permitted, the client is sent a default 401 HTTP unauthorized response. Since V4.0 2021.07.12.
+Falls back to [basic access authentication](https://en.wikipedia.org/wiki/Basic_access_authentication#Client_side), where q base64-decodes the username and password and processes them with the [`-u`](../basics/cmdline.md#-u-usr-pwd-local) or [`-U`](../basics/cmdline.md#-u-usr-pwd) file and [`.z.pw`](#zpw-validate-user) (if defined).
+If the user is not permitted, the client receives the default 401 HTTP unauthorized response. Since V4.0 2021.07.12.
 
 [HTTP](../learn/io_and_communication/http.md)
 
@@ -197,16 +194,16 @@ Where `x` is a unary function.
 kdb+ before V2.7 was sensitive to being fed malformed data structures, sometimes resulting in a crash, but now validates incoming IPC messages to check that data structures are well formed, reporting `'badmsg` and disconnecting senders of malformed data structures. The raw message is captured for analysis via the callback `.z.bm`. The sequence upon receiving such a message is
 
 1. calls `.z.bm` with a 2-item list: `(handle;msgBytes)`
-2. close the handle and call `.z.pc`
+2. closes the handle and calls `.z.pc`
 3. signals `'badmsg`
 
-E.g. with the callback defined
+For example, with the callback defined
 
 ```q
 q).z.bm:{`msg set (.z.p;x);}
 ```
 
-after a bad msg has been received, the global var `msg` will contain the timestamp, the handle and the full message. Note that this check validates only the data structures, it cannot validate the data itself.
+after a bad message arrives, the global variable `msg` contains the timestamp, the handle and the full message. The check validates only the data structures, not the data itself.
 
 ## `.z.c` (cores)
 
@@ -220,22 +217,22 @@ q).z.c
 6i
 ```
 
-It does not reflect a CPU quota, such as a container started with `--cpus=4`, or a license limit on secondary threads: with a license that allows 4 secondary threads, `.z.c` still reported every CPU, and starting q with `-s 8` failed with `Max number of secondary threads 4`. `.Q.lim` shows the license limits.
+It does not reflect a CPU quota, such as a container started with `--cpus=4`, or a license limit on secondary threads. With a license that allows 4 secondary threads, `.z.c` still reports every CPU, and starting q with `-s 8` fails with `Max number of secondary threads 4`. `.Q.lim` shows the license limits.
 
 ## `.z.e` (TLS connection status)
 
-TLS details used with the current connection handle. 
-Returns an empty dictionary if the connection is not TLS enabled. 
+TLS details of the current connection handle.
+Returns an empty dictionary if the connection is not TLS-enabled.
 
-Displays information on the following:
+The dictionary has the following keys:
 
 - `CIPHER` is the name of cipher used for the connection
 - `PROTOCOL` is the name of the protocol used for the connection, for example `` `TLSv1.2 ``
-- `CERT` is the X509 certificate the peer presented. It is not present if the peer certificate was not provided.
-- `LOCAL_CERT` contains information on the local certificate, if one is selected during the connection handshake. It contains a dictionary with key values `SUBJECT`,`ISSUER`,`SERIALNUMBER`,`NOTVALIDBEFORE` and `NOTVALIDAFTER`. Since kdbx 2026.01.22.
+- `CERT` is the X.509 certificate the peer presented, with `VERIFIED` and `VERIFYERROR` entries for the verification result. It is not present if the peer did not provide a certificate.
+- `LOCAL_CERT` contains information on the local certificate, if one is selected during the connection handshake. It contains a dictionary with the keys `SUBJECT`, `ISSUER`, `SERIALNUMBER`, `NOTVALIDBEFORE`, and `NOTVALIDAFTER`.
 
-For example, the following connects to a server, then runs `.z.e` on the server to gain information on the TLS connection handle used by the client. Therefore `CERT` is the client certificate (peer of the server). 
-If [`SSL_VERIFY_CLIENT`](../learn/io_and_communication/ssl.md#ssl_verify_client) is not enabled on the server, the client certificate is not requested by the server, and therefore would not be displayed.
+The following connects to a server, then runs `.z.e` on the server to get information on the TLS connection handle that the client used. `CERT` is therefore the client certificate (the peer of the server).
+If [`SSL_VERIFY_CLIENT`](../learn/io_and_communication/ssl.md#ssl_verify_client) is not enabled on the server, the server does not request the client certificate, so `CERT` is not shown.
 
 ```q
 q)h:hopen `:tcps://localhost:5000
@@ -244,7 +241,8 @@ CIPHER  | `AES128-GCM-SHA256
 PROTOCOL| `TLSv1.2
 CERT    | `SUBJECT`ISSUER`SERIALNUMBER`NOTVALIDBEFORE`NOTVALIDAFTER`VERIFIED`VERIFYERROR!("/C=US/ST=New York/L=Brooklyn/O=Example Brooklyn Company/CN=myname.com";"/C=US/ST=New York/L=Brooklyn/O=Example Brooklyn Company/CN=examplebrooklyn.com";,"1";"Jul  6 10:08:57 2021 GMT";"May 15 10:08:57 2031 GMT";1b;0)
 ```
-The following shows the client sending a message to the server, which in turn sends `.z.e` to the client (using the current connection handle [`.z.w`](#zw-handle)), displaying the server certificate used by the client connection.
+
+The following shows the client sending a message to the server, which in turn sends `.z.e` to the client (using the current connection handle [`.z.w`](#zw-handle)), displaying the server certificate that the client connection used.
 
 ```q
 q)h:hopen `:tcps://localhost:5000
@@ -254,14 +252,14 @@ PROTOCOL  | `TLSv1.3
 CERT      | `SUBJECT`ISSUER`SERIALNUMBER`NOTVALIDBEFORE`NOTVALIDAFTER`VERIFIED`VERIFYERROR!("/C=US/ST=CA/L=Somewhere/O=Someone/CN=Foobar";"/C=US/ST=CA/L=Somewhere/O=Someone/CN=FoobarCA";"1399A138267E9EB69529717C24FDA451932AE3FD";"Jan 12 17:20:10 2026 GMT";"Jan 12 17:20:10 2027 GMT";1b;0)
 ```
 
-When called from code executing a client callback function due to a client request, it can be used to gain TLS information on the client connection.
-For example, the following implements the connection open callback ([`.z.po`](#zpo-open)) to print TLS information each time a client connects.
+Called from a client callback function, it returns TLS information on the client connection.
+For example, the following defines the connection open callback ([`.z.po`](#zpo-open)) to print TLS information each time a client connects.
 
 ```q
 .z.po:{show"SSL server connection info:";show .z.e;show"SSL client connection info:";show .z.w".z.e"}
 ```
 
-`.z.w".z.e"` is used to run `.z.e` on the client (via a [sync request](../learn/io_and_communication/overview.md#synchronous-requests) over the connection provided by [`.z.w`](#zw-handle))
+`.z.w".z.e"` runs `.z.e` on the client, through a [sync request](../learn/io_and_communication/overview.md#synchronous-requests) over the connection that [`.z.w`](#zw-handle) provides.
 
 Since V3.4 2016.05.16. `CERT` details of `VERIFIED`,`VERIFYERROR` available since 4.1t 2024.02.07.
 
@@ -271,8 +269,6 @@ Since V3.4 2016.05.16. `CERT` details of `VERIFIED`,`VERIFYERROR` available sinc
 
 In a [debugger](../learn/basics/debug.md) session, `.z.ex` is set to the failed primitive.
 
-Since V3.5 2017.03.15.
-
 [`.z.ey`](#zey-argument-to-failed-primitive) (argument to failed primitive)
 
 ## `.z.exit` (action on exit)
@@ -281,39 +277,31 @@ Since V3.5 2017.03.15.
 .z.exit:f
 ```
 
-Where `f` is a unary function, `f` is called with the exit parameter as the argument just before exiting the kdb+ session.
+Where `f` is a unary function, `f` is called with the exit parameter as its argument just before the kdb+ session exits.
 
-The exit parameter is the argument to the [`exit`](exit.md) function, or 0 if manual exit with [`\\` quit](../basics/syscmds.md#quit)
+The exit parameter is the argument to the [`exit`](exit.md) function, or 0 for a manual exit with [`\\` quit](../basics/syscmds.md#quit).
 
 !!! important "The handler cannot cancel the exit."
 
 `.z.exit` can be unset with `\x .z.exit`, which restores the default behavior.
 
-The default behavior is equivalent to setting `.z.exit` to `{}`, i.e. do nothing.
+The default behavior is equivalent to setting `.z.exit` to `{}`, which does nothing.
 
 ```q
 q).z.exit
 '.z.exit
-q).z.exit:{0N!x}
+q).z.exit:{-1"exiting with ",string x}
 q)\\
-0
-os>..
+exiting with 0
+```
 
-q).z.exit:{0N!x}
+```q
+q).z.exit:{-1"exiting with ",string x}
 q)exit 42
-42
-os>..
-
-q).z.exit:{0N!x}
-q)exit 0
-0
+exiting with 42
 ```
 
-```bash
-os>..
-```
-
-If the exit behavior has an error (disk full for example if exit tries to save the current state), the session is suspended and exits after completion or manual exit from the suspension.
+If `.z.exit` signals an error (for example, the disk is full when it tries to save the current state), the session is suspended and exits after completion or a manual exit from the suspension.
 
 ```q
 q).z.exit:{`thiswontwork+x}
@@ -330,10 +318,6 @@ q))'`up
 'up
 ```
 
-```bash
-os>..
-```
-
 [`.z.pc`](#zpc-close) (port close)
 <br>
 
@@ -344,7 +328,7 @@ os>..
 
 ## `.z.ey` (argument to failed primitive)
 
-In a [debugger](../learn/basics/debug.md) session, `.z.ey` is set to the argument to failed primitive.
+In a [debugger](../learn/basics/debug.md) session, `.z.ey` is set to the argument of the failed primitive.
 
 Since V3.5 2017.03.15.
 
@@ -377,35 +361,34 @@ q).z.H~key .z.W
 
 ## `.z.h` (host)
 
-The host name as a symbol
+The host name as a symbol.
 
 ```q
 q).z.h
 `demo.kx.com
 ```
 
-If you require a fully qualified domain name, and the command returns a hostname only (with no domain name), this should be resolved by your system administrators.
+If you need a fully qualified domain name and `.z.h` returns only the host name (with no domain name), ask your system administrator to configure the host.
 
 **Linux**
 
-On Linux this should return the same value as the shell command `hostname`.
-Linux stores the current hostname in `/proc/sys/kernel/hostname`. The operating system reads the hostname from `/etc/hostname`.
+On Linux, `.z.h` returns the same value as the shell command `hostname`.
+Linux stores the current host name in `/proc/sys/kernel/hostname`. The operating system reads the host name from `/etc/hostname`.
 
 **macOS**
 
-On macOS this should return the same value as `sysctl kern.hostname` or `scutil --get HostName`.
+On macOS, `.z.h` returns the same value as `sysctl kern.hostname` or `scutil --get HostName`.
 
 **Microsoft Windows**
 
-On Windows this should return the same value as `hostname` via cmd.exe or Powershell,
-which typically gets the hostname from the registry entry `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\ComputerName\ActiveComputerName`.
-The `req query` command can be used to retrieve the current value.
+On Windows, `.z.h` returns the same value as `hostname` in `cmd.exe` or PowerShell, which typically gets the host name from the registry entry `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\ComputerName\ActiveComputerName`.
+The `reg query` command retrieves the current value.
 
-```
+```bat
 reg query HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\ComputerName\ActiveComputerName
 ```
 
-The value can also be viewed and altered via the Control Panel.
+You can also view and change the value in the Control Panel.
 
 [`.z.a`](#za-ip-address) (IP address), [`.Q.addr`](dotq.md#addr-iphost-as-int) (IP/host as int)
 
@@ -420,29 +403,28 @@ q).z.i
 
 ## `.z.K` (version)
 
-The major version number, as a float, of the version of kdb+ being used.
+The major version number, as a float, of the kdb+ version in use.
 (A test version of 2.4t is reported as 2.4)
 
 ```q
 q).z.K
-2.4
+4.1
 q).z.k
-2006.10.30
+2026.10.23
 ```
 
 [`.z.k`](#zk-release-date) (release date)
 
 ## `.z.k` (release date)
 
-Date on which the version of kdb+ being used was released.
+Release date of the kdb+ version in use.
 
 ```q
 q).z.k
-2006.10.30
-q)
+2026.10.23
 ```
 
-This value is checked against `.Q.k` as part of the startup to make sure that the executable and the version of q.k being used are compatible.
+At startup, kdb+ checks this value against `.Q.k` to make sure that the executable and the version of `q.k` in use are compatible.
 
 [`.z.K`](#zk-version) (version)
 
@@ -459,7 +441,7 @@ updateDate     | "2021.05.27"
                | ,"1"
                | ,"1"
                | ,"0"
-bannerText     | "stephen@kx.com #59875"
+bannerText     | "name@example.com #59875"
                | ,"0"
 ```
 
@@ -515,8 +497,7 @@ a
 
 ## `.z.N` (local timespan)
 
-System local time as timespan in nanoseconds.
-<!-- (V2.6 upwards.) -->
+System local time as a timespan in nanoseconds.
 
 ```q
 q).z.N
@@ -527,8 +508,7 @@ q).z.N
 
 ## `.z.n` (UTC timespan)
 
-System UTC time as timespan in nanoseconds.
-<!-- (V2.6 upwards.) -->
+System UTC time as a timespan in nanoseconds.
 
 ```q
 q).z.n
@@ -539,15 +519,15 @@ q).z.n
 
     Linux clock source returns a nanosecond precision timespan
 
-[`.z.n`](#zn-local-timespan) (local timespan), [`.z.P`](#zp-local-timestamp) (local timestamp), [`.z.p`](#zp-utc-timestamp) (UTC timestamp), [`.z.Z`](#zz-local-datetime) (local datetime), [`.z.z`](#zz-utc-datetime) (UTC datetime)
+[`.z.N`](#zn-local-timespan) (local timespan), [`.z.P`](#zp-local-timestamp) (local timestamp), [`.z.p`](#zp-utc-timestamp) (UTC timestamp), [`.z.Z`](#zz-local-datetime) (local datetime), [`.z.z`](#zz-utc-datetime) (UTC datetime)
 
 ## `.z.o` (OS version)
 
-kdb+ operating system version as a symbol.
+Operating system version of the kdb+ executable, as a symbol.
 
 ```q
 q).z.o
-`w32
+`m64
 ```
 
 Values for V3.5+ are shown below in bold type.
@@ -566,8 +546,7 @@ You might run both 32-bit and 64-bit versions of kdb+ on the same machine to sup
 
 ## `.z.P` (local timestamp)
 
-System localtime timestamp in nanoseconds.
-<!-- (Since V2.6.) -->
+System local-time timestamp in nanoseconds.
 
 ```q
 q).z.P
@@ -597,11 +576,11 @@ q).z.p
 .z.pc:f
 ```
 
-Where `f` is a unary function, `.z.pc` is called _after_ a connection has been closed.
+Where `f` is a unary function, `.z.pc` is called _after_ a connection has closed.
 
-As the connection has been closed by the time `f` is called there are strictly no remote values that can be put into [`.z.a`](#za-ip-address), [`.z.u`](#zu-user-id) or [`.z.w`](#zw-handle) – so the local values are returned.
+The connection is closed by the time `f` is called, so there are no remote values for [`.z.a`](#za-ip-address), [`.z.u`](#zu-user-id) or [`.z.w`](#zw-handle). They return the local values.
 
-To allow you to clean up things like tables of users keyed by handle, the handle that _was_ being used is passed as a parameter to `.z.pc`
+To let you clean up things like tables of users keyed by handle, kdb+ passes the handle that _was_ in use to `.z.pc` as its argument.
 
 ```q
 q).z.pc
@@ -634,20 +613,20 @@ Where q has been [started with secondary processes for use in parallel processin
 * an int vector of handles to secondary processes
 * a function that returns a list of handles to those secondary processes
 
-For evaluating the function passed to `peach` or `':`, kdb+ gets the handles to the secondary processes by calling [`.z.pd[]`](#zpd-peach-handles).
+To evaluate the function passed to `peach` or `':`, kdb+ gets the handles to the secondary processes by calling [`.z.pd[]`](#zpd-peach-handles).
 
 !!! danger "The processes with these handles must not be used for other messaging."
 
-    Each Parallel will close them if it receives anything other than a response message.
+    `peach` closes them if it receives anything other than a response message.
 
 ```q
 q)/ Open connections to 4 processes on the localhost
 q).z.pd:`u#hopen each 20000+til 4
 ```
 
-The int vector (returned by) `x` _must_ have the [unique attribute](set-attribute.md) set.
+The int vector that `x` returns _must_ have the [unique attribute](set-attribute.md#unique) set.
 
-A more comprehensive setup might be
+A more comprehensive setup is
 
 ```q
 q).z.pd:{n:abs system"s";$[n=count handles;handles;[hclose each handles;:handles::`u#hopen each 20000+til n]]}
@@ -659,12 +638,12 @@ Note that (since V3.1) the worker processes are not started automatically by kdb
 
 !!! warning "Disabled in V4.1t"
 
-    Using handles within peach is not supported e.g.
+    Using handles within `peach` signals a `nosocket` error.
 
         q)H:hopen each 4#4000;{x""}peach H
-        3 4 5 6i
+        'nosocket
 
-    One-shot IPC requests can be used within `peach` instead.
+    Use one-shot IPC requests within `peach` instead.
 
 [Load balancing](../kb/load-balancing.md)
 
@@ -688,16 +667,16 @@ The default behavior is equivalent to setting `.z.pg` to [`value`](value.md) and
 .z.ph:f
 ```
 
-Where `f` is a unary function, it is evaluated when a synchronous HTTP request is received by the kdb+ session.
+Where `f` is a unary function, it is evaluated when the kdb+ session receives a synchronous HTTP request.
 
 `.z.ph` is passed a single argument, a 2-item list `(requestText;requestHeaderAsDictionary)`:
 
-* `requestText` is parsed in `.z.ph` – detecting special cases like requests for CSV, XLS output – and the result is returned to the calling task.
-* `requestHeaderAsDictionary` contains a dictionary of [HTTP header](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields) names and values as sent by the client. This can be used to return content optimized for particular browsers.
+* `requestText` is parsed in `.z.ph`, which detects special cases such as requests for CSV or XLS output, and the result is returned to the calling task.
+* `requestHeaderAsDictionary` contains a dictionary of [HTTP header](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields) names and values as sent by the client. You can use it to return content optimized for particular browsers.
 
-The function returns a string representation of an HTTP response message e.g. [HTTP/1.1 response message format](https://en.wikipedia.org/wiki/HTTP#HTTP/1.1_response_messages).
+The function returns a string representation of an HTTP response message, for example in [HTTP/1.1 response message format](https://en.wikipedia.org/wiki/HTTP#HTTP/1.1_response_messages).
 
-Since V3.6 and V3.5 2019.11.13, the default implementation calls [`.h.val`](doth.md#hval-value) instead of [`value`](value.md), allowing users to interpose their own valuation code. It is called with `requestText` as the argument.
+Since V3.6 and V3.5 2019.11.13, the default implementation calls [`.h.val`](doth.md#hval-value) with `requestText` as the argument, instead of [`value`](value.md), so that you can interpose your own valuation code.
 
 [`.z.pp`](#zpp-http-post) (HTTP post), [`.z.pm`](#zpm-http-methods) (HTTP methods), [`.z.ac`](#zac-http-auth) (HTTP auth)
 <br>
@@ -719,7 +698,7 @@ _Q for Mortals_
 
 Where `f` is a unary function, it is evaluated as the default handler for input.
 
-As this is called on every line of input it can be used to log all console input, or even to modify the output. For example, if you prefer the more compact [V2.3 way of formatting tables](../releases/ChangesIn2.4.md#zpi), you can reset the output handler.
+`.z.pi` is called on every line of input, so you can use it to log all console input, or even to modify the output. For example, if you prefer the more compact [V2.3 way of formatting tables](../releases/ChangesIn2.4.md#zpi), you can reset the output handler.
 
 ```q
 q)aa:([]a:1 2 3;b:11 22 33)
@@ -735,7 +714,7 @@ q)aa
 q)
 ```
 
-To return to the default display, just delete your custom handler
+To return to the default display, delete your custom handler.
 
 ```q
 q)\x .z.pi
@@ -747,20 +726,20 @@ q)\x .z.pi
 .z.pm:f
 ```
 
-Where f is a unary function, .z.pm is evaluated when the following HTTP request methods are received in the kdb+ session.
+Where `f` is a unary function, `.z.pm` is evaluated when the kdb+ session receives one of the following HTTP request methods.
 
 * OPTIONS
 * PATCH (since V4.1t 2021.03.30)
 * PUT (since V4.1t 2021.03.30)
 * DELETE (since V4.1t 2021.03.30)
 
-Each method is passed to `f` as a 3-item list e.g.
+kdb+ passes each method to `f` as a 3-item list, for example
 
 ```q
 (`OPTIONS;requestText;requestHeaderDict)
 ```
 
-For the POST method use [.z.pp](#zpp-http-post), and for GET use [.z.ph](#zph-http-get).
+For the POST method use [`.z.pp`](#zpp-http-post), and for GET use [`.z.ph`](#zph-http-get).
 
 [`.z.ph`](#zph-http-get) (HTTP get), [`.z.pp`](#zpp-http-post) (HTTP post), [`.z.ac`](#zac-http-auth) (HTTP auth)
 <br>
@@ -772,9 +751,9 @@ For the POST method use [.z.pp](#zpp-http-post), and for GET use [.z.ph](#zph-ht
 .z.po:f
 ```
 
-Where `f` is a unary function, `.z.po` is evaluated when a connection to a kdb+ session has been initialized, i.e. after it’s been validated against any [`-u`](../basics/cmdline.md#-u-usr-pwd-local)/[`-U`](../basics/cmdline.md#-u-usr-pwd) file and `.z.pw` checks.
+Where `f` is a unary function, `.z.po` is evaluated when a connection to a kdb+ session has been initialized, that is, after it has been validated against any [`-u`](../basics/cmdline.md#-u-usr-pwd-local) or [`-U`](../basics/cmdline.md#-u-usr-pwd) file and `.z.pw` checks.
 
-Its argument is the handle and is typically used to build a dictionary of handles to session information like the value of `.z.a`, `.z.u`
+Its argument is the handle. It is typically used to build a dictionary of handles to session information, such as the values of `.z.a` and `.z.u`.
 
 [`.z.pc`](#zpc-close) (port close),
 [`.z.pw`](#zpw-validate-user) (validate user)
@@ -789,9 +768,9 @@ _Q for Mortals_
 .z.pp:f
 ```
 
-Where `f` is a unary function, `.z.pp` is evaluated when an HTTP POST request is received in the kdb+ session.
+Where `f` is a unary function, `.z.pp` is evaluated when the kdb+ session receives an HTTP POST request.
 
-There is no default implementation, but an example would be that it calls [`value`](value.md) on the first item of its argument and returns the result to the calling task.
+There is no default implementation. For example, you could call [`value`](value.md) on the first item of its argument and return the result to the calling task.
 
 See [`.z.ph`](#zph-http-get) for details of the argument and return value.
 
@@ -817,7 +796,7 @@ _Q for Mortals_
 
 Remote connections using the ‘qcon’ text protocol are routed to `.z.pq`, which defaults to calling `.z.pi`. (Since V3.5+3.6 2019.01.31.)
 
-This allows a user to handle remote qcon connections (via `.z.pq`) without defining special handling for console processing (via `.z.pi`).
+This lets you handle remote qcon connections (through `.z.pq`) without defining special handling for console processing (through `.z.pi`).
 
 [Firewalling](../kb/firewalling.md) for locking down message handlers
 
@@ -827,13 +806,13 @@ This allows a user to handle remote qcon connections (via `.z.pq`) without defin
 .z.ps:f
 ```
 
-Where `f` is a unary function, `.z.ps` is evaluated with the object that is passed to this kdb+ session via an asynchronous request. The return value is discarded.
+Where `f` is a unary function, `.z.ps` is evaluated with the object that an asynchronous request passes to this kdb+ session. The return value is discarded.
 
 `.z.ps` can be unset with `\x .z.ps`, which restores the default behavior.
 
 The default behavior is equivalent to setting `.z.ps` to [`value`](value.md).
 
-Note that `.z.ps` is used in preference to `.z.pg` when messages are sent to the local process using handle 0.
+`.z.ps` is used in preference to `.z.pg` when messages are sent to the local process using handle 0.
 
 ```q
 q).z.ps:{[x]0N!(`zps;x);value x}
@@ -855,11 +834,11 @@ Where `f` is a binary function, `.z.pw` is evaluated _after_ the [`-u`](../basic
 
 The arguments are the user ID (as a symbol) and password (as a string) to be verified; the result is a boolean atom.
 
-As `.z.pw` is simply a function it can be used to implement rules such as “ordinary users can sign on only between 0800 and 1800 on weekdays” or can go out to external resources like an LDAP directory.
+As `.z.pw` is a function, you can use it to implement rules such as “ordinary users can sign on only between 0800 and 1800 on weekdays”, or to call external resources like an LDAP directory.
 
-If `.z.pw` returns `0b` the task attempting to establish the connection will get an `'access` error.
+If `.z.pw` returns `0b`, the task that is establishing the connection gets an `'access` error.
 
-The default definition is `{[user;pswd]1b}`
+The default definition is `{[user;pswd]1b}`.
 
 [`.z.po`](#zpo-open) (port open)
 <br>
@@ -893,7 +872,7 @@ q){.z.s}[]
 {.z.s}
 ```
 
-Can be used to generate recursive function calls.
+Use it to make recursive function calls.
 
 ```q
 q)fact:{$[x<=0;1;x*.z.s x-1]}
@@ -901,15 +880,13 @@ q)fact[5]
 120
 ```
 
-Note this is purely an example; there are other ways to achieve the same result.
-
 ## `.z.ts` (timer)
 
 ```syntax
 .z.ts:f
 ```
 
-Where `f` is a unary function, `.z.ts` is evaluated on intervals of the timer variable set by system command `\t`. The timestamp is returned as Greenwich Mean Time (GMT).
+Where `f` is a unary function, `.z.ts` is evaluated at the interval set by the system command `\t`. Its argument is the scheduled timestamp, in UTC.
 
 ```q
 q)/ Set the timer to 1000 milliseconds
@@ -924,13 +901,13 @@ q)2010.12.16D17:12:12.849442000
 2010.12.16D17:12:16.849442000
 ```
 
-When kdb+ has completed executing a script passed as a command-line argument, and if there are no open sockets nor a console, kdb+ will exit. The timer alone is not enough to stop the process exiting – it must have an event source which is a file descriptor (socket, console, or some plugin registering a file descriptor and callback via the C API `sd1` function).
+When kdb+ has finished executing a script passed as a command-line argument, and there are no open sockets and no console, kdb+ exits. The timer alone does not keep the process running. It needs an event source that is a file descriptor: a socket, the console, or a plugin that registers a file descriptor and callback through the C API function `sd1`.
 
 [`\t`](../basics/syscmds.md#t-timer)
 
 ## `.z.u` (user ID)
 
-User ID, as a symbol, associated with the current handle.
+User ID, as a symbol, of the current handle.
 
 ```q
 q).z.u
@@ -939,9 +916,9 @@ q).z.u
 
 For
 
-* handle 0 (console) returns the userid under which the process is running.
+* handle 0 (console) returns the user ID under which the process is running.
 * handles > 0 returns either:
-  * on the server end of a connection, the userid as passed to `hopen` by the client
+  * on the server end of a connection, the user ID that the client passed to `hopen`
   * on the client end of a connection, the null symbol `` ` ``
 
 ```q
@@ -962,13 +939,13 @@ q)h({.z.w".z.u"};::)    / client side returns null symbol
 .z.vs:f
 ```
 
-Where `f` is a binary function, `.z.vs` is evaluated _after_ a value is set globally in the default namespace (e.g. `a`, `a.b`).
+Where `f` is a binary function, `.z.vs` is evaluated _after_ a value is set globally in the default namespace (for example, `a` or `a.b`).
 
 For function `f[x;y]`, `x` is the symbol of the modified variable and `y` is the index.
 
 !!! detail "Applies only to globals in the default namespace"
 
-    This is not triggered for function-local variables, nor globals that are not in the default namespace, e.g. those prefixed with a dot such as `.a.b`.
+    It is not triggered for function-local variables, nor for globals outside the default namespace, such as those prefixed with a dot (`.a.b`).
 
     This is the same restriction that applies to [logging](../kb/logging.md).
 
@@ -984,22 +961,10 @@ q)m[1;1]:0
 
 ## `.z.W` (handles)
 
-Dictionary of IPC handles with the number of bytes waiting in their output queues.
-[`.z.H`](#zh-active-sockets) is a lower cost method if the size of the output queue is not required.
+Dictionary of IPC handles with the number of bytes waiting in their output queues, of type `I!J`.
+[`.z.H`](#zh-active-sockets) is a lower-cost method if you don't need the size of the output queue.
 
-The following demonstrates a client connection which has created [async requests](../learn/io_and_communication/async.md), causing pending data in its connection output queue.
-
-```q
-q)h:hopen ...
-q)h
-3
-q)neg[h]({};til 1000000); neg[h]({};til 10); .z.W
-3| 8000030 110
-q)neg[h]({};til 1000000); neg[h]({};til 10); sum each .z.W 
-3| 8000140
-```
-
-Since 4.1 2023.09.15, this returns `handles!bytes` as `I!J`, instead of the former `handles!list` of individual msg sizes. Use `sum each .z.W` if writing code targeting 4.0 and 4.1
+The following demonstrates a client connection that has sent [async requests](../learn/io_and_communication/async.md), leaving pending data in its connection output queue.
 
 ```q
 q)h:hopen ...
@@ -1007,11 +972,11 @@ q)h
 6i
 q)neg[h]({};til 1000000); neg[h]({};til 10); .z.W
 6| 8000140
-q)neg[h]({};til 1000000); neg[h]({};til 10); sum each .z.W
-6| 8000140
 ```
 
-Querying known handles can also be performed using [`-38!`](../basics/internal.md#-38x-socket-table), which can be more performant than using `.z.W` to return the entire dataset of handles.
+Since 4.1 2023.09.15, this returns `handles!bytes` as `I!J`, instead of the former `handles!list` of individual msg sizes. Use `sum each .z.W` if writing code targeting 4.0 and 4.1
+
+To query known handles you can also use [`-38!`](../basics/internal.md#-38x-socket-table), which can be faster than using `.z.W` to return all the handles.
 
 ```q
 q)h:hopen 5000
@@ -1025,19 +990,19 @@ q)neg[h]"11+1111111";(-38!h)`m
 
 ## `.z.w` (handle)
 
-The current connection handle. When called within the current session console, it will return `0i`. 
+The current connection handle. From the console of the current session, it returns `0i`.
 
 ```q
 q).z.w
 0i
 ```
 
-When called from code executing a client callback function due to a client request, for example [`.z.pg`](#zpg-get), it returns the handle of the client connection.
-This can be used for performing tasks such as sending a [sync/async request](../learn/io_and_communication/overview.md#send-requests) to the client or recording the handle upon which a request should be later fulfilled.
+Called from a client callback function such as [`.z.pg`](#zpg-get), it returns the handle of the client connection.
+Use it to send a [sync or async request](../learn/io_and_communication/overview.md#send-requests) to the client, or to record the handle on which to fulfill a request later.
 
 [`.z.H`](#zh-active-sockets) (active sockets), [`.z.W`](#zw-handles) (handles), [`-38!`](../basics/internal.md#-38x-socket-table) (socket table)
 
-## `.z.wc` (websocket close)
+## `.z.wc` (WebSocket close)
 
 ```syntax
 .z.wc:f
@@ -1046,20 +1011,20 @@ This can be used for performing tasks such as sending a [sync/async request](../
 Where
 
 * `f` is a unary function
-* `h` is the handle to a websocket connection to a kdb+ session
+* `h` is the handle to a WebSocket connection to a kdb+ session
 
-`f[h]` is evaluated _after_ a websocket connection has been closed.
+`f[h]` is evaluated _after_ a WebSocket connection has closed.
 (Since V3.3t 2014.11.26.)
 
-As the connection has been closed by the time `.z.wc` is called, there are strictly no remote values that can be put into `.z.a`, `.z.u` or `.z.w` so the local values are returned.
+The connection is closed by the time `.z.wc` is called, so there are no remote values for `.z.a`, `.z.u` or `.z.w`. They return the local values.
 
-This allows you to clean up things like tables of users keyed by handle.
+Use it to clean up things like tables of users keyed by handle.
 
-[`.z.wo`](#zwo-websocket-open) (websocket open),
-[`.z.ws`](#zws-websockets) (websockets),
+[`.z.wo`](#zwo-websocket-open) (WebSocket open),
+[`.z.ws`](#zws-websockets) (WebSockets),
 [`.z.ac`](#zac-http-auth) (HTTP auth)
 
-## `.z.wo` (websocket open)
+## `.z.wo` (WebSocket open)
 
 ```syntax
 .z.wo:f
@@ -1068,29 +1033,29 @@ This allows you to clean up things like tables of users keyed by handle.
 Where
 
 * `f` is a unary function
-* `h` is the handle to a websocket connection to a kdb+ session
+* `h` is the handle to a WebSocket connection to a kdb+ session
 
-`f[h]` is evaluated when the connection has been initialized, i.e. _after_ it has been validated against any `-u`/`-U` file and `.z.pw` checks.
+`f[h]` is evaluated when the connection has been initialized, that is, _after_ it has been validated against any `-u` or `-U` file and `.z.pw` checks.
 (Since V3.3t 2014.11.26)
 
-The handle argument is typically used by `f` to build a dictionary of handles to session information such as the value of `.z.a`, `.z.u`.
+`f` typically uses the handle argument to build a dictionary of handles to session information, such as the values of `.z.a` and `.z.u`.
 
-[`.z.wc`](#zwc-websocket-close) (websocket close),
-[`.z.ws`](#zws-websockets) (websockets),
+[`.z.wc`](#zwc-websocket-close) (WebSocket close),
+[`.z.ws`](#zws-websockets) (WebSockets),
 [`.z.ac`](#zac-http-auth) (HTTP auth)
 
-## `.z.ws` (websockets)
+## `.z.ws` (WebSockets)
 
 ```syntax
-z.ws:f
+.z.ws:f
 ```
 
-Where `f` is a unary function, it is evaluated on a message arriving at a websocket. If the incoming message is a text message the argument is a string; if a binary message, a byte vector.
+Where `f` is a unary function, it is evaluated on a message arriving at a WebSocket. If the incoming message is a text message the argument is a string; if it is a binary message, a byte vector.
 
-Sending a websocket message is limited to async messages only (sync is `'nyi`). A string will be sent as a text message; a byte vector as a binary message.
+You can send WebSocket messages only asynchronously (sync is `'nyi`). A string is sent as a text message; a byte vector as a binary message.
 
-[`.z.wo`](#zwo-websocket-open) (websocket open),
-[`.z.wc`](#zwc-websocket-close) (websocket close),
+[`.z.wo`](#zwo-websocket-open) (WebSocket open),
+[`.z.wc`](#zwc-websocket-close) (WebSocket close),
 [`.z.ac`](#zac-http-auth) (HTTP auth)
 <br>
 
@@ -1102,7 +1067,7 @@ Sending a websocket message is limited to async messages only (sync is `'nyi`). 
 .z.X
 ```
 
-Returns a list of strings of the raw, unfiltered command line with which kdb+ was invoked, including the name under which q was invoked, as well as single-letter arguments.
+Returns a list of strings of the raw, unfiltered command line with which kdb+ was invoked, including the name under which q was invoked and single-letter arguments.
 (Since V3.3 2015.02.12)
 
 ```bash
@@ -1123,7 +1088,7 @@ q).z.X
 
 ## `.z.x` (argv)
 
-Command-line arguments as a list of strings
+Command-line arguments as a list of strings.
 
 ```q
 $ q test.q -P 0 -abc 123
@@ -1132,9 +1097,9 @@ q).z.x
 "123"
 ```
 
-!!! Note "The script name and the single-letter options used by q itself are not included."
+!!! note "The script name and the single-letter options used by q itself are not included."
 
-Command-line options can be converted to a dictionary using the convenient [`.Q.opt`](dotq.md#opt-command-parameters) function.
+Convert command-line options to a dictionary with [`.Q.opt`](dotq.md#opt-command-parameters).
 
 [`.z.X`](#zx-raw-command-line) (raw command line), [`.z.f`](#zf-file) (file), [`.z.q`](#zq-quiet-mode) (quiet mode), [`.Q.opt`](dotq.md#opt-command-parameters) (command parameters), [`.Q.def`](dotq.md#def-command-defaults) (command defaults), [`.Q.x`](dotq.md#x-non-command-parameters) (non-command parameters)
 
@@ -1147,9 +1112,7 @@ q).z.Z
 2006.11.13T21:16:14.601
 ```
 
-The offset from UTC is fetched from the OS: kdb+ does not have its own time-offset database.
-
-Which avoids problems like [this](https://it.slashdot.org/story/07/02/25/2038217/software-bug-halts-f-22-flight).
+kdb+ gets the offset from UTC from the OS. It does not have its own time-offset database.
 
 [`.z.z`](#zz-utc-datetime) (UTC datetime), [`.z.P`](#zp-local-timestamp) (local timestamp), [`.z.p`](#zp-utc-timestamp) (UTC timestamp), [`.z.N`](#zn-local-timespan) (local timespan), [`.z.n`](#zn-utc-timespan) (UTC timespan)
 
@@ -1162,7 +1125,7 @@ q).z.z
 2006.11.13T21:16:14.601
 ```
 
-!!! detail "`z.z` calls `gettimeofday` and so has microsecond precision"
+!!! detail "`.z.z` calls `gettimeofday` and so has microsecond precision"
 
 [`.z.Z`](#zz-local-datetime) (local datetime), [`.z.P`](#zp-local-timestamp) (local timestamp), [`.z.p`](#zp-utc-timestamp) (UTC timestamp), [`.z.N`](#zn-local-timespan) (local timespan), [`.z.n`](#zn-utc-timespan) (UTC timespan)
 
@@ -1176,7 +1139,7 @@ q).z.z
 ```
 
 Integers `lbs`, `alg`, and `lvl` are [compression parameters](../database/file-compression.md) and/or [encryption parameters](../kb/dare.md#configuration).
-They set default values for logical block size, compression/encryption algorithm and compression level that apply when saving to files.
+They set the default logical block size, compression or encryption algorithm, and compression level that apply when saving to files.
 Encryption available since 4.0 2019.12.12.
 
 ```q
@@ -1199,8 +1162,8 @@ logicalBlockSize  | 17i
 zipLevel          | 4i
 ```
 
-`.z.zd` will not apply when saving to a file with an extension (a file containing a '.' in its filename).
-To enable compression on a file with an extension, use [`set`](get.md#compressionencryption) passing the required compression settings.
+`.z.zd` does not apply when saving to a file with an extension (a file with a `.` in its name).
+To compress a file with an extension, use [`set`](get.md#compressionencryption) and pass the compression settings.
 
 ```q
 q).z.zd:17 2 4                            / enable compression
@@ -1217,9 +1180,9 @@ logicalBlockSize  | 17i
 zipLevel          | 4i
 ```
 
-A dictionary can be assigned to `.z.zd`. The keys of the dictionary are either column names or the null symbol `` ` ``.
+You can assign a dictionary to `.z.zd`. Its keys are column names or the null symbol `` ` ``.
 The value of each entry is an integer vector: `lbs`, `alg`, and `lvl`.
-The null symbol is used as a default for columns that do not match the other keys.
+The null symbol key sets the default for columns that do not match the other keys.
 
 ```q
 q)show dict:``a`b!(17 5 3;17 2 6;17 2 6)  / default compression is `zstd` with level 3
@@ -1229,7 +1192,7 @@ b| 17 2 6
 q).z.zd:dict
 ```
 
-Settings can be cleared using the [`\x`](../basics/syscmds.md#x-expunge) system command.
+Clear the settings with the [`\x`](../basics/syscmds.md#x-expunge) system command.
 
 ```q
 q).z.zd:17 2 6        / set zip defaults

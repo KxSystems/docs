@@ -1,20 +1,19 @@
 ---
 title: Data types | Basics | kdb+ and q documentation
-description: Every kdb+ object has a data type. This page tabulates the datatypes.
+description: Every kdb+ object has a datatype. This page tabulates the datatypes.
 author: Stephen Taylor
 keywords: atom, boolean, character, datatype, date, datetime, double, float, integer, kdb+, list, long, q, scalar, short, string, symbol, temporal, time, timespan, timestamp, type, vector
 ---
 # Datatypes
 
-
 <div markdown="1" class="typewriter">
 **Basic datatypes**
-n   c   name      sz  literal            null inf SQL       
+n   c   name      sz  literal            null inf SQL
 \----------------------------------------------------------
 0   *   list
 1   b   boolean   1   0b
 2   g   guid      16                     0Ng
-4   x   byte      1   0x00                        
+4   x   byte      1   0x00
 5   h   short     2   0h                 0Nh  0Wh smallint
 6   i   int       4   0i                 0Ni  0Wi int
 7   j   long      8   0j                 0Nj  0Wj bigint
@@ -24,22 +23,20 @@ n   c   name      sz  literal            null inf SQL
                       0f                 0Nf
 10  c   char      1   " "                " "
 11  s   symbol        \`                  \`        varchar
-12  p   timestamp 8   dateDtimespan      0Np  0Wp 
+12  p   timestamp 8   dateDtimespan      0Np  0Wp
 13  m   month     4   2000.01m           0Nm  0Wm
 14  d   date      4   2000.01.01         0Nd  0Wd date
-15  z   datetime  8   dateTtime          0Nz  0wz timestamp 
-16  n   timespan  8   00:00:00.000000000 0Nn  0Wn 
+15  z   datetime  8   dateTtime          0Nz  0wz timestamp
+16  n   timespan  8   00:00:00.000000000 0Nn  0Wn
 17  u   minute    4   00:00              0Nu  0Wu
 18  v   second    4   00:00:00           0Nv  0Wv
 19  t   time      4   00:00:00.000       0Nt  0Wt time
 
 Columns:
-_n_    short int returned by [`type`](../ref/type.md) and used for [Cast](../ref/cast.md), e.g. `9h$3`
+_n_    short int returned by [`type`](../ref/type.md) and used for [Cast](../ref/cast.md), for example `9h$3`
 _c_    character used lower-case for [Cast](../ref/cast.md) and upper-case for [Tok](../ref/tok.md) and [Load CSV](../ref/file-text.md#load-csv)
 _sz_   size in bytes
 _inf_  infinity (no math on temporal types); `0Wh` is `32767h`
-
-RO: read only; RW: read-write
 
 **Other datatypes**
 20-76   enums
@@ -56,14 +53,13 @@ RO: read only; RW: read-write
 
 Above, `f` is an [applicable value](glossary.md#applicable-value).
 
-Nested types are 77+t (e.g. 78 is boolean. 96 is time.)
+Nested types are 77+t (for example, 78 is boolean and 96 is time). These are [legacy](#nested-types): kdb+ writes `anymap` (77) instead.
 
-The type is a short int: 
+The type is a short int:
 
--    zero for a general list
--    negative for atoms of basic datatypes
--    positive for everything else
-
+- zero for a general list
+- negative for atoms of basic datatypes
+- positive for everything else
 
 :fontawesome-solid-book:
 [Cast](../ref/cast.md),
@@ -84,7 +80,6 @@ The type is a short int:
 
     Before V3.0 it was int (`6h` or `"i"`).
 
-
 ### Strings
 
 There is no string datatype. On this site, _string_ is a synonym for character vector (type `10h`). In q, the nearest equivalent to an atomic string is the symbol.
@@ -100,7 +95,7 @@ q){(x;count x)}"日本"
 6
 ```
 
-Other encodings may give different results.
+Other encodings might give different results. For example, on Windows:
 
 ```q
 q)\chcp
@@ -117,7 +112,6 @@ q)"Zürich"
 :fontawesome-solid-graduation-cap:
 [Unicode](../kb/unicode.md)
 
-
 ### Temporal
 
 The valid date range is `0001.01.01` to `9999.12.31`. (Since V3.6 2017.10.23.)
@@ -130,6 +124,7 @@ q)"D"$"3001.01.01"
 ```
 
 Internally, dates, times and timestamps are represented by integers:
+
 ```q
 q)show noon:`minutes`seconds`nanoseconds!(12:00;12:00:00;12:00:00.000000000)
 minutes    | 12:00
@@ -144,13 +139,14 @@ nanoseconds| 43200000000000
 Date calculations assume the [proleptic Gregorian calendar](https://en.wikipedia.org/wiki/Proleptic_Gregorian_calendar "Wikipedia").
 
 Casting to timestamp from date or datetime outside of the timestamp supported year range results in ±`0Wp`.
-Out-of-range dates and datetimes display as `0000.00.00` and `0000.00.00T00:00:00:.000`.
+Out-of-range dates and datetimes display as `0000.00.00` and `0000.00.00T00:00:00.000`.
+
 ```q
 q)`timestamp$1666.09.02
 -0Wp
 q)0001.01.01-1
 0000.00.00
-q)"z"$0001.01.01-1 
+q)"z"$0001.01.01-1
 0000.00.00T00:00:00.000
 ```
 
@@ -164,10 +160,8 @@ q)0p+ -0W 0Wp+1 -1  / timespan offset of those from 0p
 -106751D23:47:16.854775806 106751D23:47:16.854775806
 
 q)-0W 0Wn+1 -1      / coincide with the min/max for timespan
+-106751D23:47:16.854775806 106751D23:47:16.854775806
 ```
-
-
-
 
 ### Symbols
 
@@ -182,7 +176,7 @@ A back tick without characters after it represents the _empty symbol_: `` ` ``.
 
 !!! tip "Cast string to symbol"
 
-    The empty symbol can be used with [Cast](../ref/cast.md) to cast a string into a symbol, creating symbols whose names could not otherwise be written, such as symbols containing spaces. `` `$x`` is shorthand for `"S"$x`.
+    Use the empty symbol with [Cast](../ref/cast.md) to cast a string to a symbol. This creates symbols whose names you could not otherwise write, such as symbols that contain spaces. `` `$x`` is shorthand for `"S"$x`.
 
     ```q
     q)s:`hello world
@@ -195,19 +189,17 @@ A back tick without characters after it represents the _empty symbol_: `` ` ``.
 :fontawesome-solid-street-view:
 _Q for Mortals_: [§2.4 Basic Data Types – Atoms](/q4m3/2_Basic_Data_Types_Atoms/#24-text-data)
 
+### File symbols
 
-### Filepaths
-
-Filepaths are a special form of symbol.
+A file symbol is a special form of symbol that names a file or directory.
 
 ```q
 q)count read0 `:path/to/myfile.txt  / count lines in myfile.txt
 ```
 
-
 ### Infinities
 
-Note that arithmetic for integer infinities (`0Wh`,`0Wi`,`0Wj`) is undefined, and does not retain the concept when cast.
+Arithmetic for integer infinities (`0Wh`, `0Wi`, `0Wj`) is undefined, and the infinity does not survive a cast.
 
 ```q
 q)0Wi+5
@@ -220,7 +212,7 @@ q)`float$0Wi
 2.147484e+09
 ```
 
-Arithmetic for float infinities (`0we`,`0w`) behaves as expected.
+Arithmetic for float infinities (`0we`, `0w`) behaves as expected.
 
 ```q
 q)0we + 5
@@ -235,8 +227,9 @@ q)0w + 5
 
     Integer arithmetic does no checks for infinities, just treats them as a signed integer.
 
-        q)vs[0b]@/:0N!0W+til 3
+        q)0W+til 3
         0W 0N -0W
+        q)0b vs/:0W+til 3
         0111111111111111111111111111111111111111111111111111111111111111b
         1000000000000000000000000000000000000000000000000000000000000000b
         1000000000000000000000000000000000000000000000000000000000000001b
@@ -246,7 +239,7 @@ q)0w + 5
         q)10+0W+til 3
         -9223372036854775799 0N -9223372036854775797
 
-    This can be **abused** to push infinities on nulls which then become sticky and can be filtered out altogether, e.g.
+    This can be **abused** to push infinities onto nulls, which then become sticky and can be filtered out altogether. For example:
 
         q)1+-1+-1+1+ -0W 0N 0W 1 2 3
         0N 0N 0N 1 2 3
@@ -260,17 +253,16 @@ q)0w + 5
 
     Integer promotion is documented for [Add](../ref/add.md#range-and-domains).
 
-    Integer infinities 
+    Integer infinities
 
-    -   do not promote, other than the signed bit; there is no special treatment over any other int value
-    -   map to int_min+1 and int_max, with `0N` as int_min; so there is no number smaller than `0N`
+    - do not promote, other than the signed bit; there is no special treatment over any other int value
+    - map to int_min+1 and int_max, with `0N` as int_min; so there is no number smaller than `0N`
 
     **Best practice is to view infinities as placeholders only, and not perform arithmetic on them.**
 
-
 ### Guid
 
-The guid type (since V3.0) is a 16-byte type, and can be used for storing arbitrary 16-byte values, typically transaction IDs.
+The guid type (since V3.0) is a 16-byte type that can store arbitrary 16-byte values, typically transaction IDs.
 
 !!! tip "Generation"
 
@@ -283,8 +275,8 @@ The guid type (since V3.0) is a 16-byte type, and can be used for storing arbitr
 
     If necessary, manipulate the bytes to make the uuid a [Version-4 'standard' uuid](https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_4_.28random.29).
 
-    Guids can also be created from strings or byte vectors, using `sv` or `"G"$`, e.g.
-    
+    You can also create guids from strings or byte lists, using `sv` or `"G"$`. For example:
+
     ```q
     q)0x0 sv 16?0xff
     8c680a01-5a49-5aab-5a65-d4bfddb6a661
@@ -301,11 +293,9 @@ q)null 0Ng
 1b
 ```
 
-There is no literal entry for a guid, it has no conversions, and the only scalar primitives are `=`, `<` and `>` (similar to sym). In general, since V3.0, there should be no need for char vectors for IDs. IDs should be int, sym or guid. Guids are faster (much faster for `=`) than the 16-byte char vecs and take 2.5 times less storage (16 per instead of 40 per).
-
+There is no literal for a guid. Its only conversion is parsing from a string with `"G"$`, and the only scalar primitives are `=`, `<` and `>` (similar to sym). Since V3.0, there should be no need to use char vectors for IDs: use int, sym or guid. Guids are faster than 16-byte char vectors (much faster for `=`) and take 2.5 times less storage (16 bytes instead of 40).
 
 ## Other types
-
 
 ### Enumerated types
 
@@ -327,22 +317,26 @@ q)type `city$10?city:`london`paris`rome
 :fontawesome-solid-book-open:
 [Enumerations](enumerations.md)
 
-
 ### Nested types
 
-These types are used for mapped lists of lists of the same type. The numbering is 77 + primitive type (e.g. 77 is [anymap](../releases/ChangesIn3.6.md#anymap), 78 is boolean, 96 is time and 97 is `` `sym$`` enumeration.)
+Types 78-96 are mapped lists of lists of the same type, numbered 77 + primitive type (for example, 78 is boolean and 96 is time); 97 is a nested `` `sym$`` enumeration. Type 77 is [anymap](../releases/ChangesIn3.6.md#anymap).
+
+!!! warning "Types 78-96 and 97 are legacy and are no longer generated."
+
+    [`anymap`](../releases/ChangesIn3.6.md#anymap) (`77h`) superseded them in V3.6, lifting the restriction that all elements be of the same type. kdb+ now writes `anymap` for every mapped list, so the numbering above only matters when reading data written by an earlier version.
+
+Whatever the element type, writing a nested list and reading it back gives an `anymap`:
 
 ```q
 q)`:t1.dat set 2 3#til 6
 `:t1.dat
 q)a:get `:t1.dat
-q)type a            /integer nested type
-83h
+q)type a            / anymap, not the legacy 83h integer nested type
+77h
 q)a
 0 1 2
 3 4 5
 ```
-
 
 ### Dictionary and table
 
@@ -355,16 +349,11 @@ q)type flip d                      / table
 98h
 ```
 
-
 ### Functions, iterators, derived functions
 
-Functions, lambdas, operators, iterators, projections, compositions and derived functions have types in the range [100–112].
+Functions, lambdas, operators, iterators, projections, compositions and derived functions have types in the range 100–112.
 
 ```q
 q)type each({x+y};neg;-;\;+[;1];<>;,';+/;+\;prev;+/:;+\:;`f 2:`f,1)
 100 101 102 103 104 105 106 107 108 109 110 111 112h
 ```
-
-
-
-

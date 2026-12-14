@@ -5,16 +5,11 @@ author: Stephen Taylor
 ---
 # Namespaces
 
+Namespaces are containers within the kdb+ workspace. Names defined in a namespace are unique only within the namespace.
 
+Namespaces are a convenient way to divide an application, and to build and share library code.
 
-
-
-Namespaces are containers within the kdb+ workspace.
-Names defined in a namespace are unique only within the namespace.
-
-Namespaces are a convenient way to divide an application between modules; also to construct and share library code.
-
-Namespaces are identified by a leading dot in their names.
+A leading dot identifies a namespace in a name.
 
 
 ## System namespaces
@@ -30,8 +25,7 @@ namespace       | contents
 [`.q`](../ref/dotq.md) | Definitions of q keywords
 [`.z`](../ref/dotz.md) | System variables and functions, and hooks for callbacks
 
-The linked pages document some of the objects in these namespaces. 
-(Undocumented objects are part of the namespace infrastructure and should not be used in kdb+ applications.) 
+The linked pages document some of the objects in these namespaces. Undocumented objects are part of the namespace infrastructure; don't use them in kdb+ applications.
 
 !!! warning "These and all single-character namespaces are reserved for use by KX."
 
@@ -40,17 +34,16 @@ The linked pages document some of the objects in these namespaces.
 
 Apart from the leading dot, namespace names follow the same rules as names for q objects.
 
-Outside its containing namespace, an object is known by the full name of its containing namespace followed by a dot and its own name. 
+Outside its containing namespace, you refer to an object by the full name of its containing namespace, then a dot, then its own name.
 
 Namespaces can contain other namespaces.
 
-Thus `.fee.fi.fo`  is the name of object `fo` within namespace `fi` within namespace `fee`. 
+For example, `.fee.fi.fo` is the name of object `fo` within namespace `fi` within namespace `fee`.
 
 
 ## Dictionaries
 
-Namespaces are implemented as dictionaries. 
-To list the objects contained in namespace `.foo`:
+Namespaces are implemented as dictionaries. To list the objects in namespace `.foo`:
 
 ```q
 key `.foo

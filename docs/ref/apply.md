@@ -12,11 +12,9 @@ keywords: apply, apply at, index, index at, kdb+, q, trap, trap at
 
 # `.` Apply, Index, Trap<br>`@` Apply At, Index At, Trap At
 
--   _Apply a function to a list of arguments_
--   _Get items at depth in a list_
--   _Trap errors_
-
-
+- _Apply a function to a list of arguments_
+- _Get items at depth in a list_
+- _Trap errors_
 
 <div style="clear: both"></div>
 
@@ -29,12 +27,11 @@ rank | syntax               | function semantics                  | list semanti
 
 Where
 
--   `e` is an expression, typically a function
--   `f` is a unary function and `fx` in its domain
--   `g` is a function of rank $n$ and `gx` an atom or list of count $n$ with items in the domains of `g`
--   `v` is a value of rank $n$ (or a handle to one) and `vx` a list of count $n$ with items in the domains of `v`
--   `u` is a unary value (or a handle to one) and `ux` in its domain
-
+- `e` is an expression, typically a function
+- `f` is a unary function and `fx` in its domain
+- `g` is a function of rank $n$ and `gx` an atom or list of count $n$ with items in the domains of `g`
+- `v` is a value of rank $n$ (or a symbol that names one) and `vx` a list of count $n$ with items in the domains of `v`
+- `u` is a unary value (or a symbol that names one) and `ux` in its domain
 
 ## Amend, Amend At
 
@@ -45,16 +42,14 @@ For the ternary and quaternary forms
 .[d; i; v; vy]  @[d; i; v; vy]
 ```
 
-where 
+where
 
--   `d` is a list or dictionary, or a handle to a list, dictionary or data file
--   `i` indexes `d` as `d . i` or `d @ i` (must be a list for Amend)
--   `u` is a unary with `d` in its domain
--   `v` is a binary with `d` and `vy` in its left and right domains
+- `d` is a list or dictionary, or a symbol that names a list, dictionary or data file
+- `i` indexes `d` as `d . i` or `d @ i` (must be a list for Amend)
+- `u` is a unary with `d` in its domain
+- `v` is a binary with `d` and `vy` in its left and right domains
 
 see [Amend and Amend At](amend.md).
-
-
 
 ## Apply, Index
 
@@ -90,8 +85,8 @@ v[vx[0];vx[1]]
 
 !!! warning "Variadic operators"
 
-    Most binary operators such as Add have [deprecated unary forms](../basics/exposed-infrastructure.md#unary-forms) 
-    and are thus actually [variadic](../basics/glossary.md#variadic). 
+    Most binary operators such as Add have [deprecated unary forms](../basics/exposed-infrastructure.md#unary-forms)
+    and are thus [variadic](../basics/glossary.md#variadic).
 
     Where `v` is such a variadic operator, parenthesize it to provide it as the left argument of Apply.
 
@@ -108,14 +103,12 @@ If `v` has rank 1, then `vx` has one item and `v` is applied to the argument `vx
 v[vx[0]]
 ```
 
-
 _Q for Mortals_
 [§6.5.3 Indexing at Depth](/q4m3/6_Functions/#653-indexing-at-depth)
 
-
 ## Nullaries
 
-Nullaries (functions of rank 0) are handled differently. The pattern above suggests that the empty list `()` would be the argument list to nullary `v`, but Apply for nullary `v` is denoted by `v . enlist[::]`, i.e. the right argument is the enlisted null.
+Nullaries (functions of rank 0) are handled differently. The pattern above suggests that the empty list `()` would be the argument list to nullary `v`, but Apply for nullary `v` is denoted by `v . enlist[::]`: the right argument is the enlisted null.
 For example:
 
 ```q
@@ -124,7 +117,6 @@ q)b: 10 20
 q){a + b} . enlist[::]
 12 23
 ```
-
 
 ## Index
 
@@ -138,7 +130,7 @@ The list `i` is a list of successive indices into `d`. `i[0]` must be in the dom
 ```q
 q)d
 ((1 2 3;4 5 6 7) ;(8 9;10;11 12) ;(13 14;15 16 17 18;19 20))
-q)d . enlist 1      / select item 1, i.e. d@1
+q)d . enlist 1      / select item 1, the same as d@1
 8 9
 10
 11 12
@@ -148,7 +140,7 @@ q)d . 1 2 0         / select item 0 of item 2 of item 1
 11
 ```
 
-A right argument of `enlist[::]` selects the entire left argument.  
+A right argument of `enlist[::]` selects the entire left argument.
 
 ```q
 q)d . enlist[::]
@@ -156,7 +148,6 @@ q)d . enlist[::]
 (8 9;10;11 12)
 (13 14;15 16 17 18;19 20)
 ```
-
 
 ### Index At
 
@@ -173,10 +164,9 @@ q)d @/ 1 2 0                / selection in terms of @-Over
 11
 ```
 
-
 ### Cross sections
 
-Index is cross-sectional when the items of `i` are lists. That is, items-at-depth in `d` are indexed for paths made up of all combinations of atoms of `i[0]` and atoms of `i[1]` and atoms of `i[2]`, and so on to the last item of `i`.
+Index is cross-sectional when the items of `i` are lists. That is, items at depth in `d` are indexed for paths made up of all combinations of atoms of `i[0]` and atoms of `i[1]` and atoms of `i[2]`, and so on to the last item of `i`.
 
 The simplest case of cross-sectional index occurs when the items of `i` are vectors. For example, `d .(2 0;0 1)` selects items 0 and 1 from both items 2 and 0:
 
@@ -194,15 +184,13 @@ The first item of `i` selects two items of `d`, as in `d@i[0]`. The second item 
 
 When the items of `i` are vectors the result is rectangular to at least depth `count i`, depending on the regularity of `d`, and the `k`th item of its shape vector is `(count i)[k]` for every `k` less than `count i`. That is, the first `count i` items of the shape of the result are `count each i`.
 
-
 More general cross-sectional indexing occurs when the items of `i` are rectangular lists, not just vectors, but the situation is much like the simpler case of vector items.
 
 <!-- In particular, the shape of the result is ,/^:'i. FIXME -->
 
-
 ### Nulls in `i`
 
-Nulls in `i` mean “select all”: if `i[0]` is null, then continue on with `d` and the rest of `i`, i.e. `1_i`; if `i[1]` is null, then for every selection made through `i[0]`, continue on with that selection and the rest of `i`, i.e. `2_i`; and so on. For example, `d .(::;0)` means that the 0th item of every item of `d` is selected.
+Nulls in `i` mean “select all”: if `i[0]` is null, then continue on with `d` and the rest of `i`, that is, `1_i`; if `i[1]` is null, then for every selection made through `i[0]`, continue on with that selection and the rest of `i`, that is, `2_i`; and so on. For example, `d .(::;0)` means that the 0th item of every item of `d` is selected.
 
 ```q
 q)d
@@ -225,7 +213,6 @@ q)d . (0 2;::;1 0)
 
 Note that `d .(::;0)` is the same as `d .(0 1 2;0)`, but in the last example, there is no value that can be substituted for null in `(0 2;;1 0)` to get the same result, because when item 0 of `d` is selected, null acts like `0 1`, but when item 2 of `d` is selected, it acts like `0 1 2`.
 
-
 ### The general case of a non-negative integer list `i`
 
 In the general case, when the items of `i` are non-negative integer atoms or lists, or null, the structure of the result can be thought of as cascading structures of the items of `i`. That is, with nulls aside, the result is structurally like `i[0]`, except that wherever there is an atom in `i[0]`, the result is structurally like `i[1]`, except that wherever there is an atom in `i[1]`, the result is structurally like `i[2]`, and so on.
@@ -244,15 +231,14 @@ That is, `d . i` is `Index[d;first i;1_i]`.
 
 To work through the definition, start with `F` as the first item of `i` and `R` as the remainder. At each step in the recursion:
 
--   if `F` is null then select all of `d` and continue on, with the first item of the remainder `R` as the new `F` and the remainder of `R` as the new remainder;
--   otherwise, if the remainder is the empty vector apply Index At (the right argument `F` is now the last item of `i`), and we are done;
--   otherwise, if `F` is an atom, apply Index At to select that item of `d` and continue on in the same way as when `F` is null;
--   otherwise, apply Index with fixed arguments `d` and `R`, but independently to the items of the list `F`.
-
+- if `F` is null then select all of `d` and continue on, with the first item of the remainder `R` as the new `F` and the remainder of `R` as the new remainder;
+- otherwise, if the remainder is the empty vector apply Index At (the right argument `F` is now the last item of `i`), and we are done;
+- otherwise, if `F` is an atom, apply Index At to select that item of `d` and continue on in the same way as when `F` is null;
+- otherwise, apply Index with fixed arguments `d` and `R`, but independently to the items of the list `F`.
 
 ### Dictionaries and symbolic indexing
 
-If `i` is a symbol atom then `d` must be a dictionary or handle of a directory on the K-tree, and `d . i` selects the value of the entry named in `i`. For example, if:
+If `i` is a symbol atom then `d` must be a dictionary or a directory on the K-tree, and `d . i` selects the value of the entry named in `i`. For example, if:
 
 ```q
 dir:`a`b!(2 3 4;"abcdefg")
@@ -260,7 +246,7 @@ dir:`a`b!(2 3 4;"abcdefg")
 
 then `` `dir . enlist`b`` is `"abcdefg"` and `` `dir . (`b;1 3 5)`` is `"bdf"`.
 
-If `i` is a list whose items are non-negative integer atoms and symbol atoms, then just like the non-negative integer vector case, `d . i` is a single item at depth `count i` in `d`. The difference is that wherever a symbol appears in `i`, say as the kth item, the selection up to the kth item must produce a dictionary or a handle of a directory. Selection by the kth item is the value of an entry in that dictionary or directory, and further selections go on from there. For example:
+If `i` is a list whose items are non-negative integer atoms and symbol atoms, then just like the non-negative integer vector case, `d . i` is a single item at depth `count i` in `d`. The difference is that wherever a symbol appears in `i`, say as the kth item, the selection up to the `k`th item must produce a dictionary or a directory. Selection by the kth item is the value of an entry in that dictionary or directory, and further selections go on from there. For example:
 
 ```q
 q)(1;`a`b!(2 3 4;10 20 30 40)) . (1; `b; 2)
@@ -268,12 +254,11 @@ q)(1;`a`b!(2 3 4;10 20 30 40)) . (1; `b; 2)
 ```
 
 As we have seen above for the general case, every atom in the `k`th item of `i` must be a valid index of all items at depth `k` selected by `d . k # i`. Moreover, symbols can only select from dictionaries and directories, and integers cannot.
-Consequently, if the `k`th item of `i` contains a symbol atom, then all items selected by `d . k # i` must be dictionaries or handles of directories, and therefore all atoms in the `k`th item of `i` must be symbols.
+Consequently, if the `k`th item of `i` contains a symbol atom, then all items selected by `d . k # i` must be dictionaries or directories, and therefore all atoms in the `k`th item of `i` must be symbols.
 
 It follows that each item of `i` must be made up entirely of non-negative integer atoms, or entirely of symbol atoms, and if the `k`th item of `i` is made up of symbols, then all items at depth `k` in `d` selected by the first `k` items of `i` must be dictionaries.
 
-Note that if `d` is either a dictionary or handle to a directory then `d . enlist key d` is a list of values of all the entries.
-
+If `d` is either a dictionary or a directory, then `d . enlist key d` is a list of values of all the entries.
 
 ### Step dictionaries
 
@@ -324,12 +309,10 @@ q)es 80 35 20 -10
 8 3 2 0N
 ```
 
-
 [Set Attribute](set-attribute.md)
 <br>
 
 [Step Dictionaries](https://cillianreilly.com/blog/step-dictionary.q)
-
 
 ## Apply At, Index At
 
@@ -340,7 +323,7 @@ q)es 80 35 20 -10
 
     The brackets of an argument list are also syntactic sugar. Nothing can be expressed with brackets that cannot also be expressed using `.`.
 
-You can use the derived function `@\:` to apply a list of unary values to the same argument.
+Use the derived function `@\:` to apply a list of unary values to the same argument.
 
 ```q
 q){`o`h`l`c!(first;max;min;last)@\:x}1 2 3 4 22  / open, high, low, close
@@ -350,16 +333,15 @@ l| 1
 c| 22
 ```
 
-
 ## Composition
 
 A sequence of unaries `u`, `v`, `w`… can be composed with Apply At as `u@v@w@`.
-All but the last `@` may be elided: `u v w@`. 
+All but the last `@` may be elided: `u v w@`.
 
 ```q
 q)tc:til count@  / indices of a list
 q)tc "abc"
-"0 1 2"
+0 1 2
 ```
 
 The last value in the sequence can have higher rank if projected as a unary by Apply.
@@ -370,13 +352,12 @@ q)di 2 3             / divide 2 into 3
 1.5
 ```
 
-
 [Compose](compose.md)
 
 ## Trap
 
 In the ternary, if evaluation of the function fails, the expression is evaluated.
-(Compare try/catch in some other languages.)
+(Compare try/catch in other languages.)
 
 ```q
 q).[+;"ab";`ouch]
@@ -397,20 +378,17 @@ q).[+;2 3;{"Wrong ",x}]
 5
 ```
 
-
 ### Trap At
 
 `@[f;fx;e]` is equivalent to `.[f;enlist fx;e]`.
 
-Use Trap At as a simpler form of Trap, for unary values.
-
+Trap At is a simpler form of Trap for unary values.
 
 [.Q.trp](dotq.md#trp-extend-trap-at) (extend trap at)
 
-
 ### Limit of the trap
 
-Trap catches only errors signalled in the applications of `f` or `g`. Errors in the evaluation of `fx` or `gg` themselves are not caught.
+Trap catches only errors signalled in the applications of `f` or `g`. Errors in the evaluation of `fx` or `gx` themselves are not caught.
 
 ```q
 q)@[2+;"42";`err]
@@ -421,10 +399,9 @@ q)@[2+;"42"+3;`err]
                 ^
 ```
 
-
 ### When `e` is not a function
 
-If `e` is a function it will be evaluated _only_ if `f` or `g` fails. It will however be _parsed_ before any of the other expressions are evaluated.
+If `e` is a function, it is evaluated _only_ if `f` or `g` fails. It is, however, _parsed_ before any of the other expressions are evaluated.
 
 ```q
 q)@[2+;"42";{)}]
@@ -433,37 +410,34 @@ q)@[2+;"42";{)}]
                   ^
 ```
 
-If `e` is any _other_ kind of expression it will _always_ be evaluated – and _first_, in the usual right-to-left sequence. In this respect Trap and Trap At are unlike try/catch in other languages.
+If `e` is any _other_ kind of expression, it is _always_ evaluated, and _first_, in the usual right-to-left sequence. In this respect Trap and Trap At are unlike try/catch in other languages.
 
 ```q
 q)@[string;42;a:100] / expression not a function
 "42"
-q)a // but a was assigned anyway
+q)a                    / but a was assigned anyway
 100
 q)@[string;42;{b::99}] / expression is a function
 "42"
-q)b // not evaluated
+q)b                    / not evaluated
 'b
   [0]  b
        ^
 ```
 
-For most purposes, you will want `e` to be a function.
-
+Usually, `e` should be a function.
 
 _Q for Mortals_
 [§10.1.9 Protected Evaluation](/q4m3/10_Execution_Control/#1018-protected-evaluation)
-
 
 ## Errors signalled
 
 ```txt
 index    an atom in vx or ux is not an index to an item-at-depth in d
 rank     the count of vx is greater than the rank of v
-type     v or u is a symbol atom, but not a handle to an value
+type     v or u is a symbol atom that does not name a value
 type     an atom of vx or ux is not an integer, symbol or null
 ```
-
 
 ----
 

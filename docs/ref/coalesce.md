@@ -1,13 +1,10 @@
 ---
 title: Coalesce operator | Reference | kdb+ and q documentation
 description: Coalesce is a q operator that merges keyed tables.
-keywords: coalesce, join, kdb+,q
+author: KX Systems, Inc., a subsidiary of KX Software Limited
+keywords: coalesce, join, kdb+, q
 ---
 # `^` Coalesce
-
-
-
-
 
 _Merge keyed tables ignoring nulls_
 
@@ -35,9 +32,6 @@ q)(kt1^kt2) ~ kt1,kt2
 1b
 ```
 
- 
-[`^` Fill](fill.md) where `x` and `y` are lists or dictionaries
-
 When `y` has null column values, the column values of `x` are updated only with non-null values of `y`.
 
 ```q
@@ -63,9 +57,11 @@ k| c1   c2
 3| 3000 c
 ```
 
-The performance of Coalesce is slower than that of Join since each column value of `y` must be checked for null.
+Coalesce is slower than Join because q checks each column value of `y` for null.
 
 ----
- 
-[Joins](../basics/joins.md) 
 
+[`^` Fill](fill.md) where `x` and `y` are lists or dictionaries
+<br>
+
+[Joins](../basics/joins.md)

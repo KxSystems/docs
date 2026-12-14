@@ -31,13 +31,13 @@ Where `x` and `y` are both [flags](../basics/glossary.md#flag), Greater is logic
 
 !!! tip "Use `or` for flags"
 
-    While Greater and `or` are synonyms, it helps readers to apply `or` only and wherever flag arguments are expected. 
+    Greater and `or` are synonyms, but use `or` wherever the arguments are flags, to help readers.
 
     There is no performance implication.
 
 ## Dictionaries and keyed tables
 
-Where `x` and `y` are a pair of dictionaries or keyed tables the result is equivalent to upserting `y` into `x` where the values of `y` exceed those in `x`.
+Where `x` and `y` are a pair of dictionaries or keyed tables, the result is equivalent to upserting `y` into `x` where the values of `y` exceed those in `x`.
 
 ```q
 q)show a:([sym:`ibm`msoft`appl`goog]t:2017.05 2017.09 2015.03 2017.11m)
@@ -65,7 +65,7 @@ goog | 2017.12
 
 ## Mixed types
 
-Where `x` and `y` are of different types the greater of their underlying values is returned as the higher of the two types.
+Where `x` and `y` are of different types, returns the greater of their underlying values as the higher of the two types.
 
 ```q
 q)98|"a"

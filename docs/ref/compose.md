@@ -1,13 +1,10 @@
 ---
 title: Compose – compose functions together | Reference | kdb+ and q documentation
-description: Compose is a q operator that composes (or curries) a unary value with another. The rank of the result is the rank of the second argument.
+description: Compose is a q operator that composes a unary value with another. The rank of the result is the rank of the second argument.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 keywords: adverb, compose, composition, function, kdb+, map, q, value
 ---
 # `'` Compose
-
-
-
 
 _Compose a unary value with another_
 
@@ -33,7 +30,7 @@ q)'[f;ff][1;2;3;4]
 ```
 
 Extend Compose with [Over `/`](accumulators.md) or [`over`](accumulators.md#keywords-scan-and-over) to **compose a list of functions**.
-Use
+Use:
 
 -   `'[;]` to resolve the overloads on `'`
 -   noun syntax to pass the composition as an argument to `over`
@@ -67,7 +64,7 @@ q)(x;0 (0|+)\x)
 
 Above, `(0|+)` composes the unary projection `0|` with Add. The composition becomes the argument to Scan, which derives the ambivalent function `(0|+)\`, which is then applied infix to 0 and `x` to return cumulative sums.
 
-If we take `-100` to flag parts of `x`, the expression `max 0 (0|+)\x` returns the largest of the sums of the parts.
+If you take `-100` to flag parts of `x`, the expression `max 0 (0|+)\x` returns the largest of the sums of the parts.
 
 !!! tip "To compose a sequence of unary values, use [Apply or Apply At](apply.md#composition)."
 
