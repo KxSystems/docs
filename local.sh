@@ -20,6 +20,7 @@ mkdir $tempdir
 wget -q -r -np -nH -P $tempdir $site/favicon.ico $site/img/ $site/scripts/ $site/stylesheets/
 
 echo '### Deriving temporary config (converting mkdocs.yml to local.yml)'
+# extra.js stays on code.kx.com: it loads the shared site search and Kapa "Ask AI" scripts.
 rm -f local.yml
 
 if [ $# -eq 0 ]; then
@@ -28,8 +29,7 @@ if [ $# -eq 0 ]; then
         -e 's#^site_url.*$#site_url: ""#' \
         -e 's#favicon: https://code.kx.com/#favicon: local/#' \
         -e 's#logo: https://code.kx.com/#logo: local/#' \
-        -e 's#- https://code.kx.com/#- local/#' \
-        -e 's#- scripts/qsearch\.js##' \
+        -e '\#- https://code.kx.com/scripts/extra\.js#!s#- https://code.kx.com/#- local/#' \
         > local.yml
     work_dir="/docs"
     docker_image="$(cat docker-image-name.txt):$(cat docker-image-version.txt)"
@@ -41,8 +41,7 @@ else
         -e 's#^INHERIT.*##' \
         -e 's#favicon: https://code.kx.com/#favicon: local/#' \
         -e 's#logo: https://code.kx.com/#logo: local/#' \
-        -e 's#- https://code.kx.com/#- local/#' \
-        -e 's#- scripts/qsearch\.js##' \
+        -e '\#- https://code.kx.com/scripts/extra\.js#!s#- https://code.kx.com/#- local/#' \
         > local.yml
     cmd="build --clean -s -f local.yml --site-dir $localdir"
     echo "### Building docs in $localdir/ using mkdocs"
