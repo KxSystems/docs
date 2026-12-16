@@ -9,15 +9,13 @@ extra_css:
 
 extra_javascript:
   - https://code.kx.com/scripts/prism.js
-  - https://code.kx.com/scripts/jquery-3.6.0.min.js # jQuery for scripts/qsearch.js
   - https://code.kx.com/scripts/extra.js # DO NOT ALTER
   # MathJax scripts # MAY BE COMMENTED OUT
   - https://code.kx.com/scripts/mathjax.js
   - https://code.kx.com/scripts/polyfill.min.js
   - https://code.kx.com/scripts/tex-mml-chtml.js
-  - scripts/qsearch.js # site-specific search engine
   - scripts/strip-repl-prompts.js # Removes q), >>>, and ... prompts from copied code blocks (keeps prompts visible in docs)
-  # Kapa "Ask AI" is injected by GTM container GTM-PG938LS.
+  # Kapa "Ask AI" and site search (Algolia) are loaded by https://code.kx.com/scripts/extra.js.
   # GA4 remains managed by GTM; do not add a separate gtag snippet.
 
 markdown_extensions:
@@ -59,7 +57,6 @@ markdown_extensions:
       title: On this page
 
 plugins:
-  - search
   - exclude:
       glob:
         - "*.tmp"
