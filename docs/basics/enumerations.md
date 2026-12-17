@@ -1,12 +1,12 @@
 ---
 title: Enumerations – Basics – kdb+ and q documentation
-description: An enumeration stores a list of symbols as integer indices into a list of distinct symbols, its domain. How to create, extend, resolve and compare enumerations, and how several domains interact.
+description: An enumeration stores a list of symbols as integer indices into a list of distinct symbols, its domain. How to create, extend, resolve and compare enumerations, how to re-enumerate against another domain, and how several domains interact.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
-keywords: enumerate, enumeration, enumerations, domain, extend, sym, sym file, kdb+, q
+keywords: enumerate, enumeration, enumerations, domain, extend, re-enumerate, sym, sym file, kdb+, q
 ---
 # Enumerations
 
-_This page explains what an enumeration is, how to create and resolve one, how enumerations behave in expressions, and what changes when data is enumerated against more than one domain._
+_This page explains what an enumeration is, how to create and resolve one, how enumerations behave in expressions, how to move one to another domain, and what changes when data is enumerated against more than one domain._
 
 An **enumeration** stores a list of symbols as integer indices into a list of distinct symbols, called its **domain**. The domain holds each symbol once, and the enumeration holds one index per item. Together they carry the same information as the original list.
 
@@ -151,6 +151,69 @@ q)`long$e
 ```
 
 For a database's sym file this means that changing, reordering or removing an entry silently changes every column that refers to it. See [managing sym files](../database/symfiles.md).
+
+## Re-enumerate against another domain
+
+To move an enumeration to another domain, resolve it to symbols with `value` and enumerate the symbols against the new domain. The items stand for the same symbols, but the indices are those of the new domain:
+
+```q
+q)sym:`a`b`c`d
+q)new:`d`c`b`a
+q)e:`sym$`a`b`a`d
+q)f:`new$value e
+q)f
+`new$`a`b`a`d
+q)(`long$e;`long$f)
+0 1 0 3
+3 2 3 0
+q)e=f
+1111b
+q)e~f
+0b
+```
+
+Use [Enum Extend](../ref/enum-extend.md) instead of Enumerate if the new domain may lack some of the symbols.
+
+Don't reuse the indices. [Enumeration](../ref/enumeration.md) builds an enumeration from indices without checking what they meant, so the old indices over the new domain give other symbols, without an error:
+
+```q
+q)`new!`long$e
+`new$`d`c`d`a
+```
+
+The indices carry over only if the new domain is an exact copy of the old one.
+
+Re-enumerating keeps the order of the items, so an attribute of the enumeration stays valid, but Enumerate doesn't carry it over. Apply it again:
+
+```q
+q)g:`p#`sym$`a`a`b
+q)attr `new$value g
+`
+q)attr (attr g)#`new$value g
+`p
+```
+
+Enumerate applies to a simple list, so re-enumerate a nested list item by item:
+
+```q
+q)n:(`sym$`a`b;`sym$enlist`c)
+q)`new$'value each n
+`new$`a`b
+`new$,`c
+```
+
+`value` needs the old domain, so define both domains before you re-enumerate. Without the old domain, `value` returns the bare indices, and enumerating them fails:
+
+```q
+q)delete sym from `.
+`.
+q)value e
+0 1 0 3
+q)`new$value e
+'type
+```
+
+A column on disk records the name of its domain in its file, so moving a database column to another domain means writing its files again. Readers must have the new domain before they read the new files, and every partition of the column must be moved. See [switching the domain of a column](../database/atomicity.md#switching-the-domain-of-a-column).
 
 ## Several domains
 
