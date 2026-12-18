@@ -1,11 +1,10 @@
 ---
 title: Joins | Basics | kdb+ and q documentation
-description: A join combines data from two tables, or from a table and a dictionary. Some joins are keyed, in that columns in the first argument are matched with the key columns of the second argument. Some joins are as-of, where a time column in the first argument specifies corresponding intervals in a time column of the second argument. Such joins are not keyed.
+description: A join combines data from two tables, or from a table and a dictionary. Keyed joins match columns of the first argument with the key columns of the second. As-of joins match times.
+author: KX Systems, Inc., a subsidiary of KX Software Limited
 keywords: aj, asof, coalesce, equi-join, inner join, join, kdb+, keyed, left join, plus join, q, union join, upsert, window join, wj, wj1
 ---
 # Joins
-
-
 
 <div markdown="1" class="typewriter">
 Keyed:                As of:
@@ -32,7 +31,7 @@ In each case, the result has the merge of columns from both arguments. Where nec
 ## Keyed joins
 
 [`^`](../ref/coalesce.md) Coalesce
-: The Coalesce operator merges keyed tables ignoring nulls
+: Merges keyed tables, ignoring nulls.
 
 [`ej`](../ref/ej.md) Equi join
 : Similar to `ij`, where the columns to be matched are given as a parameter.
@@ -41,15 +40,15 @@ In each case, the result has the merge of columns from both arguments. Where nec
 : Joins on the key columns of the second table. The result has one row for each row of the first table that matches the key columns of the second table.
 
 `,` Join
-: The [Join](../ref/join.md)  operator `,` joins tables and dictionaries as well as lists. For tables `x` and `y`:
+: The [Join](../ref/join.md) operator `,` joins tables and dictionaries as well as lists. For tables `x` and `y`:
 
     -   `x,y` is `x upsert y`
     -   `x,'y` joins records to records
     -   `x,\:y` is `x lj y` <!-- (since V2.7 2011.01.24) -->
 
 [`lj` `ljf`](../ref/lj.md) Left join
-: Outer join on the key columns of the second table. The result has one row for each row of the first table. Null values are used where a row of the first table has no match in the second table. This is now built-in to `,\:`.
-(Reverse the arguments to make a right outer join.)
+: Outer join on the key columns of the second table. The result has one row for each row of the first table. Null values are used where a row of the first table has no match in the second table. The operator `,\:` is the built-in form of `lj`.
+Reverse the arguments to make a right outer join.
 
 [`pj`](../ref/pj.md) Plus join
 : A variation on left join. For each matching row, values from the second table are added to the first table, instead of replacing values from the first table.
@@ -58,12 +57,12 @@ In each case, the result has the merge of columns from both arguments. Where nec
 : Uses all rows from both tables. If the second table is not keyed, the result is the catenation of the two tables. Otherwise, the result is the left join of the tables, catenated with the unmatched rows of the second table.
 
 [`upsert`](../ref/upsert.md)
-: Can be used to join two tables with matching columns (as well as add new records to a table). If the first table is keyed, any records that match on key are updated. The remaining records are appended.
+: Joins two tables with matching columns, and adds new records to a table. If the first table is keyed, any records that match on key are updated. The remaining records are appended.
 
 
 ## As-of joins
 
-In each case, the time column in the first argument specifies \[) intervals in the second argument.
+In each case, the time column in the first argument specifies intervals in the second argument.
 
 [`wj`, `wj1`](../ref/wj.md) Window join
 : The most general forms of as-of join. Function parameters aggregate values in the time intervals of the second table. In `wj`, prevailing values on entry to each interval are considered. In `wj1`, only values occurring within each interval are considered.
@@ -85,7 +84,7 @@ Where a primary key table `m` has a key column `k` and a table `d` has a column 
 select m.k, c from d
 ```
 
-This generalizes to multiple foreign keys in `d`. 
+This generalizes to multiple foreign keys in `d`.
 
 :fontawesome-brands-github:
 [Suppliers and parts database `sp.q`](https://github.com/KxSystems/kdb/blob/master/sp.q)
@@ -140,8 +139,6 @@ smith 400 gbp
 :fontawesome-solid-street-view:
 _Q for Mortals_
 [§9.9.1 Implicit Joins](/q4m3/9_Queries_q-sql/#991-implicit-join)
-
-
 
 ----
 :fontawesome-solid-street-view:

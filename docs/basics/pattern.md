@@ -1,15 +1,15 @@
 ---
 title: Pattern matching | Basics | kdb+ and q documentation
-description: Pattern matching in assignments and function parameters
+description: Pattern matching assigns variables to parts of a list or dictionary, checks types and applies filter functions, in assignments and function parameters.
 author: Péter Györök
 ---
-# Pattern Matching
+# Pattern matching
 
-Pattern matching allows an object such as a list or dictionary to be matched to a pattern, assigning variables to its parts, checking types, and/or modifying values via a filter function. It can simplify unpacking multiple objects passed to and returned from functions, and reduce the overhead of type checking.
+Pattern matching matches an object such as a list or dictionary to a pattern. It can assign variables to its parts, check types, or modify values with a filter function. Use it to simplify unpacking of multiple objects passed to and returned from functions, and to reduce the overhead of type checking.
 
 ## Assignment
 
-The left side of the [assignment](../ref/assign.md) operator may be a pattern. Various kinds of patterns have different effects. When used in an assignment, the pattern must have parentheses around it. A failed match results in no variables being changed.
+The left side of the [assignment](../ref/assign.md) operator can be a pattern. Different kinds of patterns have different effects. In an assignment, put parentheses around the pattern. A failed match changes no variables.
 
 ```q
 q)(b;c):2 3
@@ -31,7 +31,7 @@ q)b
 
 ## Function parameters
 
-Pattern matching can also be used in the parameter list of a [function](function-notation.md), in which case the parentheses are not necessary unless the pattern requires them (such as a list pattern).
+You can also use pattern matching in the parameter list of a [function](function-notation.md). Parentheses are not necessary there unless the pattern requires them, as a list pattern does.
 
 ```q
 q)f:{[(a;b);c]a+b+c}
@@ -75,7 +75,7 @@ q)f[3;4]
 
 ### Constant value
 
-The simplest pattern is a constant (atom or list). If the assigned value exactly matches (see [~](../ref/match.md)), the assignment does nothing. If the values don't match, a `'match` error is thrown.
+The simplest pattern is a constant (atom or list). If the assigned value exactly matches (see [~](../ref/match.md)), the assignment does nothing. If the values don't match, q signals a `'match` error.
 
 ```q
 q)(1):1
@@ -202,7 +202,7 @@ q)f
 
 ### Operator
 
-Certain operators can be used as patterns. Currently only [!](../ref/dict.md) and [`flip`](../ref/flip.md) (for dict-to-table conversion) can be used in this way.
+Certain operators can be used as patterns. Only [`!`](../ref/dict.md) and [`flip`](../ref/flip.md) (for dictionary-to-table conversion) work as patterns.
 
 ```q
 q)(flip([a;b])):([]a:1 2;b:3 4)
@@ -222,7 +222,7 @@ q)a
 
 ### Type check
 
-The type check pattern takes the form ```p:`x```, where `p` is a pattern (including the null pattern) and `x` is the [type character](datatypes.md) for the type being checked. A lowercase letter matches an atom and an uppercase letter matches a list. If the type is correct, the pattern match proceeds to `p`, otherwise a `'type` error is thrown.
+The type check pattern takes the form ```p:`x```, where `p` is a pattern (including the null pattern) and `x` is the [type character](datatypes.md) for the type being checked. A lowercase letter matches an atom and an uppercase letter matches a list. If the type is correct, the pattern match proceeds to `p`, otherwise q signals a `'type` error.
 
 ```q
 q)(:`f):3f

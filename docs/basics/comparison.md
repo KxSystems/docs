@@ -6,11 +6,6 @@ keywords: comparison, differ, equal, greater-than, greater-than-or-equal, kdb+, 
 ---
 # Comparison
 
-
-
-
-
-
 <div markdown="1" class="typewriter">
 [<     Less Than](../ref/less-than.md)            [>     Greater Than](../ref/greater-than.md)             [deltas  differences](../ref/deltas.md)
 [<=    Up To](../ref/less-than.md)                [>=    At Least](../ref/greater-than.md)                 [differ  flag changes](../ref/differ.md)
@@ -20,7 +15,6 @@ keywords: comparison, differ, equal, greater-than, greater-than-or-equal, kdb+, 
 [mmin  moving minimums](../ref/min.md#mmin)      [mmax  moving maximums](../ref/max.md#mmax)
 </div>
 
-
 ## Six comparison operators
 
 <div markdown="1" class="typewriter">
@@ -29,12 +23,12 @@ keywords: comparison, differ, equal, greater-than, greater-than-or-equal, kdb+, 
 [<  Less Than](../ref/less-than.md)        [<=  Up To](../ref/less-than.md)
 </div>
 
-Syntax: (e.g.) `x = y`, `=[x;y]`
+For example, `x = y` or `=[x;y]`.
 
 These binary operators work intuitively on numerical values (converting types when necessary), and apply also to lists, dicts, and tables.
 They are atomic.
 
-Returns `1b` where `x` and `y` are equal, else `0b`. 
+Returns `1b` where `x` and `y` are equal, else `0b`.
 
 ```q
 q)"hello" = "world"
@@ -70,10 +64,9 @@ q)(1 + 1e-13) = 1
 
 !!! tip "For booleans, `<>` is the same as _exclusive or_ (XOR)."
 
+## Temporal values
 
-## Temporal values 
-
-Below is a matrix of the [type](datatypes.md) used when the temporal types differ in a comparison (note: you may need to scroll to the right to view the full table):
+The following table shows the [type](datatypes.md) used when the temporal types differ in a comparison.
 
 | comparison types | **timestamp** | **month**       | **date**        | **datetime** | **timespan**    | **minute** | **second** | **time** |
 | ---              | ---           | ---             | ---             | ---          | ---             | ---        | ---        | ---      |
@@ -86,19 +79,20 @@ Below is a matrix of the [type](datatypes.md) used when the temporal types diffe
 | **second**       | _second_      | _not supported_ | _not supported_ | _second_     | _timespan_      | _second_   | _second_   | _time_   |
 | **time**         | _time_        | _not supported_ | _not supported_ | _time_       | _timespan_      | _time_     | _time_     | _time_   |
 
-For example
+For example:
+
 ```q
-q)20:00:00.000603286 within 13:30 20:00t            / comparison of timespan and time, time converted to timespan values 0D13:30:00.000000000 0D20:00:00.000000000
+q)20:00:00.000603286 within 13:30 20:00t            / timespan and time: the times become timespans
 0b
-q)2024.10.07D20:00:00.000603286 within 13:30 20:00t / comparison of timestamp and time, timestamp converted to time value 20:00:00.000
+q)2024.10.07D20:00:00.000603286 within 13:30 20:00t / timestamp and time: the timestamp becomes the time 20:00:00.000
 1b
 ```
 
-Particularly notice the comparison of ordinal with cardinal datatypes, such as timestamps with minutes.
+Pay particular attention to comparisons of ordinal with cardinal datatypes, such as timestamps with minutes.
 
 ```q
 q)times: 09:15:37 09:29:01 09:29:15 09:29:15 09:30:01 09:35:27
-q)tab:([] timeSpan:`timespan$times; timeStamp:.z.D+times)
+q)tab:([] timeSpan:`timespan$times; timeStamp:2016.09.06+times)
 q)meta tab
 c        | t f a
 ---------| -----
@@ -106,7 +100,7 @@ timeSpan | n
 timeStamp| p
 ```
 
-When comparing `timestamp` with `minute`, the timestamps are converted to minutes such that `` `minute$2024.11.01D09:29:15.000000000 `` becomes `09:29` and therefore doesn't appear in the output:
+When comparing `timestamp` with `minute`, the timestamps are converted to minutes so `` `minute$2016.09.06D09:29:15.000000000 `` becomes `09:29` and the 09:29 rows don't appear in the output:
 
 ```q
 q)select from tab where timeStamp>09:29     / comparing timestamp with minute
@@ -129,9 +123,8 @@ timeSpan             timeStamp
 0D09:35:27.000000000 2016.09.06D09:35:27.000000000
 ```
 
-Therefore, when comparing ordinals with cardinals (i.e. timestamp with minute), ordinal is converted to the cardinal type first. 
+Therefore, when comparing an ordinal with a cardinal, such as a timestamp with a minute, q first converts the ordinal to the cardinal type. For example:
 
-For example:
 ```q
 q)select from tab where timeStamp=09:29
 timeSpan             timeStamp
@@ -150,7 +143,9 @@ is equivalent to
 q)(`minute$tab.timeStamp)=09:29
 011100b
 ```
+
 and thus
+
 ```q
 q)tab.timeStamp<09:29
 100000b
@@ -158,17 +153,17 @@ q)tab.timeStamp>09:29
 000011b
 ```
 
-:fontawesome-solid-street-view: 
+:fontawesome-solid-street-view:
 _Q for Mortals_
 [§4.9.1 Temporal Comparison](/q4m3/4_Operators/#491-temporal-comparison)
 
 ## Floating point
 
-The comparison of floating-point types are discussed in [`comparison tolerance`](precision.md#comparison-tolerance).
+[Comparison tolerance](precision.md#comparison-tolerance) applies to floating-point comparisons.
 
 ## Different types
 
-The comparison operators also work on text values (characters, symbols).
+The comparison operators also work on text values (characters and symbols).
 
 ```q
 q)"0" < ("4"; "f"; "F"; 4)  / characters are treated as their numeric value
@@ -179,12 +174,11 @@ q)`alpha > `omega           / but symbols compare atomically
 0b
 ```
 
-When comparing two values of different types, the general rule (apart from those for temporal types above) is that the [underlying values](glossary.md#underlying-value) are compared. 
-
+When comparing two values of different types, the general rule (apart from those for temporal types above) is that the [underlying values](glossary.md#underlying-value) are compared.
 
 ## Nulls
 
-Nulls of any type are equal. 
+Nulls of any type are equal.
 
 ```q
 q)n:(0Nh;0Ni;0N;0Ne;0n) / nulls
@@ -206,8 +200,7 @@ q)n < neg inf
 
 ## Infinities
 
-Infinities of different type are ordered by their width. 
-In ascending order:
+Infinities of different type are ordered by their width, in ascending order:
 
 ```txt
 negative: -float < -real < -long < -int < -short
@@ -224,23 +217,18 @@ q)(>=) prior reverse neg inf  / from -float to -short
 
 This follows the rule above for comparing values of different types.
 
-
 ## `deltas`
 
 Keyword [`deltas`](../ref/deltas.md) is a uniform unary function that returns the differences between items in its numeric list argument.
 
-
-## `differ` 
+## `differ`
 
 Keyword [`differ`](../ref/differ.md) is a uniform unary function that returns a boolean list indicating where consecutive pairs of items in `x` differ.
-
 
 ## Match
 
 [Match](../ref/match.md) (`~`) compares its arguments and returns a boolean atom to say whether they are the same.
 
-
 :fontawesome-solid-street-view:
 _Q for Mortals_
 [§4.3.3 Order](/q4m3/4_Operators/#433-order)
-

@@ -18,7 +18,7 @@ description: Errors signalled by the interpreter, and what triggers them
 [](){#access}
 access
 
-:   Tried to read files above directory, run system commands or failed usr/pwd</td> </tr>
+:   Tried to read files above directory, run system commands or failed usr/pwd
 
 [](){#accp}
 accp
@@ -28,14 +28,14 @@ accp
 [](){#adict}
 adict
 
-:   E.g. `d[::]:x`
+:   For example, `d[::]:x`
 
 :   Blocked assignment (`'nyi`)
 
 [](){#arch}
 arch
 
-:   E.g.
+:   For example:
     ```q
     `:test set til 100
     -17!`:test
@@ -46,14 +46,14 @@ arch
 [](){#assign}
 assign
 
-:   E.g. `cos:12`
+:   For example, `cos:12`
 
     Tried to redefine a reserved word
 
 [](){#bad-lambda}
 bad lambda
 
-:   E.g. `h{select x by x from x}`
+:   For example, `h{select x by x from x}`
 
     lambda from an older version of kdb+ over IPC that no longer parses
 
@@ -84,7 +84,7 @@ can't
 [](){#cast}
 cast
 
-:   E.g. ``s:`a`b; c:`s$`a`e``
+:   For example, ``s:`a`b; c:`s$`a`e``
 
     Value not in enumeration
 
@@ -128,28 +128,28 @@ decompression error at block [b] in [k]
 [](){#domain}
 domain
 
-:   E.g. `til -1`
+:   For example, `til -1`
 
     Out of domain
 
 [](){#dup}
 dup
 
-:   E.g. `` `a`b xasc flip`a`b`a!()``
+:   For example, `` `a`b xasc flip`a`b`a!()``
 
     Duplicate column in table (since V3.6 2019.02.19)
 
 [](){#dup-names-for-cols/groups}
 dup names for cols/groups
 
-:   E.g. `select a,a by a from t`
+:   For example, `select a,a by a from t`
 
     Name collision (since V4.0 2020.03.17)
 
 [](){#elim}
 elim
 
-:   E.g. ``((-58?`3) set\:(),`a)$`a``
+:   For example, ``((-58?`3) set\:(),`a)$`a``
 
     Too many enumerations (max: 57)
 
@@ -161,14 +161,14 @@ empty
 [](){#enable-secondary-threads-via-cmd-line--s-only}
 enable secondary threads via cmd line -s only
 
-:   E.g. `\s 4`
+:   For example, `\s 4`
 
     Command line enabled processes for parallel processing
 
 [](){#encryption-lib-unavailable}
 encryption lib unavailable
 
-:   E.g. ``-36!(`:kf;"pwd")``
+:   For example, ``-36!(`:kf;"pwd")``
 
     Failed to load OpenSSL libraries
 
@@ -185,7 +185,7 @@ failed to load TLS certificates
 [](){#from}
 from
 
-:   E.g. `select price trade`
+:   For example, `select price trade`
 
     Badly formed select query
 
@@ -202,28 +202,28 @@ hwr
 [](){#IJS}
 IJS
 
-:   E.g. `"D=\001"0:"0=hello\0011=world"`
+:   For example, `"D=\001"0:"0=hello\0011=world"`
 
     [Key type](../ref/file-text.md#key-value-pairs) is not `I`, `J`, or `S`.
 
 [](){#insert}
 insert
 
-:   E.g. ``t:([k:0 1]a:2 3);`t insert(0;3)``
+:   For example, ``t:([k:0 1]a:2 3);`t insert(0;3)``
 
     Tried to [`insert`](../ref/insert.md) a record with an existing key into a keyed table
 
 [](){#invalid}
 invalid
 
-:   E.g. `q -e 3`
+:   For example, `q -e 3`
 
     Invalid command-line option value
 
 [](){#invalid-password}
 invalid password
 
-:   E.g. ``-36!(`:kf;"pwd")``
+:   For example, ``-36!(`:kf;"pwd")``
 
     Invalid keyfile password
 
@@ -235,14 +235,14 @@ invalid password
 [](){#length}
 length
 
-:   E.g. `()+til 1`
+:   For example, `()+til 1`
 
     Arguments do not [conform](conformable.md)
 
 [](){#limit}
 limit
 
-:   E.g.`0W#2`
+:   For example, `0W#2`
 
     Tried to generate a list longer than <span>2<sup>40</sup>-1</span>,
     or serialized object is &gt; 1TB,
@@ -257,21 +257,21 @@ load
 [](){#loop}
 loop
 
-:   E.g. `a::b::a`
+:   For example, `a::b::a`
 
 :   Dependency loop
 
 [](){#main-thread-only}
 main thread only
 
-:   E.g. ``-36!(`:kf;"pwd")``
+:   For example, ``-36!(`:kf;"pwd")``
 
 :   Not executed from main thread
 
 [](){#match}
 match
 
-:   E.g.
+:   For example:
     ```q
     (1):2
     (1 2!(one;two)):1 3!"ac"
@@ -281,7 +281,7 @@ match
 [](){#mismatch}
 mismatch
 
-:   E.g. `([]a:til 4),([]b:til 3)`
+:   For example, `([]a:til 4),([]b:til 3)`
 
 :   Columns that can’t be aligned for `R,R` or `K,K`
 
@@ -309,7 +309,7 @@ need zlib to compress
 [](){#noamend}
 noamend
 
-:   E.g.
+:   For example:
     ```q
     t:([]a:1 2 3)
     n:`a`b`c
@@ -321,14 +321,14 @@ noamend
 [](){#no-append-to-zipped-enums}
 no append to zipped enums
 
-:   E.g. `` `:sym?`c``
+:   For example, `` `:sym?`c``
 
 :   Cannot append to zipped enum (from V3.0)
 
 [](){#no-`g#}
 no `` `g#``
 
-:   E.g. ``{`g#x}peach 2#enlist 0 1``
+:   For example, ``{`g#x}peach 2#enlist 0 1``
 
 :    A thread other than the main q thread has attempted to add a group [attribute](syntax.md#attributes) to a vector.
     Seen with [`peach`](../learn/performance/code-optimization.md#peach)+secondary threads or multithreaded input queue
@@ -336,7 +336,7 @@ no `` `g#``
 [](){#noupdate}
 noupdate
 
-:   E.g. `{a::x}peach 0 1`
+:   For example, `{a::x}peach 0 1`
 
 :    Updates blocked by the [`-b` cmd line arg](cmdline.md#-b-blocked),
     or [`reval`](../ref/eval.md#reval) code or a thread other than the main thread has attempted to update a global variable
@@ -351,14 +351,14 @@ nosocket
 [](){#nyi}
 nyi
 
-:   E.g. `"a"like"**"`
+:   For example, `"a"like"**"`
 
 :   Not yet implemented: it probably makes sense, but it’s not defined nor implemented, and needs more thinking about as the language evolves
 
 [](){#os}
 os
 
-:   E.g. `\foo bar`
+:   For example, `\foo bar`
 
 :   Operating-system error or [license error](#license-errors)
 
@@ -380,14 +380,14 @@ part
 [](){#path-too-long}
 path too long
 
-:   E.g. ``(`$":",1000#"a") set 1 2 3``
+:   For example, ``(`$":",1000#"a") set 1 2 3``
 
 :   File path ≥255 chars (100 before V3.6 2018.09.26)
 
 [](){#PKCS5_PBKDF2_HMAC}
 PKCS5_PBKDF2_HMAC
 
-:   E.g. ``-36!(`:kf;"pwd")``
+:   For example, ``-36!(`:kf;"pwd")``
 
 :    Library invocation failed
 
@@ -404,7 +404,7 @@ pwuid
 
 :   or
 
-:   UID (user id) not found in system database of users (e.g. running on container with randomized UID).
+:   UID (user id) not found in system database of users (for example, running in a container with a randomized UID).
     To prevent this issue (since 4.1t 2023.05.26,4.0 2023.11.03) system environment variable HOME or USER can be set to home directory for the user.
 
 [](){#Q7}
@@ -415,7 +415,7 @@ Q7
 [](){#rank}
 rank
 
-:   E.g. `+[2;3;4]`
+:   For example, `+[2;3;4]`
 
 :   Invalid [rank](glossary.md#rank)
 
@@ -427,16 +427,16 @@ rb
 [](){#restricted}
 restricted
 
-:   E.g. `0"2+3"` in a kdb+ process which was started with [`-b` cmd line](cmdline.md#-b-blocked).
+:   For example, `0"2+3"` in a kdb+ process which was started with [`-b` cmd line](cmdline.md#-b-blocked).
 
 :   Also for a kdb+ process using the username:password authentication file,
     or the `-b` cmd line option, `\x` cannot be used to reset handlers to their default.
-    e.g. `\x .z.pg`
+    for example `\x .z.pg`
 
 [](){#s-fail}
 s-fail
 
-:   E.g. `` `s#3 2``
+:   For example, `` `s#3 2``
 
 :   Invalid attempt to set sorted [attribute](../ref/set-attribute.md).
     Also encountered with `` `s#enums`` when loading a database (`\l db`) and enum target is not already loaded.
@@ -449,7 +449,7 @@ splay
 [](){#stack}
 stack
 
-:   E.g. `{.z.s[]}[]`
+:   For example, `{.z.s[]}[]`
 
 :   Ran out of stack space.
     Consider using [Converge `\` `/`](../ref/accumulators.md#unary-values) instead of recursion.
@@ -457,7 +457,7 @@ stack
 [](){#step}
 step
 
-:   E.g. ``d:`s#`a`b!1 2;`d upsert `c`d!3 4``
+:   For example, ``d:`s#`a`b!1 2;`d upsert `c`d!3 4``
 
     Tried to upsert a step dictionary in place
 
@@ -469,14 +469,14 @@ stop
 [](){#stype}
 stype
 
-:   E.g. `'42`
+:   For example, `'42`
 
 :   Invalid [type](datatypes.md) used for [Signal](../ref/signal.md)
 
 [](){#sys}
 sys
 
-:   E.g. `{system "ls"}peach 0 1`
+:   For example, `{system "ls"}peach 0 1`
 
 :   Using system call from thread other than main thread
 
@@ -509,7 +509,7 @@ trunc
 [](){#type}
 type
 
-:   E.g. `til 2.2`
+:   For example, `til 2.2`
 
 :   Wrong [type](datatypes.md). Also see `limit`
 
@@ -521,14 +521,14 @@ type/attr error amending file
 [](){#u-fail}
 u-fail
 
-:   E.g. `` `u#2 2``
+:   For example, `` `u#2 2``
 
 :   Invalid attempt to set unique or parted [attribute](../ref/set-attribute.md)
 
 [](){#unmappable}
 unmappable
 
-:   E.g.
+:   For example:
     ```q
     t:([]sym:`a`b;a:(();()))
     .Q.dpft[`:thdb;.z.d;`sym;`t]
@@ -539,7 +539,7 @@ unmappable
 [](){#unrecognized-key-format}
 unrecognized key format
 
-:   E.g. ``-36!(`:kf;"pwd")``
+:   For example, ``-36!(`:kf;"pwd")``
 
 :   Master keyfile format not recognized
 
@@ -581,7 +581,7 @@ view
 [](){#wsfull}
 wsfull
 
-:   E.g. `999999999#0`
+:   For example, `999999999#0`
 
 :   [`malloc`](https://en.wikipedia.org/wiki/C_dynamic_memory_allocation) failed, or ran out of swap (or addressability on 32-bit).
     The params also reported are intended to help KX diagnose when assisting clients, and are subject to change.
@@ -589,14 +589,14 @@ wsfull
 [](){#wsm}
 wsm
 
-:   E.g. `010b wsum 010b`
+:   For example, `010b wsum 010b`
 
 :   Alias for `nyi` for `wsum` prior to V3.2
 
 [](){#XXX}
 XXX
 
-:   E.g. `delete x from system "d";x`
+:   For example, `delete x from system "d";x`
 
 :   Value error (`XXX` undefined)
 
@@ -611,7 +611,7 @@ error        | explanation
 [](){#Bad-CPU-Type}Bad CPU Type | Tried to run 32-bit interpreter in macOS 10.15+
 [](){#XXX:YYY}`XXX:YYY`    | `XXX` is from kdb+, `YYY` from the OS
 
-`XXX` from addr, close, conn, p(from `-p`), snd, rcv or (invalid) filename, e.g. ``read0`:invalidname.txt``
+`XXX` from addr, close, conn, p(from `-p`), snd, rcv or (invalid) filename, for example ``read0`:invalidname.txt``
 
 
 
@@ -656,9 +656,9 @@ License-related errors are reported with the prefix `licence error: ` since V4.0
 
 ## Handling errors
 
-Use system command [`\` (abort)](syscmds.md#terminate) to clear one level off the execution stack.
+Use system command [`\` (terminate)](syscmds.md#terminate) to clear one level off the execution stack.
 
-Keyword [`exit`](../ref/exit.md) terminates the kdb+ process.
+Use the keyword [`exit`](../ref/exit.md) to terminate the kdb+ process.
 
 Use hook [`.z.exit`](../ref/dotz.md#zexit-action-on-exit) to set a callback on process exit.
 

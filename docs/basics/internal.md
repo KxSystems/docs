@@ -1,13 +1,14 @@
 ---
-title: Internal functions | Language | kdb+ and q documentation
-description: The operator ! with a negative integer as left-argument calls an internal function.
+title: Internal functions | Reference | kdb+ and q documentation
+description: The operator ! with a negative integer as its left argument calls an internal function.
+author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
 # :fontawesome-solid-triangle-exclamation: Internal functions
 
 
 
 
-The operator `!` with a negative integer as left argument calls an internal function.
+The operator `!` with a negative integer as its left argument calls an internal function.
 
 <div markdown="1" class="typewriter">
 [0N!x](#0nx-show)        show                          Replaced:
@@ -18,7 +19,7 @@ The operator `!` with a negative integer as left argument calls an internal func
 [-11!](#-11-streaming-execute)        streaming execute             -6!   [eval](../ref/eval.md)
 [-14!x](#-14x-quote-escape)       quote escape                  -7!   [hcount](../ref/hcount.md)
 [-16!x](#-16x-ref-count)       ref count                     -12!  [.Q.host](../ref/dotq.md#host-ip-to-hostname)
-[-18!x](#-18x-compress-bytes)       compress bytes                -13!  [.Q.addr](../ref/dotq.md#addr-iphost-as-int)
+[`-18!x`](#-18x-compress-bytes)       compress bytes                -13!  [.Q.addr](../ref/dotq.md#addr-iphost-as-int)
 [-21!x](#-21x-compressionencryption-stats)       compression/encryption stats  -15!  [md5](../ref/md5.md)
 [-22!x](#-22x-uncompressed-length)       uncompressed length           -19!  [set](../ref/get.md#set)
 [-23!x](#-23x-memory-map)       memory map                    -20!  [.Q.gc](../ref/dotq.md#gc-garbage-collect)
@@ -34,12 +35,9 @@ The operator `!` with a negative integer as left argument calls an internal func
 
 !!! warning "Internal functions are for use by language implementors."
 
-    They are [exposed infrastructure](exposed-infrastructure.md)
-    and may be redefined in subsequent releases.
+    They are [exposed infrastructure](exposed-infrastructure.md) and may be redefined in subsequent releases. They also allow new language features to be tried on a provisional basis.
 
-    They also allow new language features to be tried on a provisional basis.
-
-    Where they are replaced by keywords or utilities, **use the replacements**.
+    Where keywords or utilities replace them, **use the replacements**.
 
 [![Neal Stephenson thinks it’s cute to name his labels 'dengo'](../img/goto.png "Neal Stephenson thinks it’s cute to name his labels 'dengo'")](https://xkcd.com/292/)
 _xkcd.com_
@@ -47,15 +45,12 @@ _xkcd.com_
 
 ## `0N!x` (show)
 
-The identity function.
-Returns `x` after writing it to the console.
-
-An essential tool for debugging.
+The identity function. Returns `x` after writing it to the console. An essential tool for debugging.
 
 
 ## `-4!x` (tokens)
 
-Returns the list of q tokens found in string `x`. (Note the q parsing of names with embedded underscores.)
+Returns the list of q tokens found in string `x`. (Note how q parses names with embedded underscores.)
 
 ```q
 q)-4!"select this from that"
@@ -67,7 +62,7 @@ q)-4!"select this from that"
 ," "
 "that"
 
-q)-5!"select this from that" / compare with −5!
+q)-5!"select this from that" / compare with -5!
 ?
 `that
 ()
@@ -82,12 +77,11 @@ q)-4!"a variable named aa_bb"
 "named"
 ," "
 "aa_bb"
-q)
 ```
 
-!!! warning 
+!!! warning "Don't use `-4!` with input over 2 GB in length (`0Wi`)"
 
-    Should not be used with input data over 2GB in length (0Wi). Returns domain error with this condition since 4.1 2022.04.15.
+    It signals a `domain` error since 4.1 2022.04.15.
 
 ## `-8!x` (to bytes)
 
@@ -95,7 +89,7 @@ Returns the IPC byte representation of `x`.
 
 ```q
 q)-8!1 2 3
-0x010000001a000000060003000000010000000200000003000000
+0x0100000026000000070003000000010000000000000002000000000000000300000000000000
 ```
 
 :fontawesome-solid-hand-point-right:
@@ -116,7 +110,7 @@ q)-9!-8!1 2 3
 
 ## `-10!x` (type enum)
 
-Resolve a [type](datatypes.md) number to an [enum](enumerations.md) vector and check if it is available.
+Resolves a [type](datatypes.md) number to an [enum](enumerations.md) vector and checks whether it is available.
 
 ```q
 q)-10!20h
@@ -126,13 +120,13 @@ q)vv:`ee$`a`a`b
 q)type vv
 20h
 q)-10!20h
-0b
+1b
 ```
 
 
 ## `-11!` (streaming execute)
 
-Replay the q interpreter on messages stored in a log file.
+Replays the q interpreter on messages stored in a log file.
 
 ```syntax
 -11!x
@@ -141,7 +135,7 @@ Replay the q interpreter on messages stored in a log file.
 -11!(n;x)
 ```
 
-Where `n` is a non-negative integer and `x` is a logfile handle
+Where `n` is a non-negative integer and `x` is a file symbol of a log file,
 
 `-11!x` and `-11!(-1;x)`
 
@@ -155,8 +149,7 @@ Where `n` is a non-negative integer and `x` is a logfile handle
 
 : replays `n` chunks from top of logfile and returns the number of chunks executed
 
-Each chunk from a log is passed to [`.z.ps`](../ref/dotz.md#zps-set) for execution.
-In replaying, if the logfile references an undefined function, the function name is signalled as an error.
+kdb+ passes each chunk from a log to [`.z.ps`](../ref/dotz.md#zps-set) for execution. If the log file references an undefined function during replay, q signals the function name as an error.
 
 :fontawesome-solid-graduation-cap:
 [Log files](../kb/logging.md)
@@ -164,7 +157,7 @@ In replaying, if the logfile references an undefined function, the function name
 
 ## `-14!x` (quote escape)
 
-Handles `"` escaping in strings: used to prepare data for CSV export.
+Escapes `"` characters in strings. Used to prepare data for CSV export.
 
 
 ## `-16!x` (ref count)
@@ -172,11 +165,15 @@ Handles `"` escaping in strings: used to prepare data for CSV export.
 Returns the reference count for a variable.
 
 ```q
+q)a:til 5
 q)-16!a
-1
-q)a:b:c:d:e:1 2 3
+1i
+q)b:a
 q)-16!a
-5
+2i
+q)c:a;d:a
+q)-16!a
+4i
 ```
 
 
@@ -194,19 +191,19 @@ q)count -18!til 1000    / compressed
 3276
 ```
 
-[-9!x](#-9x-from-bytes) can be used to uncompress and deserialise.
+You can use [`-9!x`](#-9x-from-bytes) to uncompress and deserialize.
 
 ```q
-q)a:til 1000           / original data to convert 
-q)x:-18!a              / serialize and compression to bytes using IPC serialisation
-q)a~-9!x               / test if deserialised version is same as original
+q)a:til 1000           / original data to convert
+q)x:-18!a              / serialize and compress to bytes using IPC serialization
+q)a~-9!x               / test whether the deserialized version matches the original
 1b
 ```
 
 :fontawesome-solid-hand-point-right:
 [`-22!x`](#-22x-uncompressed-length) (uncompressed length), [`-9!x`](#-9x-from-bytes) (from bytes), [.Q.gz](../ref/dotq.md#gz-gzip) (gzip)
 
-<!-- 
+<!--
 ## `-19!` (compress file)
 
 ```txt
@@ -215,11 +212,11 @@ q)a~-9!x               / test if deserialised version is same as original
 
 Where
 
--   `src` is the source file (filesymbol)
--   `tgt` is the target file or folder (filesymbol)
--   `lbs` is logical block size (long)
--   `alg` is compression algorithm (long)
--   `lvl` is compression level (long)
+- `src` is the source file (file symbol)
+- `tgt` is the target file or folder (file symbol)
+- `lbs` is logical block size (long)
+- `alg` is compression algorithm (long)
+- `lvl` is compression level (long)
 
 reads `src`, writes it compressed to `tgt`, and returns `tgt`.
 
@@ -245,8 +242,7 @@ q)get[`:test]~get`:ztest
 [](){#-21x-compression-stats}
 ## `-21!x` (compression/encryption stats)
 
-Where `x` is a file symbol, returns a dictionary of compression/encryption statistics for it. Encryption available since 4.0 2019.12.12.
-The dictionary is empty if the file is not compressed/encrypted.
+Where `x` is a file symbol, returns a dictionary of compression and encryption statistics for it. The dictionary is empty if the file is not compressed or encrypted. Encryption is available since 4.0 2019.12.12.
 
 ```q
 q)-21!`:ztest       / compressed
@@ -278,14 +274,12 @@ zipLevel          | 6i
 
 ## `-22!x` (uncompressed length)
 
-An optimized shortcut to obtain the length of uncompressed serialized `x`, i.e. `count -8!x`
+An optimized shortcut to obtain the length of the uncompressed serialized `x`, equivalent to `count -8!x`.
 
 ```q
 q)v:til 100000
-q)\t do[5000;-22!v]
-1
-q)\t do[5000;count -8!v]
-226
+q)-22!v
+800014
 q)(-22!v)=count -8!v
 1b
 ```
@@ -298,47 +292,46 @@ q)(-22!v)=count -8!v
 
 Since V3.1t 2013.03.04
 
-Attempts to force the object `x` to be resident in memory by hinting to the OS and/or faulting the underlying memory pages.
-Useful for triggering sequential access to the storage backing `x`.
+Attempts to force the object `x` to be resident in memory by hinting to the OS, faulting the underlying memory pages, or both. Useful for triggering sequential access to the storage backing `x`.
 
 
 ## `-25!x` (async broadcast)
 
 Since V3.4
 
-Broadcast data as an async msg to specified handles. The advantage of using `-25!(handles;msg)` over `neg[handles]@\:msg` is that `-25!msg` will serialize `msg` just once – thereby reducing CPU and memory load.
+Broadcasts data as an async message to the specified handles. The advantage of `-25!(handles;msg)` over `neg[handles]@\:msg` is that `-25!` serializes `msg` just once, which reduces CPU and memory load.
 
-Use as
+Use it as
 
 ```q
 q)-25!(handles; msg)
 ```
 
-Handles should be a vector of positive int or longs.
+`handles` must be a vector of positive ints or longs.
 
-`msg` will be serialized just once, to the lowest capability of the list of handles. I.e. if handles are connected to a mix of versions of kdb+, it will serialize limited to the types supported by the lowest version. If there is an error, no messages will have been sent, and it will return the handle whose cap caused the error.
+`msg` is serialized just once, to the lowest capability of the list of handles. For example, if the handles connect to a mix of versions of kdb+, it serializes only the types that the lowest version supports. If there is an error, no messages are sent, and `-25!` returns the handle whose capability caused the error.
 
-Just as with `neg[handles]@\:msg`, `-25!x` queues the msg as async on those handles – they don't get sent until the next spin of the main loop, or are flushed with `neg[handles]@\:(::)`.
+As with `neg[handles]@\:msg`, `-25!x` queues the message as async on those handles. It isn't sent until the next spin of the main loop, or until you flush it with `neg[handles]@\:(::)`.
 
-!!! tip "`-25!(handles; ::)` can also flush the handles"
+!!! tip "`-25!(handles;::)` also flushes the handles"
 
 Possible error scenarios:
 
--   from trying to serialize data for a handle whose remote end does not support a type, or size of the data.
+* You try to serialize data for a handle whose remote end doesn't support a type, or the size of the data. Signals `'type error serializing for handle n`, where `n` is the handle.
 
     ```q
     / connect to 2.8 and 3.4
     q)h:hopen each 5000 5001
     q)h
-    5 6i 
+    5 6i
     q)(-5) 0Ng / 2.8 does not support guid
     'type
-    q)(-6) 0Ng / 3.4 does support guid 
+    q)(-6) 0Ng / 3.4 does support guid
     q)-25!(h;0Ng)
     'type error serializing for handle 5
     ```
 
--   an int is passed which is not a handle
+* You pass an int that isn't a handle:
 
     ```q
     q)-25!(7 8;0Ng)
@@ -349,8 +342,7 @@ Possible error scenarios:
 
 ## `-26!x` (SSL)
 
-View TLS settings on current process.
-Since V3.4 2016.05.12.
+Shows the TLS settings of the current process. Since V3.4 2016.05.12.
 
 ```q
 q)(-26!)[]
@@ -380,9 +372,7 @@ Where
 -   `x` is an int atom
 -   `y` is a float
 
-returns `y` as a string or strings formatted as a float to `x` decimal places.
-(Since V3.6 2018.09.26.)
-It is atomic and doesn’t take [`\P`](syscmds.md#p-precision) into account. For example:
+returns `y` as a string or strings formatted as a float to `x` decimal places. (Since V3.6 2018.09.26.) It is atomic and doesn’t take [`\P`](syscmds.md#p-precision) into account. For example:
 
 ```q
 q)-27!(3i;0 1+123456789.4567)
@@ -393,6 +383,7 @@ q)-27!(3i;0 1+123456789.4567)
 This is a more precise, built-in version of [`.Q.f`](../ref/dotq.md#f-precision-format) but uses IEEE754 rounding:
 
 ```q
+q)\P 17
 q).045
 0.044999999999999998
 q)-27!(2i;.045)
@@ -401,12 +392,12 @@ q).Q.f[2;.045]
 "0.05"
 ```
 
-You might want to apply a rounding before applying `-27!`.
+Consider rounding before you apply `-27!`.
 
 
 ## `-30!x` (deferred response)
 
-Defer response to a sync message. Since V3.6 2018.05.18.
+Defers the response to a sync message. Since V3.6 2018.05.18.
 
 `-30!(::)` 
 
@@ -420,9 +411,10 @@ Defer response to a sync message. Since V3.6 2018.05.18.
 
 : responds to the deferred sync call with the contents of `msg`
 
-A `'domain` error will returned if the handle is not  a member of [`.z.W`](../ref/dotz.md#zw-handles).
+`-30!` signals a `domain` error if the handle isn't a member of [`.z.W`](../ref/dotz.md#zw-handles).
 
-Using a handle that is not expecting a response message will return an error, for example:
+Using a handle that isn't expecting a response message also signals an error, for example:
+
 ```q
 q)key .z.W / list of socket handles being monitored by kdb+ main thread
 , 8i
@@ -442,7 +434,7 @@ q)-30!(8i;0b;`hello`world) / try to send a response of (0b;`hello`world)
 -33!x
 ```
 
-where `x` is a string, returns its SHA-1 hash as a list of strings of hex codes.
+Where `x` is a string, returns its SHA-1 hash as a byte list.
 
 ```q
 q)raze string -33!"mypassword"
@@ -452,8 +444,7 @@ q)raze string -33!"mypassword"
 :fontawesome-solid-book-open:
 Command-line options [`-u`](cmdline.md#-u-usr-pwd-local) and [`-U`](cmdline.md#-u-usr-pwd)
 
-
-## `-36!` Load master key
+## `-36!` (load master key)
 
 ```syntax
 -36!(::)    / since 4.1 2024.03.12 and 4.0 2024.03.02
@@ -469,21 +460,20 @@ Where
 
 `-36!(::)`
 
-Expose whether a key has already been loaded, returning 0b or 1b accordingly.
+: returns `1b` if a key has already been loaded, otherwise `0b`.
 
-`-36!(x;y) and -36!(x;y;z)`
+`-36!(x;y)` and `-36!(x;y;z)`
 
-loads and validates the master key into memory as the key to use when decrypting or encrypting data on disk.
+: loads and validates the master key into memory as the key to use when decrypting or encrypting data on disk.
 
 :fontawesome-solid-graduation-cap:
 [Create master key](../kb/dare.md#configuration)
 
 !!! warning "Iteration count"
 
-    The iteration count of the key must be 50000, otherwise you will get an "Invalid password" error when trying to load the key.
+    The iteration count of the key must be 50000, otherwise loading the key signals an `Invalid password` error.
 
-Expect this call to take about 500 milliseconds to execute.
-It can be executed from handle 0 only.
+This call takes about 500 milliseconds to execute. You can run it from handle 0 only.
 
 Signals errors:
 ```txt
@@ -495,8 +485,7 @@ Restricted                      must be executed under handle 0
 Unrecognized key format         master key file format unrecognized
 ```
 
-`z` indicates unlock/lock. To reload using a new key, unlock using current key and then proceed with the new key. 
-If load is attempted while locked, it throws `'DARE key locked`.
+`z` indicates unlock or lock. To reload with a new key, unlock with the current key, and then proceed with the new key. Attempting a load while locked signals `DARE key locked`.
 
 
 ## `-38!x` (socket table)

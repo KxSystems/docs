@@ -1,6 +1,8 @@
 ---
 title: ceiling | Reference | kdb+ and q documentation
-description: ceiling is a q keyword that returns the least integer greater than its numeric argument.
+description: ceiling is a q keyword that returns the least integer greater than or equal to its numeric argument.
+author: KX Systems, Inc., a subsidiary of KX Software Limited
+keywords: ceiling, kdb+, math, mathematics, minimum, q
 ---
 # `ceiling`
 
@@ -10,13 +12,22 @@ _Round up_
 ceiling x      ceiling[x]
 ```
 
-Returns the least integer greater than or equal to boolean or numeric `x`.
+Returns the least integer greater than or equal to boolean, byte, char, or numeric `x`. Short, int, and long arguments are returned unchanged; a boolean, byte, or char returns an int.
 
 ```q
 q)ceiling -2.1 0 2.1
 -2 0 3
 q)ceiling 01b
 0 1i
+```
+
+The result of `ceiling` on a real or float is a long. Values outside the range of a long return a null.
+
+```q
+q)ceiling 2.5 0n
+3 0N
+q)ceiling 1e20
+0N
 ```
 
 `ceiling` is a [multithreaded primitive](../kb/mt-primitives.md).
@@ -67,8 +78,6 @@ For the character codes of the datatypes, refer to [Datatypes](../basics/datatyp
 domain b g x h i j e f c s p m d z n u v t
 range  i . i h i j j j i . . . . . . . . .
 ```
-
-Range: `hij`
 
 ----
 

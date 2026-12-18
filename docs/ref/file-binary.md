@@ -10,7 +10,7 @@ _Read and parse, or write bytes_
 
 > There are 10 types of people: those who use binary arithmetic and those who don’t.
 
-## Read Binary
+## Read binary
 
 ```syntax
 x 1: y     1:[x;y]
@@ -18,14 +18,14 @@ x 1: y     1:[x;y]
 
 Where
 
-* `x` is either a
+* `x` is either:
     * 2-item list (a string of [types](#column-types-and-widths) and an int vector of widths) to parse as little-endian
     * 2-item list (an int vector of widths and a string of [types](#column-types-and-widths)) to parse as big-endian
-* `y` is either a
-    * file symbol to repeatedly read all available records (specified by `x`) from a file
-    * 3-element list containing the file (symbol), offset (long), and length (long). Enables repeatedly reading all available records (specified by `x`) from a file, which stops after the given byte length, starting 'offset' bytes from the start of the file.
+* `y` is either:
+    * file symbol, to read repeatedly all available records (specified by `x`) from a file
+    * 3-item list of file symbol, offset (long) and length (long), to read repeatedly all available records (specified by `x`) from a file, starting `offset` bytes from the start of the file and stopping after the given byte length
     * string
-    * byte sequence
+    * byte list
 
 returns the content of `y` as a matrix.
 
@@ -40,7 +40,7 @@ q).Q.s1 pi                                          / 1×1 matrix
 ",,3.141593"
 ```
 
-Read two records containing an integer, a character and a short from a byte sequence. Note the integer is read with a 4-byte width, the character with 1 byte and the short with 2 bytes. (When reading byte sequences, recall that a byte is 2 hex digits.)
+Read two records containing an integer, a character and a short from a byte list. The integer is read with a 4-byte width, the character with 1 byte and the short with 2 bytes. A byte is 2 hex digits.
 
 ```q
 q)("ich";4 1 2)1:0x00000000410000FF00000042FFFF
@@ -61,7 +61,7 @@ q)/ Load 500000 records, 100000 at a time
 q)d:raze{("ii";4 4)1:(`:/tmp/data;x;100000)}each 100000*til 5
 ```
 
-Since 4.1t 2022.11.01,4.0 2022.12.02 quotes are no longer stripped from `y`
+Since 4.1t 2022.11.01, 4.0 2022.12.02 the operator doesn't strip quotes from `y`:
 
 ```q
 q)("**";4 4)1:"abcd\"ef\""
@@ -97,14 +97,14 @@ t        time            4
 _Q for Mortals_
 [§11.5.1 Fixed-Width Records](/q4m3/11_IO/#1151-fixed-width-records)
 
-### Multithreaded Load
+### Multithreaded load
 
-Binary load can use multiple threads when kdb+ is running in [multithreaded mode](../basics/syscmds.md#s-number-of-secondary-threads)
+Binary load can use multiple threads when you start kdb+ with secondary threads, for example with [`-s 10`](../basics/cmdline.md#-s-secondary-threads).
 
 Since 4.1t 2021.09.28.
 
 
-## Save Binary
+## Save binary
 
 ```syntax
 x 1: y     1:[x;y]
@@ -112,13 +112,13 @@ x 1: y     1:[x;y]
 
 Where
 
-- `x` is a [`filesymbol`](../basics/glossary.md#file-symbol) or (since 4.1t 2023.04.17) a 4 item list ([`filesymbol`](../basics/glossary.md#file-symbol), logical block size, compression algorithm and compression level) to write compressed data
+- `x` is a [file symbol](../basics/glossary.md#file-symbol) or (since 4.1t 2023.04.17) a 4-item list of file symbol, logical block size, compression algorithm and compression level, to write compressed data
 - `y` is data to write
 
-writes the raw bytes of `y` to [`filesymbol`](../basics/glossary.md#file-symbol) and returns it. If `filesymbol`
+writes the raw bytes of `y` to the file symbol `x` and returns it. If the file
 
-- does not exist, it is created, with any required directories
-- exists, it is overwritten
+- does not exist, `1:` creates it, with any required directories
+- exists, `1:` overwrites it
 
 ```q
 q)`:hello 1: 0x68656c6c6f776f726c64
@@ -146,7 +146,7 @@ q)type get[`:b][0]
 
 ### Compression
 
-Since 4.1t 2023.04.17 data can be compressed while writing, by including [`compression parameters`](../database/file-compression.md#compression-parameters):
+Since 4.1t 2023.04.17, to compress data while writing, include [compression parameters](../database/file-compression.md#compression-parameters):
 
 ```q
 q)(`:file;17;2;9)1:100#0x0

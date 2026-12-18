@@ -1,14 +1,14 @@
 ---
 title: Managing sym files | kdb+ and q documentation
-description: How the sym file enumerates a kdb+ database's symbol columns — inspecting it, migrating tables between databases over IPC, compacting it safely, and keeping it from bloating.
+description: How the sym file enumerates a kdb+ database's symbol columns — inspecting it, migrating tables between databases over IPC, compacting it safely, keeping it from bloating, and when to give tables sym files of their own.
 date: December 2026
 author: KX Systems, Inc., a subsidiary of KX Software Limited
-keywords: kdb+, q, sym file, symbol, enumeration, .Q.en, .Q.ens, compaction, migration, IPC, sym bloat
+keywords: kdb+, q, sym file, symbol, enumeration, .Q.en, .Q.ens, .Q.dpfts, compaction, migration, IPC, sym bloat, table-level sym file, query performance
 ---
 
 # Managing sym files
 
-_This page explains the **sym file** that every splayed or partitioned kdb+ database depends on: how to inspect it, how to move tables between databases without corrupting them, how to compact it safely, and how to stop it growing out of hand._
+_This page explains the **sym file** that every splayed or partitioned kdb+ database depends on: how to inspect it, how to move tables between databases without corrupting them, how to compact it safely, how to stop it growing out of hand, and when to give tables sym files of their own._
 
 A symbol column on disk does not store text. Each distinct symbol is stored once in the database's **sym file**, and the column stores an integer index into it. That is what makes symbol columns compact and comparisons fast — and it is also why the sym file is the single most important file in the database. Lose it and every symbol column becomes meaningless integers.
 
@@ -164,7 +164,7 @@ q)get `:hdb_manual/manualSym
 `AAPL`GOOG`MSFT
 ```
 
-This is the tidy route to the per-table sym files discussed under [keep sym files healthy](#keep-sym-files-healthy), since each table can enumerate against a domain of its own.
+This is the tidy route to [table-level sym files](#table-level-sym-files), since each table can enumerate against a domain of its own.
 
 ### Keep each column on one domain
 
@@ -354,12 +354,14 @@ The backup `zym` is still there. Keep it until you are satisfied, then remove it
 
 ### Avoid sym bloat
 
-**Sym bloat** is a sym file grown to millions of entries, most of them rarely or never referenced. It costs on two fronts: enumerating a new batch means checking it against a larger domain, and the file is [read onto the heap every time the database is loaded](loading-db.md#objects-in-the-database-root) rather than being memory-mapped, so every process pays for it in resident memory.
+**Sym bloat** is a sym file grown to millions of entries, most of them rarely or never referenced. It costs on three fronts: enumerating a new batch means checking it against a larger domain, the file is [read onto the heap every time the database is loaded](loading-db.md#objects-in-the-database-root) rather than being memory-mapped, so every process pays for it in resident memory, and queries slow down.
 
-Two habits prevent it:
+The query cost is the least obvious. A query that filters a parted (`p#`) symbol column, the usual layout of the `sym` column of a partitioned table, looks up each symbol it filters by in the sym file, once for every partition. With a bloated sym file such a query can be an order of magnitude slower, and a filter on a list of symbols even more. Applying the unique attribute to the loaded sym file, with ``sym:`u#sym``, makes the lookup fast again, at the cost of building it in every process after every load.
+
+Two habits prevent bloat:
 
 - **Do not enumerate high-cardinality data.** A column of order IDs or request GUIDs has no repetition to exploit, so enumeration buys nothing and the domain grows without limit. Use strings or [GUIDs](../basics/datatypes.md#guid) instead.
-- **Give tables their own domains** where they don't need to share, using [`.Q.ens`](#enumerate-against-a-named-domain).
+- **Give tables their own sym files** where they don't need to share, as described in [table-level sym files](#table-level-sym-files).
 
 ### Never compress a sym file
 
@@ -372,13 +374,29 @@ q).Q.en[`:.; ([] sym:enlist`BRANDNEW; v: 1)]
 
 That breaks the next write-down. When [compressing a database](file-compression.md#compress-an-existing-database), exclude the sym file.
 
-!!! tip "Reduce risk with several sym files"
+## Table-level sym files
 
-    One global sym file is a single point of failure: corrupt it and every table in the database becomes unreadable. Giving each table — or each small group of related tables — its own domain limits the damage to that table, reduces contention when several processes enumerate at once, and makes individual tables safe to move between databases.
+A database doesn't need one sym file for everything. Each table, or each group of tables, can enumerate against a sym file of its own, named after the table, such as `sym_trade`. Write it with [`.Q.ens`](#enumerate-against-a-named-domain) or [`.Q.dpfts`](../ref/dotq.md#dpfts-save-table-with-symtable) instead of `.Q.en` and `.Q.dpft`, which always use `sym`.
 
-    Several sym files do not stop the growth. Each sym file still only grows, and collects symbols that nothing references any more. What changes is the scope: a column of high-cardinality data bloats only its own sym file, and each sym file can be compacted on its own.
+### Advantages
 
-    The cost is that a symbol used by two tables is stored in both sym files, and there are more files to load and back up. Comparisons and joins across domains still match by symbol, but [match, join and grouping behave differently](../basics/enumerations.md#several-domains). Decide per database which matters more, and whatever you choose, [keep each column on one domain](#keep-each-column-on-one-domain).
+- **Bloat stays local.** A sym file still only grows, but a column of high-cardinality data now bloats only the sym file of its own table, and each sym file can be compacted on its own.
+- **Queries are often faster.** The sym file of one table is smaller than one shared by all of them, so the lookup described in [avoid sym bloat](#avoid-sym-bloat) is cheaper.
+- **Damage stays local.** One shared sym file is a single point of failure: corrupt it and every table in the database becomes unreadable. With a sym file per table, the damage is limited to that table.
+- **Less contention, easier moves.** Processes that write different tables no longer extend the same file, and a table can move to another database with its own sym file.
+
+### Disadvantages
+
+- **Some joins are slower.** Enumerations over different domains compare and join by symbol, which gives the right answer, but a join on a symbol key, such as [`lj`](../ref/lj.md), is slower when the two tables use different sym files.
+- **Behavior differs across domains.** [Match, join and grouping](../basics/enumerations.md#several-domains) treat enumerations over different domains as different values.
+- **More files.** A symbol used by two tables is stored in both sym files, and there are more files to load and back up.
+- **Every writer must use the right sym file.** A writer that still calls `.Q.en` enumerates new partitions against `sym`, and the table ends up with [a column on two domains](#keep-each-column-on-one-domain).
+
+### Recommendation
+
+Give tables that are often joined on a symbol column, such as `trade` and `quote`, one sym file between them. For the other tables, prefer a sym file per table. Which tables are joined changes over time, and a shared sym file is harder to undo than a slower join: once the shared file has bloated, splitting it means rewriting every column that uses it.
+
+To move an existing table to a sym file of its own, re-enumerate its columns in every partition, as described in [switching the domain of a column](atomicity.md#switching-the-domain-of-a-column).
 
 ## Next steps
 

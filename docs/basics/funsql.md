@@ -1,17 +1,15 @@
 ---
 title: Functional qSQL | Basics | kdb+ and q documentation
-description: The functional forms of delete, exec, select and update are particularly useful for programmatically-generated queries, such as when column names are dynamically produced.
+description: The functional forms of delete, exec, select and update are particularly useful for programmatically generated queries, such as when column names are dynamically produced.
 keywords: delete, exec, functional, kdb+, q, select, sql, update
 author: [Peter Storeng, Stephen Taylor, Simon Shanks]
 ---
 # Functional qSQL
 
-
-
-
-The functional forms of [`delete`](../ref/delete.md), [`exec`](../ref/exec.md), [`select`](../ref/select.md) and [`update`](../ref/update.md) are particularly useful for programmatically-generated queries, such as when column names are dynamically produced. 
+The functional forms of [`delete`](../ref/delete.md), [`exec`](../ref/exec.md), [`select`](../ref/select.md) and [`update`](../ref/update.md) are particularly useful for programmatically generated queries, such as when column names are dynamically produced. 
 
 Functional form is an alternative to using a [qSQL template](qsql.md) to construct a query. For example, the following are equivalent:
+
 ```q
 q)select n from t
 q)?[t;();0b;(enlist `n)!enlist `n]
@@ -20,8 +18,6 @@ q)?[t;();0b;(enlist `n)!enlist `n]
 !!! info "Performance"
 
     The q interpreter parses `delete`, `exec`, `select`, and `update` into their equivalent functional forms, so there is no performance difference.
-
-
 
 The functional forms are
 
@@ -86,7 +82,7 @@ b  60 6.6
 c  70 7.7
 ```
 
-Note above that 
+In the example above:
 
 -   the columns `c1` and `c2` appear as symbol atoms
 -   the symbol vector `` `b`c`` appears as ``enlist[`b`c]``
@@ -135,7 +131,7 @@ y   | 15 29
 :fontawesome-solid-book:
 [`select`](../ref/select.md)
 
-Following is the equivalent functional form. Note the use of [`enlist`](../ref/enlist.md) to create singletons, ensuring that appropriate entities are lists.
+The equivalent functional form uses [`enlist`](../ref/enlist.md) to create singletons, so that the entities are lists.
 
 ```q
 q)c: ((>;`p;0);(in;`n;enlist `x`y))
@@ -337,11 +333,11 @@ b| ,20      ,2.2
 c| 30 30    3.3 3.3
 
 q)?[t;();`c1;`m2`s3!((max;`c2);(sum;`c3))]  / exec m2:max c2,s3:sum c3 by c1 from t
- | m2  s3
--| -----------
-a| 40  8.64159
-b| 20  2.2
-c| 30  6.6
+ | m2 s3
+-| ----------
+a| 40 8.64159
+b| 20 2.2
+c| 30 6.6
 ```
 
 
@@ -629,12 +625,12 @@ q)parse "select sym,price,size from trade where price>50"
 `sym`price`size!`sym`price`size
 ```
 
-As we know, `parse` produces a parse tree and since some of the elements may themselves be parse trees we can’t immediately take the output of parse and plug it into the form `?[t;c;b;a]`. After a little playing around with the result of `parse` you might eventually figure out that the correct functional form is as follows.
+`parse` produces a parse tree, and some of its elements can themselves be parse trees, so you can’t plug its output straight into the form `?[t;c;b;a]`. With some experimenting with the result of `parse` you can work out the correct functional form:
 
 ```q
 q)funcQry:?[`trade;enlist(>;`price;50);0b;`sym`price`size! `sym`price`size]
 
-q)strQry:select sym,price,size from trade where price>50 q)
+q)strQry:select sym,price,size from trade where price>50
 q)funcQry~strQry
 1b
 ```
@@ -645,27 +641,25 @@ This, however, becomes more difficult as the query statements become more comple
 q)parse "select count i from trade where 140>(count;i) fby sym"
 ?
 `trade
-,,(>;140;(k){@[(#y)#x[0]0#x
-1;g;:;x[0]'x[1]g:.=y]};(enlist;#:;`i);`sym))
+,,(>;140;(k){$[(#x 1)=#y;@[(#y)#x[0]0#x 1;g;:;x[0]'x[1]g:.=y];'`length]};(enlist;#:;`i);`sym))
 0b
 (,`x)!,(#:;`i)
 ```
 
 In this case, it is not obvious what the functional form of the above query should be, even after applying `parse`.
 
-There are three issues with this parse-and-“by eye” method to convert to the equivalent functional form. We will cover these in the next three subsections.
+There are three issues with this parse-and-“by eye” method to convert to the equivalent functional form. The next three subsections cover them.
 
 
 #### Parse trees and eval
 
-The first issue with passing a `select` query to `parse` is that each returned item is in unevaluated form. As [discussed here](parsetrees.md#eval-and-value), simply applying `value` to a parse tree does not work. However, if we evaluate each one of the arguments fully, then there would be no nested parse trees. We could then apply `value` to the result:
+The first issue with passing a `select` query to `parse` is that each returned item is in unevaluated form. As [discussed here](parsetrees.md#eval-and-value), simply applying `value` to a parse tree does not work. However, if you evaluate each of the arguments fully, there are no nested parse trees, and you can then apply `value` to the result:
 
 ```q
 q)eval each parse "select count i from trade where 140>(count;i) fby sym"
 ?
 +`sym`time`price`size!(`VOD`IBM`BP`VOD`IBM`IBM`HSBC`VOD`MS..
-,(>;140;(k){@[(#y)#x[0]0#x
-1;g;:;x[0]'x[1]g:.=y]};(enlist;#:;`i);`sym))
+,(>;140;(k){$[(#x 1)=#y;@[(#y)#x[0]0#x 1;g;:;x[0]'x[1]g:.=y];'`length]};(enlist;#:;`i);`sym))
 0b
 (,`x)!,(#:;`i)
 ```
@@ -686,15 +680,14 @@ q)value[str]~value eval each parse str
 1b
 ```
 
-In fact, since within the functional form we can refer to the table by name we can make this even clearer. Also, the first item in the result of `parse` applied to a `select` query will always be `?` (or `!` for a `delete`or `update` query) which cannot be evaluated any further. So we don’t need to apply `eval` to it.
+Within the functional form you can refer to the table by name, which makes this clearer. Also, the first item in the result of `parse` applied to a `select` query will always be `?` (or `!` for a `delete`or `update` query) which cannot be evaluated any further. So you don’t need to apply `eval` to it.
 
 ```q
 q)pTree:parse str:"select count i from trade where 140>(count;i) fby sym"
 q)@[pTree;2 3 4;eval]
 ?
 `trade
-,(>;140;(k){@[(#y)#x[0]0#x
-1;g;:;x[0]'x[1]g:.=y]};(enlist;#:;`i);`sym))
+,(>;140;(k){$[(#x 1)=#y;@[(#y)#x[0]0#x 1;g;:;x[0]'x[1]g:.=y];'`length]};(enlist;#:;`i);`sym))
 0b
 (,`x)!,(#:;`i)
 q)value[str] ~ value @[pTree;2 3 4;eval]
@@ -724,7 +717,7 @@ q)(#;3;,`a`b`c`d`e`f)
 ',
 ```
 
-In the parse tree we receive we need to somehow distinguish between k’s unary `,` (which we want to replace with `enlist`) and the binary Join operator, which we want to leave as it is.
+In the parse tree, you need to distinguish between k’s unary `,` (to replace with `enlist`) and the binary Join operator (to leave as it is).
 
 
 #### Explicit definitions in `.q` are shown in full
@@ -734,7 +727,7 @@ definition.
 
 ```q
 q)parse "fby"
-k){@[(#y)#x[0]0#x 1;g;:;x[0]'x[1]g:.=y]}
+k){$[(#x 1)=#y;@[(#y)#x[0]0#x 1;g;:;x[0]'x[1]g:.=y];'`length]}
 ```
 
 While using the k form isn’t generally a problem from a functionality perspective, it does however make the resulting functional statement difficult to read.
@@ -742,14 +735,13 @@ While using the k form isn’t generally a problem from a functionality perspect
 
 ### The solution
 
-We will write a function to automate the process of converting a `select` query into its equivalent functional form.
+The following function automates the conversion of a `select` query into its equivalent functional form.
 
 This function, `buildQuery`, will return the functional form as a string.
 
 ```q
 q)buildQuery "select count i from trade where 140>(count;i) fby sym"
-"?[trade;enlist(>;140;(fby;(enlist;count;`i);`sym));0b;
-  (enlist`x)! enlist (count;`i)]"
+"?[trade;enlist (>;140;(fby;(enlist;count;`i);`sym));0b;(enlist`x)!enlist (count;`i)]"
 ```
 
 When executed it will always return the same result as the `select` query from which it is derived:
@@ -762,7 +754,7 @@ q)value[str]~value buildQuery str
 
 And since the same logic applies to `exec`, `update` and `delete` it will be able to convert to their corresponding functional forms also.
 
-To write this function we will solve the three issues outlined above:
+To write it, solve the three issues described above:
 
 1.  parse-tree items may be parse trees
 2.  parse trees use k’s unary syntax for operators
@@ -770,7 +762,7 @@ To write this function we will solve the three issues outlined above:
 
 The first issue, where some items returned by `parse` may themselves be parse trees is easily resolved by applying `eval` to the individual items.
 
-The second issue is with k’s unary syntax for `,`. We want to replace it with the q keyword `enlist`. To do this we define a function that traverses the parse tree and detects if any element is an enlisted list of symbols or an enlisted single symbol. If it finds one we replace it with a string representation of `enlist` instead of `,`.
+The second issue is with k’s unary syntax for `,`. Replace it with the q keyword `enlist`. To do this, define a function that traverses the parse tree and detects whether any element is an enlisted list of symbols or an enlisted single symbol. If it finds one, it replaces `,` with a string representation of `enlist`.
 
 ```q
 ereptest:{ //returns a boolean
@@ -779,8 +771,7 @@ ereplace:{"enlist",.Q.s1 first x}
 funcEn:{$[ereptest x;ereplace x;0=type x;.z.s each x;x]}
 ```
 
-Before we replace the item we first need to check it has the
-correct form. We need to test if it is one of:
+Before replacing an item, check that it has the correct form. Test whether it is one of:
 
 -   An enlisted list of syms. It will have type `0h`, count 1 and the type of its first item will be `11h` if and only if it is an enlisted list of syms.
 -   An enlisted single sym. It will have type `11h` and count 1 if and only if it is an enlisted single symbol.
@@ -791,17 +782,18 @@ The `ereptest` function above performs this check, with `ereplace` performing th
 
     `.Q.s1` is dependent on the size of the console so make it larger if necessary.
 
-Since we are going to be checking a parse tree which may contain parse trees nested to arbitrary depth, we need a way to check all the elements down to the base level.
+A parse tree can contain parse trees nested to arbitrary depth, so the check must reach every element down to the base level.
 
-We observe that a parse tree is a general list, and therefore of type `0h`. This knowledge combined with the use of `.z.s` allows us to scan a parse tree recursively. The logic goes: if what you have passed into `funcEn` is a parse tree then reapply the function to each element.
+A parse tree is a general list, and therefore of type `0h`. Together with [`.z.s`](../ref/dotz.md#zs-self), this lets `funcEn` scan a parse tree recursively: if its argument is a parse tree, it reapplies itself to each element.
 
-To illustrate we examine the following `select` query.
+As an illustration, consider the following `select` query.
 
 ```q
 q)show pTree:parse "select from trade where sym like \"F*\",not sym=`FD"
 ?
 `trade
-,((like;`sym;"F*");(~:;(=;`sym;,`FD))) 0b
+,((like;`sym;"F*");(~:;(=;`sym;,`FD)))
+0b
 ()
 
 q)x:eval pTree 2         //apply eval to Where clause
@@ -819,16 +811,14 @@ q)funcEn x
 (~:;(=;`sym;"enlist`FD"))
 ```
 
-Similarly we create a function which will replace k functions with
-their q equivalents in string form, thus addressing the third issue above.
+Similarly, define a function that replaces k functions with their q equivalents in string form. This addresses the third issue.
 
 ```q
 q)kreplace:{[x] $[`=qval:.q?x;x;string qval]}
 q)funcK:{$[0=t:type x;.z.s each x;t<100h;x;kreplace x]}
 ```
 
-Running these functions against our Where clause, we see the k
-representations being converted to q.
+Running these functions against the Where clause converts the k representations to q.
 
 ```q
 q)x
@@ -840,13 +830,14 @@ q)funcK x //replaces ~: with “not”
 ("not";(=;`sym;,`FD))
 ```
 
-Next, we make a slight change to `kreplace` and `ereplace` and combine them.
+Next, change `kreplace` and `ereplace` slightly and combine them.
 
 ```q
-kreplace:{[x] $[`=qval:.q?x;x;"~~",string[qval],"~~"]}
-ereplace:{"~~enlist",(.Q.s1 first x),"~~"}
+q)kreplace:{[x] $[`=qval:.q?x;x;"~~",string[qval],"~~"]}
+q)ereplace:{"~~enlist",(.Q.s1 first x),"~~"}
 q)funcEn funcK x
-(like;`sym;"F*") ("~~not~~";(=;`sym;"~~enlist`FD~~"))
+(like;`sym;"F*")
+("~~not~~";(=;`sym;"~~enlist`FD~~"))
 ```
 
 The double tilde here is going to act as a tag to allow us to differentiate from actual string elements in the parse tree. This allows us to drop the embedded quotation marks at a later stage inside the `buildQuery` function:
@@ -856,14 +847,14 @@ q)ssr/[;("\"~~";"~~\"");("";"")] .Q.s1 funcEn funcK x
 "((like;`sym;\"F*\");(not;(=;`sym;enlist`FD)))"
 ```
 
-thus giving us the correct format for the Where clause in a functional select. By applying the same logic to the rest of the parse tree we can write the `buildQuery` function.
+thus giving us the correct format for the Where clause in a functional select. Applying the same logic to the rest of the parse tree gives the `buildQuery` function.
 
 ```q
 q)buildQuery "select from trade where sym like \"F*\",not sym=`FD"
 "?[trade;((like;`sym;\"F*\");(not;(=;`sym;enlist`FD)));0b;()]"
 ```
 
-One thing to take note of is that since we use reverse lookup on the `.q` namespace and only want one result we occasionally get the wrong keyword back.
+Because `buildQuery` uses a reverse lookup on the `.q` namespace and keeps only one result, it occasionally returns the wrong keyword.
 
 ```q
 q)buildQuery "update tstamp:ltime tstamp from z"
@@ -880,20 +871,19 @@ These instances are rare and a developer should be able to spot when they occur.
 
 #### Fifth and sixth arguments
 
-Functional select also has ranks 5 and 6; i.e. fifth and sixth arguments.
+Functional select also has a fifth argument, which limits the rows returned, and a sixth, which sorts them. See [Rank 5](#rank-5) and [Rank 6](#rank-6).
 
 :fontawesome-regular-hand-point-right:
 _Q for Mortals_: [§9.12.1 Functional queries](/q4m3/9_Queries_q-sql/#9121-functional-select)
 
-We also cover these with the `buildQuery` function.
+The `buildQuery` function handles these arguments too.
 
 ```q
 q)buildQuery "select[10 20] from trade"
 "?[trade;();0b;();10 20]"
-q)//5th parameter included
 ```
 
-The 6th argument is a column and a direction to order the results by. Use `<` for ascending and `>` for descending.
+The sixth argument is a column and a direction to order the results by. Use `<` for ascending and `>` for descending.
 
 ```q
 q)parse"select[10;<price] from trade"
@@ -904,16 +894,9 @@ q)parse"select[10;<price] from trade"
 ()
 10
 ,(<:;`price)
-
-q).q?(<:;>:)
-`hopen`hclose
-
-q)qfind each ("<:";">:")   //qfind defined above
-hopen
-hclose
 ```
 
-We see that the k function for the 6th argument of the functional form is `<:` (ascending) or `>:` (descending). At first glance this appears to be `hopen` or `hclose`. In fact in earlier versions of q, `iasc` and `hopen` were equivalent (as were `idesc` and `hclose`). The definitions of `iasc` and `idesc` were later altered to signal a rank error if not applied to a list.
+The parse tree holds the k primitives `<:` (grade up) and `>:` (grade down). The functional form needs the q keywords `iasc` and `idesc` instead. A reverse lookup in the `.q` namespace does not return them, because `iasc` and `idesc` are not plain aliases of `<:` and `>:`: they signal a `rank` error if their argument is not a list.
 
 ```q
 q)iasc
@@ -926,9 +909,9 @@ q)iasc 7
 'rank
 ```
 
-Since the columns of a table are lists, it is irrelevant whether the functional form uses the old or new version of `iasc` or `idesc`.
+Since the columns of a table are lists, using `iasc` or `idesc` in the functional form gives the same result as the primitives.
 
-The `buildQuery` function handles the 6th argument as a special case so will produce `iasc` or `idesc` as appropriate.
+`buildQuery` handles the sixth argument as a special case and produces `iasc` or `idesc` as appropriate.
 
 ```q
 q)buildQuery "select[10 20;>price] from trade"

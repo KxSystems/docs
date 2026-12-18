@@ -1,6 +1,7 @@
 ---
 title: Add | Reference | kdb+ and q documentation
-description: A q operator that returns the sum of two numeric, boolean or temporal arguments
+description: Add is a q operator that returns the sum of two numeric, boolean or temporal arguments.
+author: KX Systems, Inc., a subsidiary of KX Software Limited
 keywords: add, kdb+, mathematics, plus, q, sum
 ---
 # `+` Add
@@ -9,8 +10,7 @@ keywords: add, kdb+, mathematics, plus, q, sum
 x+y     +[x;y]
 ```
 
-Where `x` and `y` are numerics or temporals, returns their
-sum.
+Where `x` and `y` are numerics or temporals, returns their sum.
 
 ```q
 q)2+3 4 5
@@ -31,8 +31,6 @@ ibm  | 1005 1555
 goog | 2005 380
 msoft| 3005 103
 ```
-
-Add is generally faster than [Subtract](subtract.md).
 
 `+` is a [multithreaded primitive](../kb/mt-primitives.md).
 
@@ -78,7 +76,7 @@ ghi| 6   -12
 ## Range and domains
 
 The following shows the resulting output type given the input type of `x` and `y`.
-For the character codes of the datatypes, refer to [Datatypes](../basics/datatypes.md).
+For the character codes of the datatypes, see [Datatypes](../basics/datatypes.md).
 
 ```txt
     b g x h i j e f c s p m d z n u v t
@@ -105,7 +103,7 @@ t | t . t t t t t f t . p p p z n t t t
 
 Range: `defijmnptuvz`
 
-For example, adding an integer and a long results in a long.
+For example, adding an int and a long returns a long.
 
 ```q
 q)type 55

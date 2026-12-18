@@ -5,9 +5,7 @@ author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
 # `$` Tok
 
-
 _Interpret a string as a data value_
-
 
 ```syntax
 x$y    $[x;y]
@@ -15,8 +13,8 @@ x$y    $[x;y]
 
 Where
 
--   `y` is a **string**
--   `x` is a **non-positive short or upper-case char** as below (or the null symbol as a synonym for `"S"`)
+- `y` is a **string**
+- `x` is a **non-positive short or upper-case char** as below (or the null symbol as a synonym for `"S"`)
 
 returns `y` as an atom value interpreted according to `x`.
 
@@ -50,7 +48,6 @@ A left argument of `0h` or `"*"` returns the `y` string unchanged.
 
 Where `x` is a **positive or zero short**, a **lower-case char**, **`"*"`**, or a non-null **symbol**, see [Cast](cast.md).
 
-
 ```q
 q)"E"$"3.14"
 3.14e
@@ -68,7 +65,7 @@ q)"P"$"2015-10-28D03:55:58.6542"
 
 ## Outside of domain
 
-Parsing values outside of the types domain returns null.
+Parsing a value outside the domain of the type returns null.
 
 ```q
 q)"H"$"32768"
@@ -81,7 +78,7 @@ q)"D"$"2147483648"
 
 !!! note "Changes since 4.1t 2021.09.03,4.0 2021.10.01"
 
-    Short converts to 0Nh instead of +/-0Wh 
+    Short converts to 0Nh instead of +/-0Wh
 
 ## Iteration
 
@@ -104,10 +101,9 @@ q)"B"$'"   Y  "
 000100b
 ```
 
-
 ## Symbols
 
-!!! tip Use "Use the null symbol as a shorthand left argument for `"S"`."
+!!! tip "Use the null symbol as a shorthand left argument for `"S"`."
 
 ```q
 q)"S"$"hello"
@@ -123,10 +119,9 @@ q)`$"   IBM   "
 `IBM
 ```
 
-
 ## Truthy characters
 
-Certain characters are recognized as boolean True:
+Tok recognizes the characters `1`, `t`, `T`, `x`, `X`, `y` and `Y` as boolean true:
 
 ```q
 q)"B"$(" Y ";"    N ")
@@ -147,7 +142,6 @@ q)"b"$" ",.Q.an
 1111111111111111111111111111111111111111111111111111111111111111b
 ```
 
-
 ## IP address
 
 ### IPv4 address as int
@@ -160,7 +154,7 @@ q)"I"$"192.168.1.34" /an IP address as an int
 [`.Q.addr`](dotq.md#addr-iphost-as-int) (IP/host as int),
 [`.Q.host`](dotq.md#host-ip-to-hostname) (IP to hostname)
 
-### IPv4 address as guid
+### IPv4 address as GUID
 
 Available since 3.6 2017.09.26.
 
@@ -169,7 +163,7 @@ q)"G"$"192.0.2.1"
 00000000-0000-0000-0000-ffffc0000201
 ```
 
-### IPv6 address as guid
+### IPv6 address as GUID
 
 Available since 3.6 2017.09.26.
 
@@ -182,7 +176,8 @@ q)"G"$"::8A2E:0370:7334"
 00000000-0000-0000-0000-8a2e03707334
 ```
 
-Representations of an IPv4 address using IPv6 formatting:
+The following representations of an IPv4 address use IPv6 formatting:
+
 ```q
 q)"G"$"::FFFF:192.0.2.1"
 00000000-0000-0000-0000-ffffc0000201
@@ -205,7 +200,7 @@ q)"T"$"123456123987654"
 
 ### Unix timestamps
 
-(from seconds since Unix epoch), string with 9…11 digits:
+Tok parses a string of 9 to 11 digits as seconds since the Unix epoch:
 
 ```q
 q)"P"$"10129708800"
@@ -214,7 +209,7 @@ q)"P"$"00000000000"
 1970.01.01D00:00:00.000000000
 ```
 
-If these digits are followed by a `.` Tok will parse what follows `.` as parts of second, e.g.
+If a `.` follows these digits, Tok parses what follows it as fractions of a second.
 
 ```q
 q)"P"$"10129708800.123456789"
@@ -229,7 +224,7 @@ q)"PZ"$\:"20191122-11:11:11.123"
 
 ## Date formats
 
-`"D"$` will Tok dates with varied formats:
+`"D"$` parses dates in the following formats:
 
 ```txt
 [yy]yymmdd

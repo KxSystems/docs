@@ -6,13 +6,13 @@ keywords: equal, kdb+, q
 ---
 # `=` Equal
 
-
+_Flag where two values are equal_
 
 ```syntax
 x=y    =[x;y]
 ```
 
-Returns `1b` where (atoms of) `x` and `y` are equal.
+Returns `1b` where the atoms of `x` and `y` are equal.
 
 ```q
 q)(3;"a")=(2 3 4;"abc")
@@ -20,10 +20,10 @@ q)(3;"a")=(2 3 4;"abc")
 100b
 ```
 
-Equal is an atomic function.
+Equal is an [atomic function](../basics/atomic.md).
 
----
- 
+----
+
 [Not Equal `<>`](not-equal.md)
 <br>
  

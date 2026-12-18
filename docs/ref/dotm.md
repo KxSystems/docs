@@ -7,16 +7,9 @@ keywords: appdirect, dax, memory, thread
 ---
 # The `.m` namespace
 
-## Modules
-
-From kdb+ 5.0 onwards, the `.m` namespace was repurposed to hold the local namespaces of modules. 
-Objects in the new `.m` namespace should not be accessed directly but only by using the interface provided by the respective module.
-
-Existing code that uses `.m` for [`memory domains`](#memory-backed-files) will not work in kdb+ 5.0+ and should be updated to remove this usage to avoid unexpected issues.
-
 ## Memory backed files
 
-V4.0 only (since 2020.03.17). For V5.0 and above see [`modules`](#modules).
+Since V4.0 2020.03.17.
 
 Memory can be backed by a filesystem, allowing use of DAX-enabled filesystems as a non-persistent memory extension for kdb+.
 

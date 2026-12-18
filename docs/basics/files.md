@@ -1,19 +1,20 @@
 ---
-title: File system | Basics | kdb+ and q documentation
-description: Operators and keywords for using the file system
+title: File system | Reference | kdb+ and q documentation
+description: The operators and keywords that read, write, and manage files, either as one-shot operations or through persistent connections.
+author: KX Systems, Inc., a subsidiary of KX Software Limited
 keywords: file, kdb+, q
 ---
 # :fontawesome-solid-database: File system
 
 
-kdb+ communicates with the filesystem through
+kdb+ communicates with the file system through
 
 -   one-shot operations
 -   handles to persistent connections
 
 Handles are more efficient for multiple operations on a file.
 
-!!! info "File paths are displayed separated with forward slashes, regardless of the operating system."
+!!! info "kdb+ displays file paths with forward slashes, regardless of the operating system."
 
 
 ## :fontawesome-solid-thumbs-up: One-shot operations
@@ -41,7 +42,7 @@ Handles are more efficient for multiple operations on a file.
 
 ### Setting and getting
 
-Keywords [`set` and `get`](../ref/get.md) let you treat files as variables that persist in the filesystem.
+The keywords [`set` and `get`](../ref/get.md) let you treat files as variables that persist in the file system.
 
 ```q
 q)`:data/foo`:data/bar set'(42;"thin white duke")
@@ -64,8 +65,7 @@ q)get `:data/bar
 
 ### Writing and reading
 
-Any file can be read or written as bytes (binary).
-Text-file primitives handle text files.
+You can read or write any file as bytes (binary). Text-file primitives handle text files.
 
 `0` associates with text; `1` with bytes.
 
@@ -77,7 +77,7 @@ Text-file primitives handle text files.
 [0: Save Text](../ref/file-text.md#save-text)        [1: Save Binary](../ref/file-binary.md#save-binary)
 </div>
 
-!!! tip "The [File Text operator `0:`](../ref/file-text.md) can also represent a table as strings, and interpret key-value pairs."
+!!! tip "The [File Text operator `0:`](../ref/file-text.md) can also format a table as strings, and parse key-value pairs."
 
 
 ### Tables
@@ -96,12 +96,11 @@ kdb+ uses files and directories to persist database tables.
 
 ## :fontawesome-solid-handshake-angle: Connections
 
-A persistent connection enables multiple operations on a file without repeatedly opening and closing it. 
+A persistent connection lets you perform multiple operations on a file without repeatedly opening and closing it.
 
-Opening a connection to a file returns a [handle](../basics/handles.md) to the connection. The handle takes the form of an int that is also an applicable value. 
+Opening a connection to a file returns a [handle](handles.md) to the connection. The handle is an int that is also an applicable value.
 
-System handles 0, 1, and 2 are to the console, stdout, and stderr.
-They are always open.
+The system handles 0, 1, and 2 refer to the console, stdout, and stderr. They are always open.
 
 <div markdown="1" class="typewriter">
 0 console          [hopen](../ref/hopen.md)   open a file¹
@@ -109,27 +108,25 @@ They are always open.
 2 stderr
 </div>
 
-Opening a connection to a non-existent file creates it and any missing ancestor directories.
+Opening a connection to a file that doesn't exist creates it and any missing ancestor directories.
 
-Applying the handle to data appends it to the file as bytes.
-Applying the `neg` of the handle to char data appends it as text. 
-The result of a successful operation is the positive or negative handle.
+Applying the handle to data appends the data to the file as bytes. Applying the `neg` of the handle to char data appends it as text. The result of a successful operation is the positive or negative handle.
 
 ### Text
 
 ```q
 q)key `:foo/                            / does not exist
 q)show h:hopen `:foo/bar.txt
-12i
-q)key `:foo/                            / file and dir created
-,`bar.txt
+5i
+q)key `:foo/                            / file and directory created
+`s#,`bar.txt
 
 q)neg[h] "hear the lark and hearken"
--12i
-q)-12i "to the barking of the dog fox"
--12i
+-5i
+q)-5i "to the barking of the dog fox"
+-5i
 q)neg[h] "gone to ground"
--12i
+-5i
 
 q)hclose h
 q)hcount `:foo/bar.txt
@@ -149,23 +146,20 @@ q)read0 (`:foo/bar.txt;10;20)
 
 ```q
 q)hopen ":foo/hello.dat"
-7i
-q)7i 0x68656c6c6f776f726c64
-7i
-q)hclose 7i
+5i
+q)5i 0x68656c6c6f776f726c64
+5i
+q)hclose 5i
 q)read1 `:foo/hello.dat
 0x68656c6c6f776f726c64
 ```
 
+## Relative file paths
 
-## Relative filepaths
+kdb+ looks for a relative file path in the following locations, in order:
 
-Relative filepaths are sought in the following locations, in order.
-
-1.  current directory
-1.  [`QHOME`](../basics/by-topic.md#environment)
-1.  [`QLIC`](../basics/by-topic.md#environment)
-
+1. the current directory
+1. [`QHOME`](by-topic.md#environment)
 
 ---
 :fontawesome-solid-database:

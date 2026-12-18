@@ -1,6 +1,6 @@
 ---
 title: Greater Than, At Least – Reference – kdb+ and q documentation
-description: Greater Than and At Least are q operators that compare their arguments.
+description: Greater Than and At Least are q operators that compare the underlying values of their arguments.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 keywords: comparison, greater-than, greater-than-or-equal, kdb+, q
 ---
@@ -11,7 +11,7 @@ x>y    >[x;y]
 x>=y   >=[x;y]
 ```
 
-Returns `1b` where the underlying value of `x` is greater than (or at least) that of `y`.
+Returns `1b` where the underlying value of `x` is greater than (`>`) or at least (`>=`) that of `y`.
 
 ```q
 q)(3;"a")>(2 3 4;"abc")
@@ -22,7 +22,7 @@ q)(3;"a")>=(2 3 4;"abc")
 100b
 ```
 
-With booleans:
+Comparing booleans:
 
 ```q
 q)0 1 >/:\: 0 1
@@ -43,7 +43,7 @@ q)(10;20 30)>(50 -20;5)
 11b
 ```
 
-They apply to [dictionaries and tables](../basics/math.md#dictionaries-and-tables).
+They also apply to [dictionaries and tables](../basics/math.md#dictionaries-and-tables).
 
 ```q
 q)k:`k xkey update k:`abc`def`ghi from t:flip d:`a`b!(10 -21 3;4 5 -6)
@@ -99,4 +99,5 @@ Range: `b`
 [Less Than, Up To](less-than.md)
 <br>
 
-[Comparison](../basics/comparison.md)
+[Comparison](../basics/comparison.md),
+[Mathematics](../basics/math.md)

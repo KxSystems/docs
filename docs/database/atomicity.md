@@ -1,9 +1,9 @@
 ---
 title: Atomicity, Integrity, and Durability | kdb+ and q documentation
-description: Why set is atomic for a single file but not for a splayed table, what a partially written splayed table or partition looks like, what a query sees while a table is appended to and how a committed row count keeps queries consistent, the staging-and-symlink pattern that publishes a complete write in one step, why an interrupted on-disk sort silently misaligns rows and how to sort a copy instead, the safe order for adding, deleting, renaming and reordering columns and tables, how to delete files safely on NFS, and what fsync adds against a crash.
+description: Why set is atomic for a single file but not for a splayed table, what a partially written splayed table or partition looks like, what a query sees while a table is appended to and how a committed row count keeps queries consistent, the staging-and-symlink pattern that publishes a complete write in one step, why an interrupted on-disk sort silently misaligns rows and how to sort a copy instead, the safe order for adding, deleting, renaming and reordering columns and tables, how to switch a column to another sym file in every partition, how to delete files safely on NFS, and what fsync adds against a crash.
 date: December 2026
 author: KX Systems, Inc., a subsidiary of KX Software Limited
-keywords: kdb+, q, atomicity, integrity, durability, fsync, set, upsert, append, intraday writedown, row count, sym file, symlink, staging, partition, corruption, rollback, schema change, add column, delete column, rename column, rename table, delete table, reorder columns, xasc, sort on disk, sorted attribute, hard link, NFS, silly rename, .nfs files, trash directory
+keywords: kdb+, q, atomicity, integrity, durability, fsync, set, upsert, append, intraday writedown, row count, sym file, symlink, staging, partition, corruption, rollback, schema change, add column, delete column, rename column, rename table, delete table, reorder columns, xasc, sort on disk, sorted attribute, hard link, NFS, silly rename, .nfs files, trash directory, enumeration, re-enumerate, domain, sym file switch
 ---
 
 # Atomicity, integrity, and durability
@@ -742,6 +742,114 @@ On a live database, even the move breaks queries on `trade` in a process that lo
     ```
 
     Remove it with ``delete trade from `.``, or restart the process instead of reloading it. The same applies to the old name of a renamed table.
+
+### Switching the domain of a column
+
+A symbol column on disk is an [enumeration](../basics/enumerations.md), and its file records the name of its domain, the sym file it is enumerated against. Moving a column to another sym file, for example to give a table a sym file of its own, means [re-enumerating](../basics/enumerations.md#re-enumerate-against-another-domain) the column and writing its files again. Two things decide whether readers see the right symbols while you do it: whether they have the new sym file, and whether every partition of the column has moved.
+
+#### Readers need the new sym file first
+
+A process reads the sym files of the database when it loads it, and resolves the domain of a column by name in its root namespace. Here another process has re-enumerated the `sym` column of `trade` in 2026.01.02 against a new sym file, `symt`, after this process loaded the database. This process doesn't have `symt`, so the column shows its bare indices, and a query that filters on it fails:
+
+```q
+q)key get `:2026.01.02/trade/sym
+`symt
+q)select from trade where date=2026.01.02
+date       sym px
+-----------------
+2026.01.02 0   4
+2026.01.02 2   5
+2026.01.02 2   6
+q)select from trade where date=2026.01.02, sym=`c
+'symt
+```
+
+Once it reads the sym file, the column reads correctly:
+
+```q
+q)symt:get `:symt
+q)select from trade where date=2026.01.02, sym=`c
+date       sym px
+-----------------
+2026.01.02 c   5
+2026.01.02 c   6
+```
+
+So write the new sym file before any column refers to it, with every symbol the column uses, and have every reader read it, with `\l .` or by reading the one file as above. Until a column refers to it, the new sym file changes nothing for a reader. A reader whose copy lacks some of the symbols doesn't fail: it shows blank symbols, as described under [new symbols](#new-symbols).
+
+#### Switch one column file
+
+For a simple column, the switch itself is one `set`, and [`set` on a single file is atomic](#set-on-a-single-file-is-atomic). Build the new sym file with [Enum Extend](../ref/enum-extend.md), which reads, extends and writes back the file, and keep the attribute of the column, which Enumerate doesn't carry over:
+
+```q
+q)`:symt?distinct raze {value get .Q.dd[`:.;x,`trade`sym]} each 2026.01.01 2026.01.02;
+q)c:get `:2026.01.02/trade/sym
+q)`:2026.01.02/trade/sym set (attr c)#`symt$value c
+`:2026.01.02/trade/sym
+```
+
+`value` resolves the old enumeration, so the process that re-enumerates must have loaded the old sym file too.
+
+A nested column of symbols is stored in several files, `c`, `c#` and `c##`, like a [string column](#string-columns), and they are replaced one after another. A query that runs between two of the moves reads files of the old and the new data, and a process that stops between them leaves the column unreadable. Hold queries on the table while you replace the files, and keep a hard link to each old file until all of them are in place, so that you can put the old column back.
+
+#### Switch the same column in every partition
+
+A column must use one domain in every partition. A query over partitions enumerated against different sym files treats the same symbol as different values. Here 2026.01.02 has been switched to `symt` and 2026.01.01 hasn't yet, and grouping counts each symbol once per sym file:
+
+```q
+q)select count i by sym from trade
+sym     | x
+--------| -
+`sym$`a | 2
+`sym$`b | 1
+`symt$`a| 1
+`symt$`c| 2
+```
+
+There is no error, so the wrong answer goes unnoticed. See [keep each column on one domain](symfiles.md#keep-each-column-on-one-domain).
+
+So the partitions must switch together, and no order of single switches is safe: from the first partition switched to the last, every query that spans both kinds gets wrong groups. Do the slow work where no reader is looking, and make only the last step visible:
+
+1. **Create the new sym file**, holding every symbol the column uses in every partition, and have every reader read it. Readers are unaffected, because no column refers to it yet.
+2. **Re-enumerate each partition into a staging directory**, under a `$` name in the database root that the loader [skips](index.md#staging-files-and-directories-are-ignored). Only the column file is needed there, not the whole table:
+
+    ```q
+    q)parts:2026.01.01 2026.01.02
+    q)col:{.Q.dd[`:.;x,`trade`sym]}
+    q)`:symt?distinct raze {value get col x} each parts;
+    q)stage:{hsym `$"staging$/",string[x],"/trade/sym"}
+    q){c:get col x; (stage x) set (attr c)#`symt$value c} each parts
+    `:staging$/2026.01.01/trade/sym`:staging$/2026.01.02/trade/sym
+    ```
+
+3. **Hold queries on the table, move the staged files into place, and release the queries.** Each move is a `rename(2)` over an existing file, so it is atomic, and all of them together take a moment:
+
+    ```bash
+    for d in 2026.01.01 2026.01.02; do mv "pdb/staging\$/$d/trade/sym" "pdb/$d/trade/sym"; done
+    ```
+
+    No reload is needed. With the default [deferred mapping](loading-db.md#what-l-maps), a running process opens the new files from its next query, and it already has the new sym file from step 1:
+
+    ```q
+    q)select count i by sym from trade
+    sym| x
+    ---| -
+    a  | 3
+    b  | 1
+    c  | 2
+    ```
+
+    A process that ran [`.Q.MAP`](loading-db.md#keeping-partitions-mapped-with-qmap) keeps the old files mapped and reads the old data, which is still consistent, until it reloads.
+
+4. **Check the result, remove the empty staging directory, and keep the old sym file** until no column refers to it. Other tables may still use it.
+
+The staging directory must be on the same filesystem as the partitions, so that each move is a rename. In a [segmented database](segment.md), stage in the root of each segment, where the loader skips a `$` name too.
+
+!!! warning "Switch the writer at the same moment"
+
+    Partitions written while you switch must use the new sym file too. If the end-of-day writer goes on enumerating against the old one, with [`.Q.en`](../ref/dotq.md#en-enumerate-varchar-cols) or [`.Q.dpft`](../ref/dotq.md#dpft-save-table), the next partition brings the mixed domains back.
+
+    The writer can keep running on the old sym file while you stage, which may take long. Before step 3, pause it, and handle the partitions it wrote since step 1: add their symbols to the new sym file, have every reader read the sym file again, and stage them too. Enum Extend only appends, so the files staged earlier stay valid. Include them in the moves of step 3, and before you release the writer, change it to [`.Q.ens`](../ref/dotq.md#ens-enumerate-against-domain) or [`.Q.dpfts`](../ref/dotq.md#dpfts-save-table-with-symtable) with the new sym file. From then on the new sym file grows with new symbols, which readers handle as described under [new symbols](#new-symbols).
 
 !!! note "Tools that do this for you"
 

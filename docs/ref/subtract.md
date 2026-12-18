@@ -5,13 +5,13 @@ author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
 # `-` Subtract
 
+_Difference of two numerics or temporals_
 
 ```syntax
 x-y     -[x;y]
 ```
 
-Where `x` and `y` are numerics or temporals, returns their 
-difference.
+Where `x` and `y` are numerics or temporals, returns their difference.
 
 ```q
 q)3 4 5-2
@@ -22,7 +22,6 @@ q)2000.11.22 - 03:44:55.666
 ```
 
 `-` is a [multithreaded primitive](../kb/mt-primitives.md).
-
 
 ## Implicit iteration
 
@@ -63,13 +62,10 @@ def| 0 0
 ghi| 0 0
 ```
 
-[Add](add.md) is generally faster than Subtract.
-
-
 ## Range and domains
 
 The following shows the resulting output type given the input type of `x` and `y`.
-For the character codes of the datatypes, refer to [Datatypes](../basics/datatypes.md).
+For the character codes of the datatypes, see [Datatypes](../basics/datatypes.md).
 
 ```txt
     b g x h i j e f c s p m d z n u v t
@@ -110,7 +106,7 @@ q)type 55-1i
 ----
 
 [Add](add.md),
-[`deltas`](deltas.md),q4m
+[`deltas`](deltas.md),
 [`differ`](differ.md),
 [`.Q.addmonths`](dotq.md#addmonths)
 <br>
@@ -124,5 +120,3 @@ q)type 55-1i
 
 _Q for Mortals_
 [§4.9.2 Temporal Arithmetic](/q4m3/4_Operators/#492-temporal-arithmetic)
-
-

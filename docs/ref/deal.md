@@ -1,6 +1,6 @@
 ---
 title: Roll, Deal, Permute | Reference | kdb+ and q documentation
-description: Roll, Deal, and Permute are q operators that return ran dom selections, with or without duplicates
+description: Roll, Deal, and Permute are q operators that return random selections, with or without duplicates.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 date: July 2019
 keywords: deal, duplicate, generate, permute, rand, random, seed
@@ -8,11 +8,6 @@ keywords: deal, duplicate, generate, permute, rand, random, seed
 # `?` Roll, Deal, Permute
 
 _Random lists, with or without duplicates_
-
-
-
-
-
 
 ## Roll and Deal
 
@@ -62,7 +57,7 @@ Where
 -   `x` is an int atom
 -   `y` is an **atom** &gt; 0
 
-returns a list of `abs[x]` items of the same type as `y`, generated as follows
+returns a list of `abs[x]` items of the same type as `y`, generated as follows:
 
 ```txt
 right domain (y)     range                            operator
@@ -79,7 +74,7 @@ numeric symbol `n    symbols, each of n chars (n≤8)   Roll, Deal
                      from abcdefghijklmnop
 ```
 
-!!! detail "Where `x` is negative (Deal), `y` must have a positive long or null GUID"
+Deal (negative `x`) supports only the right domains marked "Roll, Deal" in the table above.
 
 ```q
 q)10?5                                        / roll 10 (5-sided dice)
@@ -124,10 +119,10 @@ q)rand `6
 
 ### Deal of GUID atom
 
-Deal of GUID uses a mix of process ID, current time and IP address to generate the GUID, and successive calls may not allow enough time for the current time reading to change.
+Deal of a GUID uses a mix of process ID, current time and IP address to generate the GUID. Successive calls might not allow enough time for the current time reading to change.
 
 ```q
-q)count distinct {-1?0ng}each til 10  / Deal one GUID ten times
+q)count distinct {-1?0Ng}each til 10  / Deal one GUID ten times
 5
 ```
 
@@ -170,7 +165,7 @@ q)0N?("the";1 2 4;`ibm`goog)    / permute items
 
 ## Seed
 
-Deal, Roll, Permute and [`rand`](rand.md) use a constant seed on kdb+ startup: scripts using them can be repeated with the same results. You can see and set the value of the seed with system command [`\S`](../basics/syscmds.md#s-random-seed).)
+Deal, Roll, Permute and [`rand`](rand.md) use a constant seed on kdb+ startup, so scripts that use them can be repeated with the same results. To see or set the seed, use the system command [`\S`](../basics/syscmds.md#s-random-seed).
 
 !!! tip "To use GUIDs as identifiers, use Deal, not Roll"
 
@@ -202,10 +197,9 @@ Roll uses the current seed (`\S 0N`). Deal uses a seed based on process properti
 error  | cause
 -------|-----------------------------
 length | `neg x` exceeds `count y`
-type   | `x` is negative (Roll only)
+type   | `x` is negative and `y` is in a domain supported by Roll only
 
 ----
-
 
 [`rand`](rand.md)
 <br>

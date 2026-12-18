@@ -1,12 +1,11 @@
 ---
 title: Assign operator | Reference | kdb+ and q documentation
-description: Name a value in q
+description: Assign is a q operator that names a value or amends a named value.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
 # Assign
 
 _Name a value; amend a named value_
-
 
 ## Simple assign
 
@@ -37,24 +36,23 @@ q)a:3.14159   / amend
     -9h
     ```
 
-
 ## Indexed assign
 
 ```syntax
 x[i]:y
 ```
 
-Where 
+Where
 
--   `x` is the name of a list, dictionary or table
--   `i` is a value that indexes `x` (including a `;`-separated multi-level index)
--   `y` is a scalar, or a list of the same shape as `i`
+- `x` is the name of a list, dictionary or table
+- `i` is a value that indexes `x` (including a `;`-separated multi-level index)
+- `y` is a scalar, or a list of the same shape as `i`
 
-the value of `y` is assigned to `x` at indexes `i`. 
+the value of `y` is assigned to `x` at indices `i`.
 
 !!! warning "Indexed assignment to a simple list cannot change the type of `x`."
 
-    If `x` is a simple list (has type between 1 and 20) then `(=). abs type each(x;y)` must be true. However, a general list that ends up having all items of the same atomic type after assignment _will_ collapse into a simple list.
+    If `x` is a simple list (type 1 to 19), assigning an item of a different type, such as a float into a list of longs, signals a `type` error. However, a general list in which all items have the same atomic type after assignment _does_ collapse into a simple list.
 
 Where `x` is a dictionary, assignment has upsert semantics.
 
@@ -96,7 +94,6 @@ harry| 3
 jane | 200
 ```
 
-
 ## Assign through operator
 
 ```syntax
@@ -104,13 +101,13 @@ x op:y     op:[x;y]
 x[i]op:y
 ```
 
-Where 
+Where
 
--   `op` is a binary operator with infix syntax
--   `x` or `x[i]` is an assignable in the left domain of `op` (the rules of [indexed assign](#indexed-assign) apply for `x[i]`)
--   `y` is a value in the right domain of `op` that conforms to `x` (or `i`)
+- `op` is a binary operator with infix syntax
+- `x` or `x[i]` is an assignable in the left domain of `op` (the rules of [indexed assign](#indexed-assign) apply for `x[i]`)
+- `y` is a value in the right domain of `op` that conforms to `x` (or `i`)
 
-the value of `x` (or `x[i]`) becomes `x op y` (or `x[i]op y`). 
+the value of `x` (or `x[i]`) becomes `x op y` (or `x[i]op y`).
 
 ```q
 q)s:("the";"quick";"brown";"fox")
@@ -122,7 +119,7 @@ q)s
 "fox"
 ```
 
-!!! tip "Extend Assign-through-operator to derived functions, keywords and lambdas."
+!!! tip "To assign through derived functions, keywords and lambdas, use Amend At"
 
     ```q
     q)s:("the";"quick";"brown";"fox")
@@ -133,7 +130,7 @@ q)s
     "fox"
     ```
 
-    [Amend At](amend.md) is more general, and extends assignment-through-operator to derived functions, keywords and lambdas.
+    [Amend At](amend.md) is more general: it works with derived functions, keywords and lambdas.
 
 If `x` is undefined, the [identity element](../basics/glossary.md#identity-element) for `op` is used as a default.
 
@@ -144,7 +141,7 @@ q)bar
        ^
 q)bar+:1
 q)bar
-1q4m
+1
 ```
 
 Some operators have significant differences between their base and assignment form, for example [`,`](join.md).
@@ -155,12 +152,15 @@ See [Pattern matching](../basics/pattern.md#assignment)
 
 ## Syntax
 
-An expression with an assignment on the left returns no value to the console. 
+An expression with an assignment on the left returns no value to the console.
+
 ```q
 q)a:til 5
 q)
 ```
+
 The value of an assignment is the value assigned.
+
 ```q
 q)3+a:til 5
 3 4 5 6 7
@@ -172,7 +172,7 @@ q)a
 
 ## Pick second argument
 
-If `:` is used as a value (e.g. assigned to a variable, passed as a function parameter, or modified by an iterator), invoking it causes it to discard its first argument and return its second argument, without performing an assignment.
+If you use `:` as a value, for example by assigning it to a variable, passing it as a function parameter, or modifying it with an iterator, invoking it discards its first argument and returns its second argument. It does not perform an assignment.
 
 ```q
 q)a:3
@@ -183,14 +183,14 @@ q)a
 3
 ```
 
-A common use of this is with [functional amend](amend.md), where it indicates replacing the element at the specified index with a new value, as opposed to performing an operation between the existing and new values:
+A common use is with [Amend](amend.md), where it replaces the item at the specified index with a new value instead of applying an operation between the existing and new values:
 
 ```q
 q)@[1 2 3 4 5; 2; :; 6]
 1 2 6 4 5
 ```
 
-Combining it with [`over`](accumulators.md) has an effect equivalent to [`last`](first.md#last):
+Combined with [Over](accumulators.md), it has the same effect as [`last`](first.md#last):
 
 ```q
 q):/[1 2 3 4 5]

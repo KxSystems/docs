@@ -6,9 +6,7 @@ keywords: accumulating, atomic, each, iteration, iterator, kdb+, q, over, scan
 ---
 # Iteration
 
-
-
-The primary means of iteration in q are 
+The primary means of iteration in q are:
 
 -   [implicit](implicit-iteration.md) in its operators and keywords
 -   the **map iterator** [Each](../ref/maps.md#each) and its variants distribute evaluation through data structures
@@ -22,12 +20,11 @@ Most operators and keywords have iteration [built into them](implicit-iteration.
 
 !!! warning "A common beginner error is to specify iteration where it is already implicit"
 
-
+    For example, `neg each 1 2 3` returns the same result as `neg 1 2 3`, because `neg` is [atomic](atomic.md). Likewise, `sum each (1 2;3 4)` returns the same result as `sum (1 2;3 4)`.
 
 ## Iterators
 
-The [iterators](../ref/iterators.md) are unary operators. 
-They take values as arguments and derive functions that apply them repeatedly.
+The [iterators](../ref/iterators.md) are unary operators. They take values as arguments and derive functions that apply them repeatedly.
 
 !!! detail "Value"
 
@@ -36,10 +33,9 @@ They take values as arguments and derive functions that apply them repeatedly.
     -   function: operator, keyword, lambda, or derived function
     -   list: vector, mixed list, matrix, or table
     -   dictionary
-    -   file- or process handle
+    -   file symbol or process handle
 
-The iterators can be applied postfix, and almost always are. 
-For example, the Over iterator `/` applied to the Add operator `+` derives the function `+/`, which reduces a list by summing it.
+You can apply iterators postfix, and almost always do. For example, the Over iterator `/` applied to the Add operator `+` derives the function `+/`, which reduces a list by summing it.
 
 ```q
 q)(+/)2 3 4 5
@@ -63,12 +59,12 @@ q)(count')("The";"quick";"brown";"fox")    / count each string
 
 ### Accumulators
 
-The [accumulators](../ref/accumulators.md) – Scan and Over – apply a value successively, first to the argument, then to the results of successive applications. 
+The [accumulators](../ref/accumulators.md) – Scan and Over – apply a value successively, first to the argument, then to the results of successive applications.
 
 
 ## Control words
 
-The control words [`do`, and `while`](control.md) also enable iteration, but are rarely required. 
+The control words [`do` and `while`](control.md) also enable iteration, but are rarely required. 
 
 !!! tip "Do as little as possible"
 

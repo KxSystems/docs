@@ -1,5 +1,5 @@
 ---
-title: Less Than, Up To – Reference – kdb+ and q documentation
+title: Less Than, Up To | Reference | kdb+ and q documentation
 description: Less Than and Up To are q operators that compare the values of their arguments.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 keywords: comparison, kdb+, less-than, less-than-or-equal, q, up to
@@ -11,12 +11,12 @@ x<y    <[x;y]
 x<=y   <=[x;y]
 ```
 
-Returns `1b` where the underlying value of `x` is less than (or up to) that of `y`.
+Returns `1b` where the underlying value of `x` is less than (`<`) or less than or equal to (`<=`) that of `y`.
 
 ```q
 q)(3;"a")<(2 3 4;"abc")
 001b
-000b
+011b
 q)(3;"a")<=(2 3 4;"abc")
 011b
 111b

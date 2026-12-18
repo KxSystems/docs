@@ -19,10 +19,7 @@ A function that reduces its argument, typically a list to an atom, e.g. `sum`
 
 ## Applicable value
 
-A function, file- or process-handle, list, or dictionary: an object that can be applied to its [argument/s or index/es](#argument).
-<!-- :fontawesome-regular-hand-point-right:
-[Iterables](../tutorials/uq/values.md)
- -->
+A function, connection handle, list, or dictionary: an object that can be applied to its [argument/s or index/es](#argument).
 
 
 ## Apply
@@ -79,7 +76,7 @@ An atomic function is a uniform function such that for `r:f[x]`  `r[i]~f x[i]` i
 
 Attributes are metadata associated primarily with tables and dictionaries to improve performance.
 
-The attributes are: sorted, unique, grouped, and partitioned.
+The attributes are: sorted, unique, grouped, and parted.
 
 :fontawesome-regular-hand-point-right:
 Reference: [Set Attribute](../ref/set-attribute.md),
@@ -323,9 +320,9 @@ Either:
 -   a 3-list `(filesymbol;offset;length)` where `offset` and `length` are non-zero integers
 
 
-## Filehandle
+## File path
 
-Either a filename or a filesymbol.
+Either a [filename](#filename) or a [file symbol](#file-symbol).
 
 
 ## Filename
@@ -411,6 +408,8 @@ x: .[ x; i; f; y]
 In the first, referencing `x` as the first argument causes its entire value to be constructed, even though only a small part may be needed. In the second, the symbol `` `x`` is used as the first argument. In this case, only the parts of `x` referred to by the index `i` will be referenced and reassigned. The second case is usually more efficient than the first, sometimes significantly so.
 
 Where `x` is a directory, referencing the global variable `x` causes the entire dictionary value to be constructed, even though only a small part of it may be needed. Consequently, in the description of [Amend](../ref/amend.md), the symbol atoms holding global variable names are referred to as handles.
+
+This is a different meaning from a [connection handle](#connection-handle), which is an integer, and from a [file symbol](#file-symbol), which names a file or directory.
 
 
 ## HDB
@@ -567,7 +566,7 @@ Reference: [`distinct`](../ref/distinct.md)
 
 Null is the value of an unspecified item in a list formed with parentheses and semicolons. For example, null is the item at index position 2 of ``(1 2;"abc";;`xyz)``.
 
-Null is an atom; its value is `::` <!-- , or `first()` -->. Nulls have special meaning in the right argument of the operator Index and in the bracket form of function application.
+Null is an atom; its value is `::`. Nulls have special meaning in the right argument of the operator Index and in the bracket form of function application.
 
 
 ## Nullary
@@ -727,7 +726,7 @@ The files may also be [partitioned](#partitioned-file).
 
 ## String
 
-There is no string datatype in q. _String_ in q means a char vector, e.g. "abc".
+There is no string datatype in q. _String_ in q means a char vector, for example, `"abc"`.
 
 
 ## Symbol
@@ -749,7 +748,7 @@ q)\l my_app.q
 
 ## System handle
 
-A connection handle to console (0), stdin (1), or stderr (2)
+A connection handle to the console (0), stdout (1), or stderr (2).
 
 
 ## Table
