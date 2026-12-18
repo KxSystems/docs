@@ -22,7 +22,7 @@ kb/splayed-tables           database/splayed-tables
 kb/partition                database/partition
 kb/linking-columns          database/relationships/linking-columns
 kb/file-compression         database/file-compression
-basics/ipc                  learn/io_and_communication/overview
+basics/ipc                  learn/io_and_communication/ipc-protocol
 basics/listening-port       learn/io_and_communication/listening-port
 kb/deferred-response        learn/io_and_communication/deferred-response
 kb/ssl                      learn/io_and_communication/ssl
