@@ -1,10 +1,10 @@
 ---
-title: Tables | Moved
-description: This page has moved to How to work with tables.
+title: Tables | Removed
+description: This page has been removed.
 ---
 
 # Tables
 
-This page has moved to [How to work with tables](../basics/data_structures/tables.md).
+This page has been removed. See [A mountain tour of kdb+ and q](index.md).
 
-<meta http-equiv="refresh" content="0; url=../../../learn/basics/data_structures/tables/">
+<meta http-equiv="refresh" content="0; url=../">

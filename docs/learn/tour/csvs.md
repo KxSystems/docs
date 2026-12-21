@@ -1,10 +1,10 @@
 ---
-title: Comma-separated value files | Moved
-description: This page has moved to `csv`.
+title: Comma-separated value files | Removed
+description: This page has been removed.
 ---
 
 # Comma-separated value files
 
-This page has moved to [`csv`](../../ref/csv.md).
+This page has been removed. See [A mountain tour of kdb+ and q](index.md).
 
-<meta http-equiv="refresh" content="0; url=../../../ref/csv/">
+<meta http-equiv="refresh" content="0; url=../">

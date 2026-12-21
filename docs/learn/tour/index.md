@@ -1,10 +1,8 @@
 ---
-title: A mountain tour of kdb+ and q | Moved
-description: This page has moved to A brief introduction to q and kdb+.
+title: A mountain tour of kdb+ and q | Removed
+description: The Tour section has been removed.
 ---
 
 # A mountain tour of kdb+ and q
 
-This page has moved to [A brief introduction to q and kdb+](../introduction.md).
-
-<meta http-equiv="refresh" content="0; url=../../learn/introduction/">
+This section has been removed. For an introduction to q and kdb+, see [A brief introduction to q and kdb+](../introduction.md).

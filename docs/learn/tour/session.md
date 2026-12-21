@@ -1,10 +1,10 @@
 ---
-title: The q session | Moved
-description: This page has moved to How to use the q terminal (REPL).
+title: The q session | Removed
+description: This page has been removed.
 ---
 
 # The q session
 
-This page has moved to [How to use the q terminal (REPL)](../basics/use-the-q-terminal.md).
+This page has been removed. See [A mountain tour of kdb+ and q](index.md).
 
-<meta http-equiv="refresh" content="0; url=../../../learn/basics/use-the-q-terminal/">
+<meta http-equiv="refresh" content="0; url=../">

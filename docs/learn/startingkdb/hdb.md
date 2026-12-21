@@ -1,10 +1,10 @@
 ---
-title: Historical database | Moved
-description: This page has moved to Historical database (HDB).
+title: Historical database | Removed
+description: This page has been removed.
 ---
 
 # Historical database
 
-This page has moved to [Historical database (HDB)](../../database/hdb.md).
+This page has been removed. See [A mountain tour of kdb+ and q](../tour/index.md).
 
-<meta http-equiv="refresh" content="0; url=../../../database/hdb/">
+<meta http-equiv="refresh" content="0; url=../../tour/">

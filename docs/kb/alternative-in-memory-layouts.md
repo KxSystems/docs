@@ -1,10 +1,8 @@
 ---
-title: Alternative in-memory layouts | Moved
-description: This page has moved to How to design data for kdb+ performance.
+title: Alternative in-memory layouts | Removed
+description: This page has been removed.
 ---
 
 # Alternative in-memory layouts
 
-This page has moved to [How to design data for kdb+ performance](../learn/performance/data-layout.md).
-
-<meta http-equiv="refresh" content="0; url=../../learn/performance/data-layout/">
+This page has been removed. The dictionary-of-tables layout is no longer documented. For grouped and parted attributes, see [Apply attributes where they are used](../learn/performance/data-layout.md#apply-attributes-where-they-are-used).

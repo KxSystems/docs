@@ -1,10 +1,8 @@
 ---
-title: Performance of Intel Optane persistent memory | Moved
-description: This page has moved to How to choose hardware for kdb+.
+title: Performance of Intel Optane persistent memory | Removed
+description: This page has been removed.
 ---
 
 # Performance of Intel Optane persistent memory
 
-This page has moved to [How to choose hardware for kdb+](../learn/performance/hardware.md).
-
-<meta http-equiv="refresh" content="0; url=../../learn/performance/hardware/">
+This page has been removed. No current page covers Intel Optane persistent memory. For hardware guidance, see [How to choose hardware for kdb+](../learn/performance/hardware.md).

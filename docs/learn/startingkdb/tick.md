@@ -1,10 +1,10 @@
 ---
-title: Realtime database | Moved
-description: This page has moved to Architecture of kdb+ systems.
+title: Realtime database | Removed
+description: This page has been removed.
 ---
 
 # Realtime database
 
-This page has moved to [Architecture of kdb+ systems](../../architecture/index.md).
+This page has been removed. See [A mountain tour of kdb+ and q](../tour/index.md).
 
-<meta http-equiv="refresh" content="0; url=../../../architecture/">
+<meta http-equiv="refresh" content="0; url=../../tour/">

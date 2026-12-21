@@ -1,10 +1,10 @@
 ---
-title: Datatypes in kdb+ | Moved
-description: This page has moved to How to work with atoms.
+title: Datatypes in kdb+ | Removed
+description: This page has been removed.
 ---
 
 # Datatypes in kdb+
 
-This page has moved to [How to work with atoms](../basics/data_structures/atoms.md).
+This page has been removed. See [A mountain tour of kdb+ and q](index.md).
 
-<meta http-equiv="refresh" content="0; url=../../../learn/basics/data_structures/atoms/">
+<meta http-equiv="refresh" content="0; url=../">
