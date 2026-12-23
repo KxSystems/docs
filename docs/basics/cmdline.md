@@ -61,8 +61,7 @@ q)
 ```
 
 Block write-access to a kdb+ database, for any handle context ([`.z.w`](../ref/dotz.md#zw-handle)) other than 0.
-Blocks [`hdel`](../ref/hdel.md) keyword (since V4.1t 2021.10.13, V4.0 2023.08.11). 
-Blocks hopen of a file (since 4.1t 2021.10.13, 4.0 2023.08.11)
+Blocks the [`hdel`](../ref/hdel.md) keyword (since V4.1t 2021.10.13, V4.0 2023.08.11) and [`hopen`](../ref/hopen.md) of a file (since 4.1t 2021.10.13, 4.0 2023.08.11).
 
 ```bash
 ~/q$ q -b
@@ -91,7 +90,7 @@ Use [`\_`](syscmds.md#_-hide-q-code) to check if client write-access is blocked:
 ~/q$ q -b
 ..
 q)\_
-1
+1b
 ```
 
 
@@ -102,7 +101,7 @@ q)\_
 -c r c
 ```
 
-Set console maximum rows and columns, default 25 80.
+Sets the maximum console rows and columns. The default is 25 80.
 
 :fontawesome-solid-book-open:
 [`\c` system command](syscmds.md#c-console-size) for detail
@@ -114,7 +113,7 @@ Set console maximum rows and columns, default 25 80.
 -C r c
 ```
 
-Set HTTP display maximum rows and columns.
+Sets the maximum HTTP display rows and columns.
 
 :fontawesome-solid-book-open:
 [`\C` system command](syscmds.md#c-http-size) for detail
@@ -127,8 +126,7 @@ Set HTTP display maximum rows and columns.
 -e [0|1|2]
 ```
 
-Sets error-trapping mode.
-The default is 0 (off).
+Sets error-trapping mode. The default is 0 (off).
 
 :fontawesome-solid-book-open:
 [`\e` system command](syscmds.md#e-error-trap-clients) for detail
@@ -172,7 +170,7 @@ Sets garbage-collection mode.
 -l
 ```
 
-Log updates to filesystem.
+Logs updates to the file system.
 
 :fontawesome-solid-graduation-cap:
 [Logging](../kb/logging.md)
@@ -217,8 +215,7 @@ The [`.m` namespace](../ref/dotm.md#memory-backed-files) is reserved for objects
 -o N
 ```
 
-Sets local time offset as `N` hours from UTC, or minutes if `abs[N]>23`
-(Affects [`.z.Z`](../ref/dotz.md#zz-local-datetime))
+Sets the local time offset as `N` hours from UTC, or minutes if `abs[N]>23`. It affects [`.z.Z`](../ref/dotz.md#zz-local-datetime).
 
 :fontawesome-solid-book-open:
 [`\o` system command](syscmds.md#o-offset-from-utc) for detail
@@ -257,7 +254,7 @@ See
 -P N
 ```
 
-Display precision for floating-point numbers, i.e. the number of digits shown.
+Display precision for floating-point numbers, that is, the number of digits shown.
 
 :fontawesome-solid-book-open:
 [`\P` system command](syscmds.md#p-precision) for detail
@@ -269,7 +266,7 @@ Display precision for floating-point numbers, i.e. the number of digits shown.
 -q
 ```
 
-Quiet, i.e. no startup banner text or session prompts. Typically used where no console is required.
+Quiet mode: no startup banner text or session prompts. Typically used where no console is required.
 
 ```bash
 ~/q$ q
@@ -358,7 +355,7 @@ Period in milliseconds between timer ticks. Default is 0, for no timer.
 -T N
 ```
 
-Timeout in seconds for client queries, i.e. maximum time a client call will execute. Default is 0, for no timeout.
+Timeout in seconds for client queries, that is, the maximum time a client call can execute. Default is 0, for no timeout.
 
 :fontawesome-solid-book-open:
 [`\T` system command](syscmds.md#t-timeout) for detail
@@ -376,24 +373,23 @@ Timeout in seconds for client queries, i.e. maximum time a client call will exec
 
 `-u 1` disables 
 
--   system commands from a remote (signals `'access`), including exit via `"\\"` 
--   access to files outside the current directory for any handle context ([`.z.w`](../ref/dotz.md#zw-handle)) other than 0. Segmented database partitions using directories outside the current working directory can be enabled using the method described [here](../database/segment.md#using-symlinks).
--   hopen on a fifo (since 4.1t 2021.10.13, 4.0 2023.08.11)
--   hopen of a file (since 4.1t 2021.10.13, 4.0 2023.08.11)
--   the [`exit`](../ref/exit.md) keyword (since 4.1t 2021.07.12)
--   the [`hdel`](../ref/hdel.md) keyword (since V4.1t 2021.10.13, V4.0 2023.08.11)
+- system commands from a remote (signals `'access`), including exit via `"\\"`
+- access to files outside the current directory for any handle context ([`.z.w`](../ref/dotz.md#zw-handle)) other than 0. You can enable segmented database partitions that use directories outside the current working directory with the method in [Using symlinks](../database/segment.md#using-symlinks).
+- [`hopen`](../ref/hopen.md) on a FIFO (since 4.1t 2021.10.13, 4.0 2023.08.11)
+- [`hopen`](../ref/hopen.md) of a file (since 4.1t 2021.10.13, 4.0 2023.08.11)
+- the [`exit`](../ref/exit.md) keyword (since 4.1t 2021.07.12)
+- the [`hdel`](../ref/hdel.md) keyword (since V4.1t 2021.10.13, V4.0 2023.08.11)
 
 ??? danger "Only a simple protection against “wrong” queries"
 
-    For example, setting a system command in `.z.ts` and starting the timer still works. The right system command could for example expose a terminal, so the user running the database could be fully impersonated and compromised from then on.
+    For example, setting a system command in `.z.ts` and starting the timer still works. The right system command could expose a terminal, so the user running the database could be fully impersonated and compromised from then on.
 
 `-U file`
 
 -   sets a password file
 -   disables [`\x`](syscmds.md#x-expunge) (even on the local console)
 
-The password file is a text file with one credential on each line.
-(No trailing blank line/s.)
+The password file is a text file with one credential on each line, and no trailing blank lines.
 
 ```txt
 user1:password1
@@ -402,9 +398,9 @@ user2:password2
 
 The password can be
 
--   plain text
--   an MD5 hash of the password
--   an SHA-1 hash of the password (since V4.0 2020.03.17)
+- plain text
+- an MD5 hash of the password
+- an SHA-1 hash of the password (since V4.0 2020.03.17)
 
 ```q
 q)raze string md5 "this is my password"
@@ -416,7 +412,7 @@ q)raze string -33!"mypassword" / -33! calculates sha1
 :fontawesome-solid-book-open:
 Internal function [`-33!`](internal.md#-33x-sha-1-hash)
 
-`-u file` combines the above, i.e. `-u file` is equivalent to `-u 1 -U file`.
+`-u file` combines the above: it is equivalent to `-u 1 -U file`.
 
 
 ## `-w` (workspace)
@@ -440,7 +436,7 @@ Default is 0: no limit.
 
     On Linux systems, administrators might prefer [cgroups](https://en.wikipedia.org/wiki/Cgroups) as a way of limiting resources.
 
-    On Unix systems, memory usage can be constrained using `ulimit`, e.g. 
+    On Unix systems, you can constrain memory usage with `ulimit`. For example:
 
     ```bash
     ulimit -v 262144
@@ -455,7 +451,7 @@ Default is 0: no limit.
 -W N
 ```
 
-Set the start-of-week offset, where 0 is Saturday. The default is 2, i.e Monday.
+Set the start-of-week offset, where 0 is Saturday. The default is 2, which is Monday.
 
 :fontawesome-solid-book-open:
 [`\W` system command](syscmds.md#w-week-offset) for detail
@@ -473,5 +469,5 @@ Set the format for `"D"$` date parsing.
 [`\z` system command](syscmds.md#z-date-parsing) for detail
 
 
-[![](../img/xkcd.tar.png)](https://xkcd.com/1168/)
+[![xkcd comic about the tar command](../img/xkcd.tar.png)](https://xkcd.com/1168/)
 _xkcd.com_

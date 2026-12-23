@@ -5,9 +5,6 @@ keywords: amend, amend at, at, dot, kdb+, q
 ---
 # `.` `@` Amend, Amend At
 
-
-
-
 _Modify one or more items in a list, dictionary or data file._
 
 ```syntax
@@ -43,14 +40,9 @@ and if `d` is a
 
 !!! tip "`u` and `v` can be replaced with values of higher rank using projection or by enlisting their arguments and using [Apply](apply.md)."
 
-See also binary and ternary forms of `.` and `@`
-<br>
-
-[Apply, Apply At, Index, Index At](apply.md)
-
+See also the binary and ternary forms of `.` and `@`: [Apply, Apply At, Index, Index At](apply.md).
 
 ## Examples
-
 
 ### Amend Entire
 
@@ -85,7 +77,6 @@ q)@[1 2; ::; 3 4*]
        ^
 ```
 
-
 ### Single path
 
 If `i` is a non-negative integer vector then the selection is a single item at depth `count i` in `d`.
@@ -100,7 +91,7 @@ q).[(5 2.14; "abc"); 1 2; :; "x"]    / replace at depth 2
 
 ### Amend At
 
-Indices results are accumulated when repeated:
+When an index repeats, the results accumulate:
 
 ```q
 q)@[(0 1 2;1 2 3 4;7 8 9) ;1 1; 2*]
@@ -116,7 +107,6 @@ q)@[(0 1 2;1 2 3 4;7 8 9) ;0 1 2 1; {x*y};100]
 10000 20000 30000 40000                     / equates to {x*100}{x*100}1 2 3 4
 700 800 900                                 / equates to {x*100}7 8 9
 ```
-
 
 ### Cross sections
 
@@ -176,7 +166,6 @@ Continuing in this manner:
 -   item `d . 0 1` becomes `4 5 6 7 500`
 -   item `d . 0 0` becomes `1 2 3 400 600`, modifying the previously modified value `1 2 3 400`
 
-
 ### Replacement
 
 ```q
@@ -197,8 +186,7 @@ q)d                           q)r
 (13 14;15 16 17 18;19 20)     (300;200;19 20)     / replaced twice; once; not
 ```
 
-Note multiple replacements of some items-at-depth in `d`, corresponding to the multiple updates in the earlier example.
-
+Notice the multiple replacements of some items-at-depth in `d`, which correspond to the multiple updates in the earlier example.
 
 ### Unary value
 
@@ -227,13 +215,11 @@ q)d                            q)r
 (13 14;15 16 17 18;19 20)      (13 14;-15 -16 -17 -18;19 20)
 ```
 
-Note multiple applications of `neg` to some items-at-depth in `d`, corresponding to the multiple updates in the first example.
-
+Notice the multiple applications of `neg` to some items-at-depth in `d`, which correspond to the multiple updates in the first example.
 
 ### On disk
-Certain vectors (types 1-19) can be updated directly on disk without the need to fully rewrite the file.
-(Since V3.4)
-Such vectors must
+
+You can update certain vectors (types 1-19) directly on disk without rewriting the whole file (since V3.4). Such vectors must:
 
 -   have no attribute
 -   be of a mappable type
@@ -255,7 +241,7 @@ q)@[`:test;0 1;:;`sym?`a`b]
        ^
 ```
 
-On-disk amend to apply `p` or `g` attributes now avoids in-memory copying since 4.1t 2023.01.20.
+Since 4.1t 2023.01.20, on-disk amend to apply `p` or `g` attributes avoids in-memory copying.
 
 ```q
 q)`:tab/ set ([]where 10000#100);

@@ -6,12 +6,9 @@ keywords: applicable value, binary, kdb+, operator, projection, q, rank, syntax,
 ---
 # Variadic syntax
 
-
-
-
 An [applicable value](glossary.md#applicable-value) is _variadic_ if its rank is not fixed.
 
-Lists and dictionaries of depth ≥2 and tables are variadic.
+Lists and dictionaries of depth 2 or more, and tables, are variadic.
 
 ```q
 q)m:4 5#"abcdefghijklmnopqrst"
@@ -59,10 +56,9 @@ q)-':[10;15 27 93]           / binary - supported
 5 12 66
 ```
 
-
 ## Projection
 
-Variadic values do not project unless the omitted argument/s are specified as nulls in the argument list.
+Variadic values do not project unless you specify the omitted arguments as nulls in the argument list.
 
 To project a variadic value as a unary, use a 2-item argument list to resolve the binary form.
 
@@ -71,7 +67,6 @@ q)g:+/[100;]       / 2-item argument list resolves the binary form
 q)g 2 3 4 5        / the projection is unary
 114
 ```
-
 
 ## Unary forms of binary operators
 
@@ -85,9 +80,7 @@ q)|:[til 5]         / unary: reverse
 4 3 2 1 0
 ```
 
-Binary operators are infixes.
-
-Like an infix extension, the unary form can be parenthesized and applied prefix.
+Binary operators are infix. You can parenthesize the unary form and apply it prefix.
 
 ```q
 q)2|til 5            / maximum
@@ -100,7 +93,7 @@ q)(#:)"zero"         / count
 4
 ```
 
-Unary forms can also be applied by Apply At.
+You can also apply unary forms with Apply At.
 
 ```q
 q)|:["zero"]       / bracket notation
@@ -115,8 +108,7 @@ q)@[|:;"zero"]     / apply-at
 
 !!! warning "Unary forms are poor q style"
 
-    The semantics of the unary and binary forms of an operator are not always closely related. 
+    The semantics of the unary and binary forms of an operator are not always closely related.
 
-    For better legibility, q provides [keywords for unary forms](exposed-infrastructure.md#unary-forms).
-    Good q style prefers them. 
-    Write `count "zero"`, not `(#:)"zero"`. 
+    For better legibility, q provides [keywords for unary forms](exposed-infrastructure.md#unary-forms), and good q style prefers them.
+    Write `count "zero"`, not `(#:)"zero"`.

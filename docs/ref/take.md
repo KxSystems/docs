@@ -7,26 +7,24 @@ author: KX Systems, Inc., a subsidiary of KX Software Limited
 
 _Select leading or trailing items from a list or dictionary, named entries from a dictionary, or named columns from a table_
 
-
 ```syntax
 x#y     #[x;y]
 ```
 
-Where 
+Where
 
--   `x` is an int atom or vector, or a table
--   `y` is an atom, list, dictionary, table, or keyed table
+- `x` is an int atom or vector, or a table
+- `y` is an atom, list, dictionary, table, or keyed table
 
-returns `y` as a list, dictionary or table described or selected by `x`. 
+returns `y` as a list, dictionary or table described or selected by `x`.
 
 `#` is a [multithreaded primitive](../kb/mt-primitives.md).
-
 
 ## Atom or list
 
 Where `x` is an **int atom**, and `y` is an **atom or list**, returns a list of length `x` filled from `y`, starting at the front if `x` is positive and the end if negative.
 
-```q 
+```q
 q)5#0 1 2 3 4 5 6 7 8      /take the first 5 items
 0 1 2 3 4
 q)-5#0 1 2 3 4 5 6 7 8     /take the last 5 items
@@ -35,7 +33,7 @@ q)-5#0 1 2 3 4 5 6 7 8     /take the last 5 items
 
 If `x>count y`, `y` is treated as circular.
 
-```q 
+```q
 q)5#`Arthur`Steve`Dennis
 `Arthur`Steve`Dennis`Arthur`Steve
 q)-5#`Arthur`Steve`Dennis
@@ -48,7 +46,7 @@ q)2#`a
 
 If `x` is 0, an empty list is returned.
 
-```q 
+```q
 q)trade:([]time:();sym:();price:();size:())  /columns can hold anything
 q)trade
 time sym price size
@@ -62,17 +60,18 @@ time sym price size
 
 Where `x` is a vector, returns a matrix or higher-dimensional array; `count x` gives the number of dimensions.
 
-```q 
+```q
 q)2 5#"!"
 "!!!!!"
 "!!!!!"
 q)2 3#til 6
-(0 1 2;3 4 5)
+0 1 2
+3 4 5
 ```
 
-A 2×4 matrix taken from the list `` `Arthur`Steve`Dennis``
+The following example takes a 2×4 matrix from the list `` `Arthur`Steve`Dennis``.
 
-```q 
+```q
 q)2 4#`Arthur`Steve`Dennis
 Arthur Steve  Dennis Arthur
 Steve  Dennis Arthur Steve
@@ -80,7 +79,7 @@ Steve  Dennis Arthur Steve
 
 Higher dimensions are not always easy to see.
 
-```q 
+```q
 q)2 3 4#"a"
 "aaaa" "aaaa" "aaaa"
 "aaaa" "aaaa" "aaaa"
@@ -95,9 +94,9 @@ q)first five3d
 3 4 0 1
 ```
 
-A null in `x` will cause that dimension to be maximal.
+A null in `x` makes that dimension as large as needed to hold the items of `y`.
 
-```q 
+```q
 q)0N 3#til 10
 0 1 2
 3 4 5
@@ -105,14 +104,13 @@ q)0N 3#til 10
 ,9
 ```
 
+### More than two dimensions
 
-### Changes since V3.3
-
-From V3.4, if `x` is a list of length 1, the result has a single dimension. 
+From V3.4, if `x` is a list of length 1, the result has a single dimension.
 
 ```q
-q)enlist[2]#til 10
-0 1
+q)enlist[2]#til 10
+0 1
 ```
 
 From V3.4, `x` can have length greater than 2 – but may not contain nulls.
@@ -120,14 +118,16 @@ From V3.4, `x` can have length greater than 2 – but may not contain nulls.
 ```q
 q)(2 2 3#til 5)~((0 1 2;3 4 0);(1 2 3;4 0 1))
 1b
-q)(enlist("";""))~1 2 0#"a"
+q)(enlist("";""))~1 2 0#"a"
 1b
 q)all`domain=@[;1 2;{`$x}]each(#)@'(1 0 2;2 3 0N;0N 2 1;-1 2 3)
 1b
 ```
 
+### Nulls in `x`
+
 The effect of nulls in `x` changed in V3.3.
-    
+
 Prior to V3.3:
 
 ```q
@@ -141,7 +141,7 @@ q)4 0N#til 9
 6 7 8
 ```
 
-From V3.3:
+From V3.3, when one item of `x` is null, Take divides the items of `y` between the rows of the other dimension. Each row gets `floor count[y]%n` items, where `n` is the number of rows, and the last row gets any remainder.
 
 ```q
 q)3 0N#til 10
@@ -149,19 +149,10 @@ q)3 0N#til 10
 3 4 5
 6 7 8 9
 q)2 0N#0#0
-
-
-
-q)(10 0N)#(),10
-`long$()
-`long$()
-`long$()
-`long$()
-`long$()
-`long$()
-`long$()
-`long$()
-`long$()
+(`long$();`long$())
+q)count(10 0N)#(),10
+10
+q)last(10 0N)#(),10
 ,10
 q)4 0N#til 9
 0 1
@@ -170,19 +161,18 @@ q)4 0N#til 9
 6 7 8
 ```
 
-
 ## Dictionary
 
 ### Leading/Trailing
 
 Where
 
--   `x` is an **int atom**
--   `y` is a **dictionary**
+- `x` is an **int atom**
+- `y` is a **dictionary**
 
 returns `x` entries from `y`.
 
-```q 
+```q
 q)d:`a`b`c!1 2 3
 q)2#d
 a| 1
@@ -196,12 +186,12 @@ c| 3
 
 Where
 
--   `x` is a **symbol vector**
--   `y` is a **dictionary**
+- `x` is a **symbol vector**
+- `y` is a **dictionary**
 
 returns from `y` entries for `x`.
 
-```q 
+```q
 q)d:`a`b`c!1 2 3
 q)`a`b#d
 a| 1
@@ -210,19 +200,18 @@ q)enlist[`a]#d
 a| 1
 ```
 
-
 ## Table
 
 ### Rows
 
 Where
 
--   `x` is an **int atom** 
--   `y` is a **table**
+- `x` is an **int atom**
+- `y` is a **table**
 
 returns `x` rows from `y`.
 
-```q 
+```q
 q)t:([] name:`Dent`Beeblebrox`Prefect; iq:98 42 126; age:20 22 25)
 q)2#t
 name       iq age
@@ -236,18 +225,20 @@ Beeblebrox 42  22
 Prefect    126 25
 ```
 
-!!! note "Not currently supported for partitioned tables. [`.Q.ind`](dotq.md#ind-partitioned-index) can be used as an alternative to access indices."
+!!! note "Partitioned tables"
+
+    Take rows is not supported for partitioned tables. Use [`.Q.ind`](dotq.md#ind-partitioned-index) to access rows by index.
 
 ### Columns
 
 Where
 
--   `x` is a **symbol vector**
--   `y` is a **table**
+- `x` is a **symbol vector**
+- `y` is a **table**
 
 returns column/s `x` from `y`.
 
-```q 
+```q
 q)t:([] name:`Dent`Beeblebrox`Prefect; iq:98 42 126; age:20 22 25)
 q)`name`age#t
 name       age
@@ -257,27 +248,28 @@ Beeblebrox 22
 Prefect    25
 ```
 
-!!! note "Not currently supported for partitioned tables."
+!!! note "Partitioned tables"
 
+    Take columns is not supported for partitioned tables.
 
 ## Keyed table
 
-Where 
+Where
 
--   `x` is a **table**
--   `y` is a **keyed table**
--   columns of `x` are keys of `y`
+- `x` is a **table**
+- `y` is a **keyed table**
+- columns of `x` are keys of `y`
 
-returns matching rows, together with the respective keys. This is similar to retrieving multiple records through the square brackets syntax, except Take also returns the keys. 
+returns matching rows, together with the respective keys. This is similar to retrieving multiple records through the square brackets syntax, except Take also returns the keys.
 
-```q 
+```q
+q)s:([s:`s1`s2`s3]name:`smith`jones`blake;status:20 10 30;city:`london`paris`paris)
 q)([]s:`s1`s2)#s
 s | name  status city  
 --| -------------------
 s1| smith 20     london
 s2| jones 10     paris 
 ```
-
 
 ----
 

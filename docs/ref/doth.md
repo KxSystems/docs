@@ -47,7 +47,7 @@ The `.h` [namespace](../basics/namespaces.md) contains objects for
 
 !!! warning "The `.h` namespace is reserved for use by KX, as are all single-letter namespaces."
 
-    Consider all undocumented functions in the namespace as its private API | and do not use them.
+    Treat all undocumented functions in the namespace as private API, and do not use them.
 
 ## `.h.br` (linebreak)
 
@@ -67,7 +67,7 @@ Color used by the web console (symbol), defaults to `` `958600``.
 .h.cd x
 ```
 
-Where `x` is a table or a list of columns returns a matrix of comma-separated values.
+Where `x` is a table or a list of columns, returns a list of strings of comma-separated values.
 
 ```q
 q).h.cd ([]a:1 2 3;b:`x`y`z)
@@ -82,7 +82,7 @@ q).h.cd (`a`b`c;1 2 3;"xyz")
 "c,3,z"
 ```
 
-Columns can be nested vectors, in which case [`.h.d`](#hd-delimiter) is used to separate subitems. (Since V4.0 2020.03.17.)
+Columns can be nested vectors, in which case [`.h.d`](#hd-delimiter) separates the subitems. (Since V4.0 2020.03.17.)
 
 [0: load csv](file-text.md#load-csv), [save](save.md#save) (save and format data)
 
@@ -185,8 +185,8 @@ f   80
 q).h.edsn `test1`test2!(t1;t2)
 "<?xml version=\"1.0\"?><?mso-application progid=\"Excel.Sheet\"?>"
 "<Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\" xmlns:ss=\"..
-q)`:/Users/sjt/tmp/excel.xls 0: .h.edsn `test1`test2!(t1;t2)
-`:/Users/sjt/tmp/excel.xls
+q)`:excel.xls 0: .h.edsn `test1`test2!(t1;t2)
+`:excel.xls
 ```
 
 ![excel.xls](../img/h.edsn.png "Excel spreadsheet")
@@ -211,18 +211,14 @@ Where
 
 returns as a string an HTML page with two frames in a frameset wide enough to accommodate the lines of `s`.
 
-Example: suppose `tmp.htm` contains the content for the first frame.
+In the following example, `tmp.htm` contains the content for the first frame and `tmp.txt` the content for the second.
 
 ```q
-q)`tmp.txt: 0:0N!s:" "sv'2#''string 5 10#50?100
-"12 10 11 90 73 90 43 90 84 63"
-"93 54 38 97 88 58 68 45 22 39"
-"64 49 82 40 88 77 30 17 23 12"
-"66 36 37 44 28 20 30 34 77 61"
-"70 36 12 97 92 99 45 83 94 88"
-q).h.fram["Five rows";s;("tmpl.htm";"tmp.txt")]
-"<html><head><title>Five rows</title><frameset cols=\"316,*\"><frame
-src=\"tmp.htm\"><frame name=v src=\"tmp.txt\"></frameset></head></html>"
+q)s:("12 10 11 90 73";"93 54 38 97 88")
+q)`:tmp.txt 0: s
+`:tmp.txt
+q).h.fram["Two rows";s;("tmp.htm";"tmp.txt")]
+"<html><head><title>Two rows</title><frameset cols=\"141,*\"><frame src=\"tmp.htm\"><frame name=v src=\"tmp.txt\"></frameset></head></html>"
 ```
 
 ## `.h.ha` (anchor)
@@ -272,11 +268,11 @@ q).h.hc "<foo>"
 .h.he x
 ```
 
-Where `x` is a string, escapes `"<"` characters, adds a `"'"` at the front, and returns an HTTP 400 error (Bad Request) with that content.
+Where `x` is a string, escapes `"<"` characters, adds a `"'"` at the front, and returns an HTTP 400 (Bad Request) response with that content.
 
 ```q
 q).h.he "<rubbish>"
-"HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain\r\nConnection: close\r\..
+"HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain\r\nConnection: close\r\nContent-Length: 10\r\n\r\n'<rubbish>"
 ```
 
 ## `.h.hn` (HTTP response)
@@ -288,7 +284,7 @@ q).h.he "<rubbish>"
 Where
 
 - `x` is the [HTTP status code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) (string)
-- `y` is a [MIME type](#hty-mime-types) (symbol) corresponding to a key from the [`.h.ty`](#hty-mime-types) (MIME types) dictionary. If the type is not found in `h.ty` it defaults to populating the resulting MIME type with `application/octet-stream`.
+- `y` is a [MIME type](#hty-mime-types) (symbol) corresponding to a key from the [`.h.ty`](#hty-mime-types) (MIME types) dictionary. If the type is not found in `h.ty` it defaults to `application/octet-stream`.
 - `z` is the content (string). Since 4.1 2025.11.25, a byte vector is also accepted.
 
 returns as a string an HTTP error response.
@@ -300,8 +296,8 @@ q).h.hn["404";`txt;"Not found: favicon.ico"]
 "HTTP/1.1 404\r\nContent-Type: text/plain\r\nConnection: close\r\nContent-Length: 22\r\n\r\nNot found: favicon.ico"
 ```
 
-A request for the binary file 'test.exe' could generate a response using [read1](read1.md) to read the binary file before [casting](cast.md) the bytes to a string.
-An empty string is passed as a MIME type to `.h.hn` to allow it to default to `application/octet-stream`, which is appropriate for a binary file.
+A request for the binary file `test.exe` could generate a response that uses [`read1`](read1.md) to read the file and [casts](cast.md) the bytes to a string.
+Passing the null symbol as the MIME type makes `.h.hn` default to `application/octet-stream`, which is appropriate for a binary file.
 
 ```q
 q).h.hn["200";`;10h$read1`:test.exe]
@@ -317,17 +313,14 @@ q).h.hn["200";`;10h$read1`:test.exe]
 Where `x` is a list of strings, returns as a string a valid HTTP response displaying them as a `pre` element in an HTML document.
 
 ```q
-q)1 .h.hp" "sv'2#''string 5 10#50?100;
+q)1 .h.hp("foo";"bar");
 HTTP/1.1 200 OK
 Content-Type: text/html
 Connection: close
-Content-Length: 257
+Content-Length: 203
 
-<html><head><style>body{font:10pt verdana;text-align:justify}</style></head><body><pre>89 97 11 99 33 77 98 30 22 15
-28 17 11 55 51 81 68 96 61 70
-70 39 76 26 91 83 76 88 44 56
-32 30 97 31 96 53 47 65 34 50
-96 99 13 72 81 70 33 99 56 12
+<html><head><style>a{text-decoration:none}a:link{color:024C7E}a:visited{color:024C7E}a:active{color:958600}body{font:10pt verdana;text-align:justify}</style></head><body><pre>foo
+bar
 </pre></body></html>
 ```
 
@@ -390,7 +383,7 @@ Where `x` is the element as a symbol atom, `y` is a dictionary of attributes and
 
 ```q
 q).h.htac[`a;(`href`target)!("http://www.example.com";"_blank");"Example.com Main Page"]
-"<a href=\"http://www.example.com\" target=\"_blank\">Example.com Main Page</..
+"<a href=\"http://www.example.com\" target=\"_blank\">Example.com Main Page</a>"
 ```
 
 ## `.h.htc` (element)
@@ -429,7 +422,7 @@ Where `x` is the body of an HTML document as a string, returns as a string an HT
 
 ```q
 q).h.html "<p>Hello world!</p>"
-"<html><head><style>a{text-decoration:none}a:link{color:024C7E}a:visited{colo..
+"<html><head><style>a{text-decoration:none}a:link{color:024C7E}a:visited{color:024C7E}a:active{color:958600}body{font:10pt verdana;text-align:justify}</style></head><body><p>Hello world!</p></body>..
 ```
 
 ## `.h.http` (hyperlinks)
@@ -442,7 +435,7 @@ Where `x` is a string, returns `x` with embedded URLs beginning `"http://"` conv
 
 ```q
 q).h.http "The main page is http://www.example.com"
-"The main page is <a href=\"http://www.example.com\">http://www.example.com</..
+"The main page is <a href=\"http://www.example.com\">http://www.example.com</a>"
 ```
 
 ## `.h.hu` (URI escape)
@@ -474,7 +467,7 @@ Where `x` is a char vector, returns a mapping from characters to `%`_xx_ escape 
 
 Where
 
-- `x` is a [MIME type](#hty-mime-types) (symbol) corresponding to a key from the [`.h.ty`](#hty-mime-types) (MIME types) dictionary. If the type is not found in `h.ty` it defaults to populating the resulting MIME type with `application/octet-stream`.
+- `x` is a [MIME type](#hty-mime-types) (symbol) corresponding to a key from the [`.h.ty`](#hty-mime-types) (MIME types) dictionary. If the type is not found in `h.ty` it defaults to `application/octet-stream`.
 - `y` is a string. Since 4.1 2025.11.25, a byte vector is also accepted.
 
 returns as a string an HTTP response for `y` as content-type `x` with a "200 OK" HTTP response status.
@@ -489,20 +482,16 @@ idx val
 4   d
 5   e
 q)show r: .h.hy[`json] .j.j 0! select count i by val from t
-"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nConnection: close\r\nCo..
+"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: 91\r\n\r\n[{\"val\":\"a\",\"x\":1},{\"val\":\"b\",\"x\":1},{\"val\":\"c\",\"x\":1},{\"val\":\"d\",\"x\":1}..
 q)`:test.txt 0: enlist r
 `:test.txt
 q)\head test.txt
 "HTTP/1.1 200 OK"
 "Content-Type: application/json"
 "Connection: close"
-"Content-Length: 99"
+"Content-Length: 91"
 ""
-"[{\"val\":\"a\",\"x\":1},"
-" {\"val\":\"b\",\"x\":1},"
-" {\"val\":\"c\",\"x\":1},"
-" {\"val\":\"d\",\"x\":1},"
-" {\"val\":\"e\",\"x\":1}]"
+"[{\"val\":\"a\",\"x\":1},{\"val\":\"b\",\"x\":1},{\"val\":\"c\",\"x\":1},{\"val\":\"d\",\"x\":1},{\"val\":\"e\",\"x\":1}]"
 ```
 
 ## `.h.HOME` (webserver root)
@@ -575,13 +564,11 @@ q)1_.h.jx[5;`a]
 .h.ka x
 ```
 
-Where `x` is an integer representing the idle timeout in units of milliseconds. A value of 0i disables keepalive (i.e. .h.ka then returns "close").
+Where `x` is the idle timeout as an int atom, in milliseconds, returns the string `"keep-alive"` or `"close"`, for use as the value of the `Connection` HTTP header field in the response. A timeout of `0i` disables keep-alive, so `.h.ka` returns `"close"`.
 
-Returns a string of value `close` or `keep-alive` which can be used for the `Connection` HTTP header field value in the HTTP response.
+Call `.h.ka` while processing an HTTP request, in an HTTP callback such as [`.z.ph`](dotz.md#zph-http-get) or [`.z.pp`](dotz.md#zpp-http-post), to enable [persistent connections](https://en.wikipedia.org/wiki/HTTP_persistent_connection). Outside an HTTP callback it signals an error.
 
-Can be used during the processing of an HTTP request to enable [persistent connections](https://en.wikipedia.org/wiki/HTTP_persistent_connection) i.e. should be called within an HTTP callback such as [.z.ph](dotz.md#zph-http-get), [.z.pp](dotz.md#zpp-http-post), etc.
-
-A basic example of showing keep-alive in action for a simple response:
+The following example shows keep-alive for a simple response:
 
 ```q
 q)\p 1234
@@ -633,10 +620,10 @@ String: CSS style rules used in the web console for anchor elements.
 
 ```q
 q).h.sa
-"a{text-decoration:none}a:link{color:024C7E}a:visited{color:024C7E}a:active{c..
+"a{text-decoration:none}a:link{color:024C7E}a:visited{color:024C7E}a:active{color:958600}"
 ```
 
-## `.h.sb` (body-style)
+## `.h.sb` (body style)
 
 String: CSS style rules used in the web console for the HTML body.
 
@@ -662,7 +649,7 @@ q).h.sc
 .h.td x
 ```
 
-Where `x` is a table, returns it as a list of tab-separated value strings
+Where `x` is a table, returns it as a list of tab-separated value strings.
 
 ```q
 q).h.td ([]a:1 2 3;b:`x`y`z)
@@ -763,7 +750,7 @@ q).h.uh "http%3a%2f%2fwww.kx.com"
 `.h.val` is called by [`.z.ph`](dotz.md#zph-http-get) to evaluate a request to the server.
 
 Its default value is [`value`](value.md).
-Users can override this with a custom evaluation function.
+You can override it with a custom evaluation function.
 
 Since V3.6 and V3.5 2019.11.13.
 

@@ -1,13 +1,10 @@
 ---
 title: Metadata – Basics – kdb+ and q documentation
-description: Operators and keywords that get or set metadata
+description: Operators and keywords that get or set metadata, such as the attributes, columns, keys and datatype of an object.
 author: Stephen Taylor
 keywords: kdb+, metadata, q
 ---
 # Metadata
-
-
-
 
 Operators and keywords that get or set metadata.
 
@@ -25,21 +22,21 @@ Operators and keywords that get or set metadata.
 
 [`key`](../ref/key.md)
 
-: Variously: 
+: Variously:
 
-    -   Keys of a dictionary
-    -   key columns/s of a keyed table
-    -   contents of a filesystem directory
+    -   keys of a dictionary
+    -   key columns of a keyed table
+    -   contents of a directory
     -   whether a file exists
     -   whether a variable name is in use
     -   name of the table linked to by a foreign-key column
     -   type of a vector
-    -   name of an enumerating list
+    -   name of the enumerating list of an enumeration
     -   a synonym for [`til`](../ref/til.md)
 
 [`keys`](../ref/keys.md#keys)
 
-: Primary key column/s of a table
+: Primary key columns of a table
 
 [`meta`](../ref/meta.md)
 
@@ -63,7 +60,7 @@ Operators and keywords that get or set metadata.
 
 [`value`](../ref/value.md)
 
-: Variously
+: Variously:
 
     -   values of a dictionary
     -   value of a variable passed by name
@@ -72,11 +69,8 @@ Operators and keywords that get or set metadata.
     -   metadata of a view
     -   decomposition of a projection or composition
     -   internal code of a primitive
-    -   original map of an extension
-    -   internal code of a primitive function
     -   the result of applying the first item of a list to the rest of it
     -   the result of evaluating a string
-
 
 [`view`](../ref/view.md)
 
@@ -85,7 +79,6 @@ Operators and keywords that get or set metadata.
 [`views`](../ref/view.md#views)
 
 : List of views in the default namespace
-
 
 :fontawesome-solid-book:
 [`.Q`](../ref/dotq.md) and

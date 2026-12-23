@@ -12,12 +12,12 @@ x & y         &[x;y]
 x and y       and[x;y]
 ```
 
-Returns the [lesser](../basics/comparison.md) of the underlying values of `x` and `y`.
+Returns the [lesser](../basics/comparison.md) of the underlying values of `x` and `y`. For booleans, it is equivalent to logical AND.
 
 ```q
 q)2&3
 2
-q)1010b and 1100b  /logical AND with booleans
+q)1010b and 1100b  / logical AND with booleans
 1000b
 q)"sat"&"cow"
 "cat"
@@ -31,13 +31,13 @@ Where `x` and `y` are both [flags](../basics/glossary.md#flag), Lesser is logica
 
 !!! tip "Use `and` for flags"
 
-    While Lesser and `and` are synonyms, it helps readers to apply `and` only and wherever flag arguments are expected. 
+    While Lesser and `and` are synonyms, it helps readers to apply `and` only and wherever flag arguments are expected.
 
     There is no performance implication.
 
 ## Dictionaries and keyed tables
 
-Where `x` and `y` are a pair of dictionaries or keyed tables their minimum is equivalent to upserting `y` into `x` where the values of `y` are less than those in `x`.
+Where `x` and `y` are a pair of dictionaries or keyed tables, their minimum is equivalent to upserting `y` into `x` where the values of `y` are less than those in `x`.
 
 ```q
 q)show a:([sym:`ibm`msoft`appl`goog]t:2017.05 2017.09 2015.03 2017.11m)
@@ -139,7 +139,7 @@ v | v . v v v v v v v . v . . v n v v t
 t | t . t t t t t t t . t . . t n t t t
 ```
 
-The possible range of output types are `bcdefhijmnptuvxz`.
+The range of output types is `bcdefhijmnptuvxz`.
 
 ----
 

@@ -1,6 +1,6 @@
 ---
-title: Accumulators – Reference – kdb+ and q documentation
-description: An accumulator is an iterator that takes an applicable value as argument and derives a function that evaluates the value, first on its entire (first) argument, then on the results of successive evaluations.
+title: Accumulators | Reference | kdb+ and q documentation
+description: Accumulators are the iterators Scan and Over. They derive a function that evaluates a value first on its entire argument, then on the results of successive evaluations.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 keywords: adverb, converge, dictionary, do, iterator, fold, kdb+, keyword, map, map reduce, mnemonic, operator, over, q, scan, unary, value, while
 ---
@@ -164,8 +164,8 @@ q)/ First n+2 numbers of Fibonacci sequence
 q)fibonacci:{x,sum -2#x}/[;0 1]            / projection of derived function
 q)fibonacci 10
 0 1 1 2 3 5 8 13 21 34 55 89
-q)m:(0 1f;1 1f)
-q)10 (m mmu)\1 1f                          / first 10 Fibonacci numbers
+q)fm:(0 1f;1 1f)
+q)10 (fm mmu)\1 1f                          / first 10 Fibonacci numbers
 1  1
 1  2
 2  3
@@ -220,7 +220,7 @@ In the last example, both applicable values are dictionaries.
 x v\y    x v/y
 ```
 
-The function an accumulator derived from a binary value is [variadic](../basics/variadic.md).
+The function an accumulator derives from a binary value is [variadic](../basics/variadic.md).
 Functions derived by Scan are uniform; functions derived by Over are aggregates.
 The number of evaluations is the count of the right argument.
 
@@ -231,7 +231,7 @@ The number of evaluations is the count of the right argument.
 
 ### Binary application
 
-When the derived function is applied as a binary, the first evaluation applies the value to the function’s left argument and the first item of the its right argument, i.e. `m[x;first y]`. The result of this becomes the left argument in the next evaluation, for which the right argument is the second item of the right argument. And so on.
+When the derived function is applied as a binary, the first evaluation applies the value to the function’s left argument and the first item of its right argument: `m[x;first y]`. The result of this becomes the left argument in the next evaluation, for which the right argument is the second item of the right argument. And so on.
 
 ```q
 q)1000+\2 3 4
@@ -302,7 +302,7 @@ q)({count x,y}\)("The";"quick";"brown";"fox")
 
 ### Keywords `scan` and `over`
 
-Mnemonic keywords `scan` and `over` can be used to apply a binary value to a list or dictionary.
+Use the mnemonic keywords `scan` and `over` to apply a binary value to a list or dictionary.
 
 !!! tip "Parenthesize an infix to pass it as a left argument."
 
@@ -325,7 +325,7 @@ q)m scan c                 / (m\)c
 v\[x;y;z]    v/[x;y;z]
 ```
 
-The function an accumulator derives from an value of rank >2 has the same rank as the value.
+The function an accumulator derives from a value of rank >2 has the same rank as the value.
 Functions derived by Scan are uniform; functions derived by Over are aggregates.
 The number of evaluations is the maximum of the count of the right arguments.
 
@@ -396,7 +396,7 @@ q)mt:0#0
 q)type each (mt;*/[mt];{x*y}/[mt])  / Over can change type
 7 -7 0h
 q)type each (mt;*\[mt];{x*y}\[mt])  / so can Scan
-7 -7 0h
+7 7 0h
 ```
 
 

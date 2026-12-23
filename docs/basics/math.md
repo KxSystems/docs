@@ -1,12 +1,9 @@
 ---
 title: Mathematics and statistics | Basics | kdb+ and q documentation
-description: Operators and keywords that perform mathematical or statistical operations
+description: The operators and keywords that perform mathematical or statistical operations, with their ranks and iteration behavior.
 author: Stephen Taylor
 ---
 # Mathematics and statistics
-
-
-
 
 function                            | rank | ƒ | semantics
 ------------------------------------|------|---|--------------------------
@@ -16,7 +13,7 @@ function                            | rank | ƒ | semantics
 [`%`](../ref/divide.md)             | 2    | a | divide
 [`$`](../ref/mmu.md)                | 2    | A | dot product, matrix multiply
 [`&`](../ref/lesser.md)             | 2    | a | lesser
-[`|`](../ref/greater.md)            | 2    | a | greater
+[`\|`](../ref/greater.md)            | 2    | a | greater
 [`abs`](../ref/abs.md)              | 1    | a | absolute value
 [`acos`](../ref/cos.md)             | 1    | a | arccosine
 [`asin`](../ref/sin.md)             | 1    | a | arcsine
@@ -49,6 +46,7 @@ function                            | rank | ƒ | semantics
 [`mmu`](../ref/mmu.md)              | 2    |   | matrix multiply
 [`mod`](../ref/mod.md)              | 2    | a | modulo
 [`msum`](../ref/sum.md#msum)        | 2    | m | moving sum
+[`neg`](../ref/neg.md)              | 1    | a | negate
 [`prd`](../ref/prd.md)              | 1    | A | product
 [`prds`](../ref/prd.md#prds)        | 1    | u | products
 [`ratios`](../ref/ratios.md)        | 1    | u | ratios
@@ -70,13 +68,12 @@ function                            | rank | ƒ | semantics
 [`xexp`](../ref/exp.md#xexp)        | 2    | a | x<sup>y</sup>
 [`xlog`](../ref/log.md#xlog)        | 2    | a | base-x logarithm of y
 
-
 ƒ – a: atomic; u: uniform; A: aggregate; m: moving
-
 
 ## Domains and ranges
 
 The domains and ranges of the mathematical functions have boolean, numeric, and temporal datatypes.
+
 ```q
 q)2+3 4 5
 5 6 7
@@ -86,21 +83,22 @@ q)3.3 4.4 5.5*1b
 3.3 4.4 5.5
 ```
 
-Individual function articles tabulate non-obvious domain and range datatypes.
-
+The page for each function tabulates any non-obvious domain and range datatypes.
 
 ## Dictionaries and tables
 
 The domains and ranges also extend to:
 
--   **dictionaries** where the [`value`](../ref/value.md) of the dictionary is in the domain
+- **dictionaries** where the [`value`](../ref/value.md) of the dictionary is in the domain
+
     ```q
     q)3+`a`b`c!(42;2012.09.15;1b)
     a| 45
     b| 2012.09.18
     c| 4
     ```
--   **simple tables** where the [`value`](../ref/value.md) of the [`flip`](../ref/flip.md) of the table is in the domain
+
+- **simple tables** where the [`value`](../ref/value.md) of the [`flip`](../ref/flip.md) of the table is in the domain
 
     ```q
     q)3%([]b:1 2 3;c:45 46 47)
@@ -110,7 +108,9 @@ The domains and ranges also extend to:
     1.5 0.06521739
     1   0.06382979
     ```
--   **keyed tables** where the [`value`](../ref/value.md) of the table is in the domain
+
+- **keyed tables** where the [`value`](../ref/value.md) of the table is in the domain
+
     ```q
     q)show v:([sym:`ibm`goog`msoft]qty:1000 2000 3000;p:1550 375 98)
     sym  | qty  p
@@ -126,7 +126,8 @@ The domains and ranges also extend to:
     msoft| 3005 103
     ```
 
-Exceptions to the above:
+The following are exceptions:
+
 ```txt
 cor                  scov
 cov                  sdev
@@ -139,15 +140,16 @@ mmu                  xbar (tables)
 mod  (tables)        xexp (tables)
 ```
 
-
 ## Mathematics with temporals
 
 Temporal datatypes (timestamp, month, date, datetime, timespan, minute, second, time) are encoded as integer or float offsets from 2000.01.01 or 00:00.
 
-Mathematical functions on temporals are applied to the underlying numerics. See domain/range tables for individual functions for the result datatypes.
+Mathematical functions on temporals apply to the underlying numerics. The domain and range tables on the page for each function give the result datatypes.
 
 !!! warning "Beyond addition and subtraction"
-    Results for addition and subtraction are generally intuitive and useful; not always for other arithmetic functions.
+
+    Results for addition and subtraction are generally intuitive and useful, but not always for other arithmetic functions.
+
     ```q
     q)2017.12.31+0 1 2
     2017.12.31 2018.01.01 2018.01.02
@@ -167,15 +169,9 @@ Mathematical functions on temporals are applied to the underlying numerics. See 
     3e+11
     ```
 
-
 ## Aggregating nulls
 
-`avg`, `min`, `max` and `sum` are special: they ignore nulls, in order to be similar to SQL92.
-<!-- FIXME
-    test for mins and maxs
-    note on individual pages
--->
-But for nested `x` these functions preserve the nulls.
+`avg`, `min`, `max`, and `sum` ignore nulls, as SQL-92 does. For nested `x`, however, these functions preserve nulls.
 
 ```q
 q)avg (1 2;0N 4)

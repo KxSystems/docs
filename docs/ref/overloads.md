@@ -1,16 +1,11 @@
 ---
 title: Overloaded glyphs | Reference | kdb+ and q documentation
-description: Many non-alphabetic keyboard characters are overloaded by q. This page tabulates their different forms. 
+description: q overloads many non-alphabetic keyboard characters. This page tabulates their different forms.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
 # Overloaded glyphs
 
-
-
-
-
-Many non-alphabetic keyboard characters are overloaded.
-Operator overloads are resolved by **rank**, and sometimes by the **type** of argument/s.
+q overloads many non-alphabetic keyboard characters. It resolves operator overloads by **rank**, and sometimes by the **type** of the arguments.
 
 
 ## `@` at
@@ -92,12 +87,13 @@ global::42                        [amend a global from within a lambda](../basic
 
 ## `-` dash
 
-Syntax: immediately left of a number, indicates its negative.
+A dash immediately to the left of a number indicates its negative.
+
 ```q
 q)neg[3]~-3
 1b
 ```
-Otherwise
+Otherwise:
 
 rank | example         | semantics
 :---:|-----------------|-------------------------------------------
@@ -233,8 +229,6 @@ rank | example      | semantics
 
 ## Unary forms
 
-Many of the operators tabulated above have unary forms in k.
-
- [Exposed infrastructure](../basics/exposed-infrastructure.md#unary-forms)
+Many of the operators tabulated above have unary forms in k. See [Exposed infrastructure](../basics/exposed-infrastructure.md#unary-forms).
 
 

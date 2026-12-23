@@ -5,8 +5,6 @@ author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
 # Identity, Null
 
-
-
 When the generic null is applied to another value, it is the Identity function.
 
 Indexing with the generic null has the same effect.
@@ -22,7 +20,7 @@ _Return a value unchanged_
 ```syntax
 (::) x     ::[x]
 ```
-  
+
 Where `x` is any value, returns `x`.
 
 ```q
@@ -30,7 +28,7 @@ q)(::)1
 1
 ```
 
-Applying multiple functions to the same data, with one of the operations as “do nothing”.
+Apply multiple functions to the same data, with one of the operations as “do nothing”:
 
 ```q
 q)(::;avg)@\:1 2 3
@@ -44,15 +42,15 @@ q)(::;avg)@\:1 2 3
 ```syntax
 x ::      x[::]
 ```
-  
-Identity can also be achieved via indexing.
+
+Indexing with `::` also returns the value unchanged.
 
 ```q
 q)1 2 3 ::
 1 2 3
 ```
 
-and used in variants thereof for e.g. amends
+You can use `::` in variants of this for amends, for example:
 
 ```q
 q)@[til 10;(::;2 3);2+]
@@ -74,14 +72,14 @@ q)q~3
 
 ## `::` Null
 
-Q does not have a dedicated null type. Instead `::` is used to denote a generic null value. For example, functions that ‘return no value’, actually return `::`.
+q does not have a dedicated null type. Instead, `::` denotes a generic null value. For example, functions that ‘return no value’, actually return `::`.
 
 ```q
 q)enlist {1;}[]
 ::
 ```
 
-!!! tip "We use `enlist` above to force display of a null result – a pure `::` is not displayed."
+!!! tip "The example uses `enlist` to force display of a null result. q doesn't display a pure `::`."
 
 When a unary function is called with no arguments, `::` is passed in.
 

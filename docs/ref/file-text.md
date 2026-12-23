@@ -68,7 +68,7 @@ q)"|" 0: (`a`b`c;1 2 3;"xyz")
     "2022-03-14,16:12:57.427"
     ```
 
-Any cells containing `delimiter` will be embraced with `"` and any embedded `"` doubled.
+`0:` encloses in `"` any cell that contains `delimiter` and doubles any embedded `"`.
 
 ```q
 q)t:([]x:("foo";"bar,baz";"qu\"ux";"fred\",barney"))
@@ -87,7 +87,7 @@ qu"ux
 "fred"",barney"
 ```
 
-Since 4.1t 2023.08.18, csv export of symbol or character vector values containing newlines "\n" are enclosed in double quotes.
+Since 4.1t 2023.08.18, CSV export encloses in double quotes any symbol or character vector value that contains a newline `\n`.
 
 ```q
 q)csv 0:([]("foo\nbar";"baz"))
@@ -115,7 +115,7 @@ q)csv 0:([]("foo\nbar";"baz"))
                ^
     ```
     
-    You cannot diagnose this condition with [`meta`](meta.md), which examines only the first row of its argument
+    You cannot diagnose this condition with [`meta`](meta.md), which examines only the first row of its argument:
     
     ```q
     q)meta t
@@ -125,7 +125,7 @@ q)csv 0:([]("foo\nbar";"baz"))
     FiscalTag| C
     ```
     
-    but `type each` is your friend.
+    Use `type each` instead:
     
     ```q
     q)cols[t] where 1<(count distinct type each)each t cols t
@@ -222,7 +222,7 @@ If the CSV file contains data but no column names:
 20,oil,77
 ```
 
-We can read the columns:
+Read the columns:
 
 ```q
 q)("ISI";",") 0:`data.csv
@@ -239,13 +239,13 @@ table: flip `a`b`c!("ISI";",") 0:`data.csv
 
 !!! warning "Column names must not be the null symbol <code>&#96;</code>"
 
-### Multithreaded Load
+### Multithreaded load
 
-CSV load (excluding embedded line return mode) can use multiple threads when kdb+ is running in [multithreaded mode](../basics/syscmds.md#s-number-of-secondary-threads).
+CSV load (excluding embedded line return mode) can use multiple threads when you start kdb+ with secondary threads, for example with [`-s 10`](../basics/cmdline.md#-s-secondary-threads).
 
 ```q
 q)v:` sv 10000000#","0:10 10#til 100
-q)system"s 10";(10#"J";",")0:v
+q)(10#"J";",")0:v
 ```
 
 Since 4.1t 2021.09.28.
@@ -293,9 +293,9 @@ q)t:("IFC D";4 8 10 6 4) 0: `:/q/Fixed.txt
     -   To load a field as a nested character column or list rather than symbol use `"*"` as the identifier
     -   To omit a field from the load use `" "`.
 
-### Multithreaded Load
+### Multithreaded load
 
-Fixed width load can use multiple threads when kdb+ is running in [multithreaded mode](../basics/syscmds.md#s-number-of-secondary-threads)
+Fixed-width load can use multiple threads when you start kdb+ with secondary threads, for example with [`-s 10`](../basics/cmdline.md#-s-secondary-threads).
 
 Since 4.1t 2021.09.28.
 
@@ -341,15 +341,18 @@ q)(!/)"I=\001"0:s
 52| "20130425-06:46:46.387"
 ```
 
-The inclusion of an asterisk as the third character allows the delimiter character to appear harmlessly in quoted strings. (Since V3.5.)
+An asterisk as the third character lets the delimiter character appear in quoted strings. (Since V3.5.)
 
 ```q
-q)0N!"I=*,"0:"5=\"hello,world\",6=1";
-(5 6i;("hello,world";,"1"))
-q)0N!"J=*,"0:"5=\"hello,world\",6=1";
-(5 6;("hello,world";,"1"))
-q)0N!"S=*,"0:"a=\"hello,world\",b=1";
-(`a`b;("hello,world";,"1"))
+q)"I=*,"0:"5=\"hello,world\",6=1"
+5             6
+"hello,world" ,"1"
+q)"J=*,"0:"5=\"hello,world\",6=1"
+5             6
+"hello,world" ,"1"
+q)"S=*,"0:"a=\"hello,world\",b=1"
+a             b
+"hello,world" ,"1"
 ```
 
 _Q for Mortals_
@@ -384,7 +387,6 @@ T        time        hh[:]mm[:]ss[[.]ddd]
 
 [`.j` namespace](dotj.md) for JSON
 <br>
- q4m
 [Datatypes](../basics/datatypes.md),
 [File system](../basics/files.md)
 <br>

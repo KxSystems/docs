@@ -5,15 +5,11 @@ author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
 # `*` Multiply
 
-
-
-
 ```syntax
 x*y     *[x;y]
 ```
 
-Where `x` and `y` are [conformable](../basics/conformable.md) numerics or temporals, returns their 
-product.
+Where `x` and `y` are [conformable](../basics/conformable.md) numerics or temporals, returns their product.
 
 ```q
 q)3 4 5*2.2
@@ -25,14 +21,14 @@ b| 11
 c| 22
 
 q)t:([]price:10 20 30;qty:200 150 17)
-q)t*\:1.15 1 /raise all prices 15%
+q)t*\:1.15 1                              / raise all prices 15%
 price qty
 ---------
 11.5  200
 23    150
 34.5  17
 
-q)update price:price*1+.15*qty<50 from t /raise prices 15% where stock<50
+q)update price:price*1+.15*qty<50 from t   / raise prices 15% where qty<50
 price qty
 ---------
 10    200
@@ -41,7 +37,6 @@ price qty
 ```
 
 `*` is a [multithreaded primitive](../kb/mt-primitives.md).
-
 
 ## Implicit iteration
 
@@ -82,8 +77,7 @@ def| 441 25
 ghi| 9   36
 ```
 
-
-## Range and domains
+## Domain and range
 
 The following shows the resulting output type given the input type of `x` and `y`.
 For the character codes of the datatypes, refer to [Datatypes](../basics/datatypes.md).
@@ -133,4 +127,3 @@ q)type 1i*55
 
 [Datatypes](../basics/datatypes.md),
 [Mathematics](../basics/math.md)
-

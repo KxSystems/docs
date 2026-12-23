@@ -1,9 +1,10 @@
 ---
-title: QSQL query templates | Basics | kdb+ and q documentation
-description: Q-SQL expressions have their own syntax rules, with optional dependent phrases, by, from and where, and can include definitions of new, derived columns. 
+title: qSQL query templates | Basics | kdb+ and q documentation
+description: The qSQL query templates select, exec, update and delete share one syntax, with optional by and where phrases and computed columns.
+author: KX Systems, Inc., a subsidiary of KX Software Limited
 keywords: exec, delete, kdb+, q, query, select, sql, update, upsert
 ---
-# QSQL query templates
+# qSQL query templates
 
 <div markdown="1" class="typewriter">
 [delete](../ref/delete.md)  delete rows or columns from a table
@@ -71,7 +72,7 @@ They are described in the articles for [`select`](../ref/select.md) and [`exec`]
 
 In a `select` query, the result is a table or dictionary. 
 
-In an `exec` query the result is a list of column values, or dictionary.
+In an `exec` query, the result is a list of column values or a dictionary.
 
 In an `update` or `delete` query, where the table expression is a call
 
@@ -160,14 +161,14 @@ smith 400
 !!! tip "You can refer explicitly to [namespaces](../basics/glossary.md#name-namespace)."
 
     ```q
-    select (\`. \`toplevel) x from t
+    select (`. `toplevel) x from t
     ```
 
 !!! detail "Duplicate names for columns or groups"
 
     `select` auto-aliases colliding duplicate column names for either `select az,a from t`, or `select a by c,c from t`, but not for `select a,a by a from t`.
 
-    Such a collision throws a `'dup names for cols/groups a` error during parse, indicating the first column name which collides. 
+    Such a collision signals a `'dup names for cols/groups a` error during parse, naming the first column that collides.
     (Since V4.0 2020.03.17.)
 
     ```q
@@ -177,7 +178,7 @@ smith 400
            ^
     ```
 
-    The easiest way to resolve this conflict is to explicitly rename columns. e.g. `select a,b by c:a from t`.
+    The easiest way to resolve this conflict is to rename columns explicitly. For example, `select a,b by c:a from t`.
 
 
 When compiling functions, the implicit args `x`, `y`, `z` are visible to the compiler only when they are not inside the Select, By, and Where phrases. The table expression is not masked. This can be observed by taking the [`value`](../ref/value.md) of the function and observing the second item: the args.
@@ -245,7 +246,7 @@ c  c   60 33.3 "3.3"
 
 ### Virtual column `i`
 
-A virtual column `i` represents the index of each record, i.e., the row number. 
+A virtual column `i` represents the index of each record: its row number.
 
 !!! detail "Partitioned tables"
 
@@ -340,7 +341,7 @@ The column `stock` is a key in the result table.
 ## Sorting
 
 Unlike SQL, the query templates make no provision for sorting. 
-Instead use [`xasc`](../ref/asc.md#xasc) and [`xdesc`](../ref/desc.md#xdesc) to sort the query results.
+Instead, use [`xasc`](../ref/asc.md#xasc) and [`xdesc`](../ref/desc.md#xdesc) to sort the query results.
 
 As the sorts are stable, they can be combined for mixed sorts.
 
@@ -379,14 +380,14 @@ s4 p5 100
 
 -   Select only the columns you will use.
 -   Use the most restrictive constraint first.
--   Ensure you have a suitable attribute on the first non-virtual constraint (e.g.`` `p`` or `` `g`` on sym).
--   Constraints should have the unmodified column name on the left of the constraint operator (e.g. where sym in syms,…)
--   When aggregating, use the virtual field first in the By phrase. (E.g. `select .. by date,sym from …`)
+-   Ensure you have a suitable attribute on the first non-virtual constraint (for example, `` `p`` or `` `g`` on `sym`).
+-   Constraints should have the unmodified column name on the left of the constraint operator (for example, `where sym in syms,…`)
+-   When aggregating, use the virtual field first in the By phrase. (For example, `select .. by date,sym from …`.)
 
-!!! tip 
+!!! tip "Combine a `` `g`` attribute with a narrow `within` test"
 
     ``…where `g=,`s  within …``  
-    Maybe rare to get much speedup, but if the `` `g `` goes to 100,000 and then `` `s `` is 1 hour of 24 you might see some overall improvement (with overall table of 30 million). 
+    The speedup is often small. But if `` `g`` has 100,000 distinct values and the `within` test selects one hour of 24, you might see some overall improvement on a table of 30 million rows.
 
   :fontawesome-solid-street-view:
   _Q for Mortals_
@@ -394,7 +395,7 @@ s4 p5 100
 
 ## Multithreading
 
-The following pattern will make use of secondary threads via `peach`
+The following pattern uses secondary threads through `peach`
 
 ```q
 select … by sym, … from t where sym in …, … 
@@ -402,7 +403,7 @@ select … by sym, … from t where sym in …, …
 
 when `sym` has a `` `g`` or `` `p`` attribute. (Since V3.2 2014.05.02)
 
-It uses [`peach`](../ref/maps.md#each-parallel) for both in-memory and on-disk tables. For single-threaded, this is approx 6&times; faster in memory, 2&times; faster on disk, and uses less memory than previous releases – but mileage will vary. This is also applicable for partitioned DBs as
+It uses [`peach`](../ref/maps.md#each-parallel) for both in-memory and on-disk tables. The same applies to partitioned databases:
 
 ```q
 select … by sym, … from t where date …, sym in …, …
@@ -450,7 +451,7 @@ q)select from u where a like $[1b;"ref/*";"kb/*"]
                                   ^
 ```
 
-Enclose in a lambda
+Enclose the Cond in a lambda:
 
 ```q
 q)select from u where a like {$[x;"ref/*";"kb/*"]}1b

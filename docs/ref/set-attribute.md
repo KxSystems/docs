@@ -2,12 +2,11 @@
 title: Set Attribute | Reference | kdb+ and q documentation
 description: Set Attribute is a q operator that assigns an attribute to a list, dictionary or table.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
-keywords: attribute, grouped, kdb+, parted, q, sorted, unique,
+keywords: attribute, grouped, kdb+, parted, q, sorted, unique
 ---
 # `#` Set Attribute
 
-
-
+_Set or remove an attribute_
 
 ```syntax
 x#y    #[x;y]
@@ -15,10 +14,11 @@ x#y    #[x;y]
 
 Where `y` is a list or dictionary and atom `x` is
 
--   an item from the list `` `s`u`p`g ``, returns `y` with the corresponding [attribute](../basics/syntax.md#attributes) set
--   the null symbol `` ` ``, returns `y` with all attributes removed
+- an item from the list `` `s`u`p`g ``, returns `y` with the corresponding [attribute](../basics/syntax.md#attributes) set
+- the null symbol `` ` ``, returns `y` with all attributes removed
 
 Attributes:
+
 ```txt
 `s#2 2 3   sorted    items in ascending order  list, dict, table
 `u#2 4 5   unique    each item unique          list
@@ -35,8 +35,6 @@ Only `s` is preserved on append to disk.
 q)t:([1 2 4]y:7 8 9);`s#t;attr each (t;key t)
 ``s
 ```
-
-Applying `p` attribute is faster and uses less memory since 4.1t 2023.01.20.
 
 ## Attribute types
 
@@ -60,7 +58,7 @@ q)`s#3 2 1
          ^
 ```
 
-Setting/unsetting the _sorted_ attribute on a list which is already sorted will not cause a copy to be made, and hence will affect the original list in-place.
+Setting or unsetting the _sorted_ attribute on a list that is already sorted doesn't copy the list, so it changes the original list in place.
 
 Setting the _sorted_ attribute on a table sets the parted attribute on the first column.
 
@@ -72,13 +70,11 @@ ti| v   p
 v | f    
 ```
 
-Setting the _sorted_ attribute on a dictionary or table, where the key is already in sorted order, in order to obtain a step-function, sets the _sorted_ attribute for the key but copies the outer object.
-
+Setting the _sorted_ attribute on a dictionary or table whose key is already in sorted order, to obtain a step function, sets the _sorted_ attribute for the key but copies the outer object.
 
 ### Unique
 
 The _unique_ attribute can be set on simple and mixed lists where all items are distinct.
-
 
 ### Grouped and parted
 
@@ -89,7 +85,7 @@ The _grouped_ attribute causes kdb+ to create and maintain an index (hash table)
 
 If the data can be sorted such that `p` can be set, it effects better speedups than grouped, both on disk and in memory.
 
-The _grouped_ attribute implies an entry’s data may be dispersed – and possibly slow to retrieve from disk.
+The _grouped_ attribute implies that an entry's data might be dispersed, and possibly slow to retrieve from disk.
 
 The _parted_ attribute is removed by any operation on the list.
 
@@ -100,7 +96,7 @@ q)2,`p#2 2 2 1 1 4 4 4 4 3 3
 2 2 2 2 1 1 4 4 4 4 3 3
 ```
 
-!!! warning "The _grouped_ attribute is presently unsuitable for cycling through a small window of a domain, due to the retention of keys backing the attribute."
+!!! warning "The _grouped_ attribute is unsuitable for cycling through a small window of a domain, due to the retention of keys backing the attribute."
 
     ```q
     q)v:`g#1#0
@@ -110,7 +106,6 @@ q)2,`p#2 2 2 1 1 4 4 4 4 3 3
     332368
     ```
 
-
 ## Errors
 
 ```txt
@@ -119,17 +114,16 @@ type     tried to set u, p or g on wrong type
 u-fail   not unique or not parted
 ```
 
-
 ## Performance
 
 Some q functions use attributes to work faster:
 
--    Where-clauses in [`select` and `exec` templates](../basics/qsql.md) run faster with `where =`, `where in` and `where within`
--    Searching: [`bin`](bin.md), [`distinct`](distinct.md), [Find](find.md) and [`in`](in.md) (if the right argument has an attribute)
--    Sorting: [`iasc`](asc.md#iasc) and [`idesc`](desc.md#idesc)
--    Dictionaries: [`group`](group.md)
+- Where-clauses in [`select` and `exec` templates](../basics/qsql.md) run faster with `where =`, `where in` and `where within`
+- Searching: [`bin`](bin.md), [`distinct`](distinct.md), [Find](find.md) and [`in`](in.md) (if the right argument has an attribute)
+- Sorting: [`iasc`](asc.md#iasc) and [`idesc`](desc.md#idesc)
+- Dictionaries: [`group`](group.md)
 
-Setting attributes consumes resources and is likely to improve performance only on lists with more than a million items. Test!
+Setting attributes consumes resources and is likely to improve performance only on lists with more than a million items. Test the effect on your own data.
 
 !!! warning "Applying an attribute to compressed data on disk decompresses it."
 

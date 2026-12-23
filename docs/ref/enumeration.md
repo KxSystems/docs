@@ -1,12 +1,10 @@
 ---
 title: Enumeration | Reference | kdb+ and q documentation
-description: Enumeration isd a q operator that returns an enumerated symbol list.
+description: Enumeration is a q operator that returns an enumerated symbol list.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 keywords: bang, enumerate, enumeration, list, kdb+, q
 ---
 # `!` Enumeration
-
-
 
 _Enumerated symbol list_
 
@@ -16,7 +14,7 @@ x!y    ![x;y]
 
 Where
 
--   `x` is a handle to a symbol list
+-   `x` is a symbol atom, the name of a symbol vector
 -   `y` is an int vector in the domain `til count x`
 
 returns an enumerated symbol list.

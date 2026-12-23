@@ -1,30 +1,20 @@
 ---
 title: Function notation – Basics – kdb+ and q documentation
-description: Function notation enables the definition of functions. Function notation is also known as the lambda notation and the defined functions as lambdas.
+description: Function notation, also called lambda notation, defines functions in q; the functions it defines are called lambdas.
 author: Stephen Taylor
 keywords: abort, control, expression, function, kdb+, lambda, multiline, notation, q, rank, signal, signed, unsigned
 ---
 # Function notation
 
-
-
-
-
-Function notation enables the definition of functions.
-Function notation is also known as the _lambda notation_ and the defined functions as _lambdas_.
+Function notation defines functions. It is also known as _lambda notation_, and the functions it defines are _lambdas_.
 
 !!! note "Anonymity"
 
-    Although the term _lambda_ originated elsewhere as a name for an anonymous function, we use it to denote any function defined using the lambda notation.
-
-    In this usage a lambda assigned a name is still a lambda.
-    For example, if `plus:{x+y}`, then `plus` is a lambda.
+    The term _lambda_ originated elsewhere as a name for an anonymous function. In q, it denotes any function defined with lambda notation, so a lambda that you assign a name is still a lambda. For example, if `plus:{x+y}`, then `plus` is a lambda.
 
     Lambdas have datatype 100.
 
-
-A lambda is defined as a pair of braces (curly brackets) enclosing an optional _signature_ (a list of up to 8 argument names) followed by a zero or more expressions separated by semicolons.
-
+A lambda is defined as a pair of braces (curly brackets) enclosing an optional _signature_ (a list of up to 8 argument names) followed by zero or more expressions separated by semicolons.
 
 ## Signature
 
@@ -33,9 +23,9 @@ q){[a;b] a2:a*a; b2:b*b; a2+b2+2*a*b}[20;4]  / binary function
 576
 ```
 
-Functions with 3 or fewer arguments may omit the signature and instead use default argument names `x`, `y` and `z`.
+A function with three or fewer arguments can omit the signature and use the default argument names `x`, `y`, and `z`.
 
-A lambda with a signature is _signed_; without, _unsigned_.
+A lambda with a signature is _signed_; a lambda without one is _unsigned_.
 
 ```q
 q){[x;y](x*x)+(y*y)+2*x*y}[20;4]  / signed lambda
@@ -46,11 +36,11 @@ q){(x*x)+(y*y)+2*x*y}[20;4]       / unsigned lambda
 
 !!! tip "Use `x`, `y`, and `z` only as names of the first three arguments"
 
-    Using other names for the first arguments of a lambda often helps the reader. But using `x`, `y`, or `z` for any other argument sows confusion.
+    Other names for the first arguments of a lambda often help the reader, but using `x`, `y`, or `z` for any other argument causes confusion.
 
 ### Pattern matching
 
-The function signature can include patterns - see [pattern matching](pattern.md#function-parameters).
+The function signature can include patterns. See [pattern matching](pattern.md#function-parameters).
 
 ## Rank
 
@@ -58,7 +48,7 @@ The [rank](glossary.md#rank) of a function is the number of arguments it takes.
 
 The rank of a signed lambda is the number of names in its signature.
 
-The rank of an unsigned lambda is the here highest-numbered of the three default argument names `x` (1), `y` (2) and `z` (3) used in the function definition.
+The rank of an unsigned lambda is the number of the highest-numbered default argument name used in its definition: `x` (1), `y` (2), or `z` (3).
 
 ```q
 {[h;l;o;c].5*(h-l;c-o)}      / rank 4
@@ -66,10 +56,9 @@ The rank of an unsigned lambda is the here highest-numbered of the three default
 {x+z*10}                     / rank 3
 ```
 
-
 ## Result
 
-The result of the lambda is the result of the last statement evaluated. If the last statement is empty, the result is the generic null, which is not displayed.
+The result of a lambda is the result of the last statement evaluated. If the last statement is empty, the result is the generic null, which q doesn't display.
 
 ```q
 q)f:{2*x;}      / last statement is empty
@@ -78,10 +67,9 @@ q)(::)~f 10     / matches generic null
 1b
 ```
 
-
 ## Explicit return
 
-To terminate evaluation successfully and return a value, use an empty assignment, which is `:` with a value to its right and no variable to its left.
+To end evaluation successfully and return a value, use an empty assignment: `:` with a value to its right and no variable to its left.
 
 ```q
 q)c:0
@@ -98,7 +86,7 @@ q)c
 
 ## Abort
 
-To abort evaluation immediately, use Signal, which is `'` with a value to its right.
+To abort evaluation immediately, use Signal: `'` with a value to its right.
 
 ```q
 q)c:0
@@ -116,10 +104,10 @@ q)c
 
 ## Name scope
 
-Within the context of a function,
+Within a function,
 
--   name assignments with `:` are _local_ to it and end after evaluation
--   assignments with `::` are _global_ (in the session root) and persist after evaluation _unless_ the name assigned is an argument or already defined as a local
+- assignments with `:` are _local_ and end after evaluation
+- assignments with `::` are _global_ (in the session root) and persist after evaluation, _unless_ the name is an argument or already defined as a local
 
 ```q
 q)a:b:0                      / set globals a and b to 0
@@ -141,7 +129,7 @@ q)b
 42
 ```
 
-References to names _not_ assigned locally are resolved in the session root. Local assignments are _strictly local_: invisible to other functions applied during evaluation.
+A reference to a name that the function doesn't assign locally resolves in the session root. Local assignments are _strictly local_: functions that the lambda applies can't see them.
 
 ```q
 q)a:42           / assigned in root
@@ -180,7 +168,7 @@ q) {if[x;t:([]`a`b)];select from t} 0b     / local t is ()
 
 ## Multiline definition
 
-In scripts function definitions can straddle multiple lines.
+In scripts, a function definition can span multiple lines.
 
 ```q
 sqsum:{[a;b]   / square of sum
@@ -206,6 +194,4 @@ locals    | $m$    | 110         | 23    | 23
 globals   | $n$    | 110         | 31    | 31
 constants |        | $239-(m+n)$ | 95    | 96
 
-:fontawesome-solid-book-open:
-[Parse errors](errors.md#parse-errors)
-
+Exceeding a limit signals a parse error. See [Parse errors](errors.md#parse-errors).

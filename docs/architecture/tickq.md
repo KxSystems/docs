@@ -1,6 +1,7 @@
 ---
 title: tick.q | Documentation for q and kdb+
-description: How to construct a tickerplant process
+description: How to construct a tickerplant process with tick.q.
+author: KX Systems, Inc., a subsidiary of KX Software Limited
 keywords: hdb, kdb+, q, tick, tickerplant, streaming
 ---
 # Tickerplant (TP) using tick.q
@@ -9,18 +10,19 @@ keywords: hdb, kdb+, q, tick, tickerplant, streaming
 
 ## Overview
 
-All incoming streaming data is processed by a kdb+ process acting as a tickerplant.
-A tickerplant writes all data to a tickerplant log (to permit data recovery) and publishes data to subscribed clients, for example a RDB.
+A kdb+ process acting as a tickerplant processes all incoming streaming data.
+A tickerplant writes all data to a tickerplant log, which permits data recovery, and publishes data to subscribed clients, for example an RDB.
 
 ### Customization
 
-`tick.q` provides a starting point to most environments. The source code is freely available and can be tailored to individual needs.
+`tick.q` is a starting point for most environments. The source code is freely available, and you can tailor it to your needs.
 
 ### Schema file
 
 A tickerplant requires a schema file.
-A schema file describes the data you plan to capture, by specifying the tables to be populated by the tickerplant environment. 
-The [datatypes](../basics/datatypes.md) and [attributes](../ref/set-attribute.md) are denoted within the file as shown in this example:
+A schema file describes the data you plan to capture by specifying the tables the tickerplant populates.
+The file denotes the [datatypes](../basics/datatypes.md) and [attributes](../ref/set-attribute.md), as in this example:
+
 ```q
 quote:([]time:`timespan$(); sym:`g#`symbol$(); bid:`float$(); ask:`float$(); bsize:`long$(); asize:`long$(); mode:`char$(); ex:`char$())
 trade:([]time:`timespan$(); sym:`g#`symbol$(); price:`float$(); size:`int$(); side:`char$())
@@ -28,58 +30,63 @@ trade:([]time:`timespan$(); sym:`g#`symbol$(); price:`float$(); size:`int$(); si
 
 The default setup requires the first two columns to be `time` and `sym`.
 
-### Real-time vs Batch Mode
+### Real-time and batch mode
 
-_The mode is controlled via the [`-t`](#usage) command line parameter._
-Batch mode can alleviate CPU use on both the tickerplant and its subscribers by grouping together multiple ticks within the timer interval prior to sending/writing. 
-This comes at the expense of tickerplant memory (required memory to hold several ticks) and increased latency that may occur between adding to the batch and sending. 
-There is no ideal setting for all deployments as it depends on the frequency of the ticks received. 
-Real-time mode processes every tick as soon as they occur.
+The [`-t`](#usage) command-line parameter sets the mode.
+Batch mode groups multiple ticks within the timer interval before sending or writing them, which can reduce CPU use on both the tickerplant and its subscribers.
+The trade-off is more tickerplant memory to hold several ticks, and extra latency between adding a tick to the batch and sending it.
+No single setting suits every deployment, because the best choice depends on how often ticks arrive.
+Real-time mode processes every tick as soon as it arrives.
 
-!!! note "A feedhandler can be written to send messages comprising of multiple ticks to a tickerplant. In this situation real-time mode will already be processing batches of messages."
+!!! note "Feed handlers can send batches"
+
+    A feed handler can send messages that contain multiple ticks to a tickerplant. In that case, real-time mode already processes batches of messages.
 
 ### End-of-day
 
-The tickerplant watches for a change in the current day. 
-As the day ends, a new tickerplant log is created and the tickerplant informs all subscribed clients, via their `.u.end` function. 
-For example, a RDB may implement [`.u.end`](rq.md#uend) to write down all in-memory tables to disk which can then be consumed by a HDB. 
+The tickerplant watches for a change in the current day.
+As the day ends, the tickerplant creates a new tickerplant log and informs all subscribed clients through their `.u.end` function.
+For example, an RDB can implement [`.u.end`](rq.md#uend) to write all in-memory tables to disk, where an HDB can then read them.
 
-### Tickerplant Logs
+### Tickerplant logs
 
-[Log files](../kb/logging.md#manual-handling) are created using the format `<tickerplant log dir>/<schema filename><date>` e.g. `tplog/sym2022.02.02`.
-These record all published messages and permit recovery by downstream clients, by allowing them to replay messages they have missed.
-The directory used should have enough space to record all published data.
+The tickerplant creates [log files](../kb/logging.md#manual-handling) named `<tickerplant log dir>/<schema filename><date>`, for example `tplog/sym2022.02.02`.
+They record all published messages, so downstream clients can recover by replaying the messages they missed.
+The directory must have enough space to record all published data.
 
-As end-of-day causes a file roll, a process should be put in place to remove old log files that are no longer required.
+End-of-day rolls the log file, so set up a process to remove old log files you no longer need.
 
-!!! note "The tickerplant does not replay log files for clients, but exposes [log file details](#variables) to clients so they can access the current log file"
+!!! note "Clients replay the log"
+
+    The tickerplant does not replay log files for clients. It exposes [log file details](#variables) so clients can access the current log file.
 
 ### Publishing to a tickerplant
 
-Feed handlers publish ticks to the tickerplant using [IPC](../learn/io_and_communication/overview.md). These can be a kdb+ process or clients written in any number of different languages that use one of the available client APIs.
-Each feed sends data to the tickerplant  by calling the [`.u.upd`](#uupd) function. The call can include one or many ticks. For example, publishing from kdb+:
+Feed handlers publish ticks to the tickerplant using [IPC](../learn/io_and_communication/overview.md). A feed handler can be a kdb+ process or a client written in any language that has a client API.
+Each feed sends data to the tickerplant by calling the [`.u.upd`](#uupd) function. A call can include one or many ticks. For example, to publish from kdb+:
 
 ```q
 q)h:hopen 5010                                                               / connect to TP on port 5010 of same host
-q)neg[h](".u.upd";`trade;(.z.n;`APPL;35.65;100;`B))                          / async publish single tick to a table called trade
+q)neg[h](".u.upd";`trade;(.z.n;`AAPL;35.65;100;`B))                          / async publish single tick to a table called trade
 q)neg[h](".u.upd";`trade;(10#.z.n;10?`MSFT`AMZN;10?10000f;10?100i;10?`B`S))  / async publish 10 ticks of some random data to a table called trade
 ...
 ```
 
 ### Subscribing to a tickerplant
 
-Clients, such as a RDB or RTE, can subscribe by calling [`.u.sub`](uq.md#usub) over [IPC](../learn/io_and_communication/overview.md).
+Clients, such as an RDB or real-time engine (RTE), can subscribe by calling [`.u.sub`](uq.md#usub) over [IPC](../learn/io_and_communication/overview.md).
 
 ```q
 q)h:hopen 5010                          / connect to TP on port 5010 of same host
 q)h".u.sub[`;`]"                        / subscribe to all updates
 ```
+
 ```q
 q)h:hopen 5010                          / connect to TP on port 5010 of same host
 q)h".u.sub[`trade;`MSFT.O`IBM.N]"       / subscribe to updates to trade table that contain sym value of MSFT.O or IBM.N only
 ```
 
-Clients should implement functions [`upd`](rq.md#upd) to receive updates, and [`.u.end`](rq.md#uend) to perform any end-of-day actions.
+Clients should implement [`upd`](rq.md#upd) to receive updates, and [`.u.end`](rq.md#uend) to perform any end-of-day actions.
 
 ## Usage
 
@@ -87,31 +94,33 @@ Clients should implement functions [`upd`](rq.md#upd) to receive updates, and [`
 q tick.q SRC DST [-p 5010] [-t 1000] [-o hours]
 ```
 
-| Parameter Name | Description | Default |
+| Parameter | Description | Default |
 | --- | --- | --- |
-| SRC | schema filename, loaded using the format `tick/<SRC>.q` | sym |
-| DST | directory to be used by tickerplant logs. _No tickerplant log is created if no directory specified_ | &lt;none&gt; |
+| SRC | schema filename, loaded as `tick/<SRC>.q` | sym |
+| DST | directory for tickerplant logs. The tickerplant creates no log if you specify no directory. | &lt;none&gt; |
 | -p  | [listening port](../basics/cmdline.md#-p-listening-port) for client communications | 5010 |
-| -t  | [timer period](../basics/cmdline.md#-t-timer-ticks) in milliseconds. Use zero value to enable real-time mode, otherwise will operate in batch mode. | real-time mode (with timer of 1000ms) |
-| -o  | [utc offset](../basics/cmdline.md#-o-utc-offset) | localtime |
+| -t  | [timer period](../basics/cmdline.md#-t-timer-ticks) in milliseconds. A value of zero enables real-time mode; any other value enables batch mode. | real-time mode (with timer of 1000 ms) |
+| -o  | [UTC offset](../basics/cmdline.md#-o-utc-offset) | local time |
 
-!!! Note "Standard kdb+ [command line options](../basics/cmdline.md) may also be passed"
+!!! note "Command-line options"
+
+    You can also pass the standard kdb+ [command-line options](../basics/cmdline.md).
 
 ## Variables
 
 | Name | Description |
 | ---- | ---- |
-| .u.w | Dictionary of registered clients interest in data being processed i.e. tables->(handle;syms) |
-| .u.i | Msg count in log file |
-| .u.j | Total msg count (log file plus those held in buffer) - used when in batch mode |
+| .u.w | Dictionary of the data each registered client has subscribed to, mapping table to (handle;syms) |
+| .u.i | Message count in the log file |
+| .u.j | Total message count (log file plus those held in the buffer), used in batch mode |
 | .u.t | Table names |
-| .u.L | TP log filename |
-| .u.l | Handle to tp log file |
+| .u.L | Tickerplant log file name |
+| .u.l | Handle to the tickerplant log file |
 | .u.d | Current date |
 
 ## Functions
 
-Functions are open source & open to customisation.
+The functions are open source, and you can customize them.
 
 ### .u.endofday
 
@@ -123,15 +132,15 @@ Performs end-of-day actions.
 
 Actions performed:
 
-* inform all subscribed clients (for example, RDB/RTE/etc) that the day is ending by calling [.u.end](uq.md#uend)
-* increment current date ([`.u.d`](#variables)) to next day
-* roll log if using tickerplant log, i.e.
-    * close current tickerplant log ([`.u.l`](#variables))
-    * create a new tickerplant log file i.e. set [`.u.l`](#variables), call [`.u.ld`](#uld) with new date
+* informs all subscribed clients, for example an RDB or RTE, that the day is ending by calling [`.u.end`](uq.md#uend)
+* increments the current date ([`.u.d`](#variables)) to the next day
+* rolls the log if you use a tickerplant log
+    * closes the current tickerplant log ([`.u.l`](#variables))
+    * creates a new tickerplant log file: sets [`.u.l`](#variables) by calling [`.u.ld`](#uld) with the new date
 
 ### .u.tick
 
-Performs initialisation actions for the tickerplant.
+Performs the initialization actions for the tickerplant.
 
 ```q
 .u.tick[x;y]
@@ -139,111 +148,111 @@ Performs initialisation actions for the tickerplant.
 
 Where
 
-* `x` is the name of the schema file without the `.q` file extension i.e. [`SRC`](#usage) command line parameter
-* `y` is the directory used to store tickerplant logs i.e. [`DST`](#usage) command line parameter
+* `x` is the name of the schema file without the `.q` extension, from the [`SRC`](#usage) command-line parameter
+* `y` is the directory for tickerplant logs, from the [`DST`](#usage) command-line parameter
 
 Actions performed:
 
-* call [`.u.init[]`](uq.md#uinit) to initialise table info, [`.u.t`](#variables) and [`.u.w`](#variables)
-* check first two columns in all tables of provided schema are called `time` and `sym` (throw `timesym` error if not)
-* apply [`grouped`](../ref/set-attribute.md#grouped-and-parted) attribute to the sym column of all tables in provided schema
-* set [`.u.d`](#variables) to current local date, using [`.z.D`](../ref/dotz.md#zt-zt-zd-zd-timedate-shortcuts)
-* if a tickerplant log filename was provided:
-    * set [`.u.L`](#variables) with a temporary value of `` `:<log filename>/<schema filename>.......... `` (will have date added in next step)
-    * create/initialise the log file by calling [`.u.ld`](#uld), passing [`.u.d`](#variables) (current local date)
-    * set [`.u.l`](#variables) to log file handle
+* calls [`.u.init[]`](uq.md#uinit) to initialize the table information, [`.u.t`](#variables) and [`.u.w`](#variables)
+* checks that the first two columns of every table in the schema are `time` and `sym`, and signals a `timesym` error if not
+* applies the [grouped](../ref/set-attribute.md#grouped-and-parted) attribute to the `sym` column of every table in the schema
+* sets [`.u.d`](#variables) to the current local date, using [`.z.D`](../ref/dotz.md#zt-zt-zd-zd-timedate-shortcuts)
+* if you provided a tickerplant log file name
+    * sets [`.u.L`](#variables) to the temporary value `` `:<log filename>/<schema filename>.......... ``, to which the next step adds the date
+    * creates or initializes the log file by calling [`.u.ld`](#uld) with [`.u.d`](#variables), the current local date
+    * sets [`.u.l`](#variables) to the log file handle
 
 ### .u.ld
 
-Initialise or reopen existing log file.
+Initializes a log file, or reopens an existing one.
 
 ```q
 .u.ld[x]
 ```
 
-Where `x` is current date. Returns handle of log file for that date.
+Where `x` is the current date, returns the handle of the log file for that date.
 
 Actions performed:
 
-* using [`.u.L`](#variables), change last 10 chars to provided date and create log file if it does not yet exist
-* set [`.u.i`](#variables) and [`.u.j`](#variables) to count of valid messages currently in log file
-* if log file is found to be corrupt (size bigger than size of number of valid messages) an error is returned
-* open new/existing log file
+* uses [`.u.L`](#variables), replacing its last 10 characters with the date, and creates the log file if it does not exist
+* sets [`.u.i`](#variables) and [`.u.j`](#variables) to the count of valid messages currently in the log file
+* signals an error if the log file is corrupt, that is, if it is larger than the valid messages it contains
+* opens the new or existing log file
 
 ### .u.ts
 
-Given a date, runs end-of-day procedure if a new day has started.
+Runs the end-of-day procedure if a new day has started.
 
 ```q
 .u.ts[x]
 ```
-Where x is a date.
 
-Compares date provided with [`.u.d`](#variables). If no change, no action taken. 
-If one day difference (i.e. a new day), [`.u.endofday`](#uendofday) is called. 
-More than one day results in an error and the kdb+ timer is cancelled.
+Where `x` is a date.
+
+Compares `x` with [`.u.d`](#variables). If they are the same, it does nothing.
+If `x` is one day later, it calls [`.u.endofday`](#uendofday).
+If `x` is more than one day later, it signals an error and cancels the kdb+ timer.
 
 ### .u.upd
 
-Update tickerplant with data to process/analyse. External processes call this to input data into the tickerplant.
+Sends data to the tickerplant to process. External processes call it to input data into the tickerplant.
 
 ```q
 .u.upd[x;y]
 ```
+
 Where
 
-* `x` is table name (sym)
-* `y` is data for table `x` (list of column data, each element can be an atom or list)
+* `x` is the table name, as a symbol
+* `y` is the data for table `x`, a list of column data in which each item can be an atom or a list
 
-#### Batch Mode
+#### Batch mode
 
-Add each received message to the batch and record message to the tickerplant log. Batch is published on running timer.
-
-Actions performed:
-
-* If the first element of  `y` is not a timespan (or list of timespan)
-    * inspect [`.u.d`](#variables), if a new day has occurred call [`.z.ts`](#batch-mode_1)
-    * add a new timespan column populated with the current local time ([`.z.P`](../ref/dotz.md#zp-local-timestamp)). If multiple rows of data, all rows receive the same time.
-* Add data to current batch (i.e. new data `y` inserted into table `x`), which will be published on batch timer [`.z.ts`](#batch-mode_1).
-* If tickerplant log file created, write upd function call & params to the log and increment [`.u.j`](#variables) so that an RDB can execute what was originally called during recovery.
-
-
-#### Realtime Mode
-
-Publish each received message to all interested clients & record message to tickerplant log.
+Adds each received message to the batch and records it in the tickerplant log. The batch is published on the running timer.
 
 Actions performed:
 
-* Checks if end-of-day procedure should be run by calling [`.u.ts`](#uts) with the current date
-* If the first element of `y` is not a timespan (or list of timespan), add a new timespan column populated with the current local time ([`.z.P`](../ref/dotz.md#zp-local-timestamp)). If multiple rows of data, all rows receive the same time.
+* If the first item of `y` is not a timespan or list of timespans
+    * checks [`.u.d`](#variables), and if a new day has started calls [`.z.ts`](#batch-mode-timer)
+    * adds a timespan column that contains the current local time ([`.z.P`](../ref/dotz.md#zp-local-timestamp)). If there are multiple rows, all rows get the same time.
+* Adds the data to the current batch, that is, inserts `y` into table `x`. The batch timer [`.z.ts`](#batch-mode-timer) publishes it.
+* If a tickerplant log file exists, writes the `upd` call and its parameters to the log and increments [`.u.j`](#variables), so an RDB can replay the original calls during recovery.
+
+#### Real-time mode
+
+Publishes each received message to all interested clients and records it in the tickerplant log.
+
+Actions performed:
+
+* Checks whether to run the end-of-day procedure by calling [`.u.ts`](#uts) with the current date
+* If the first item of `y` is not a timespan or list of timespans, adds a timespan column that contains the current local time ([`.z.P`](../ref/dotz.md#zp-local-timestamp)). If there are multiple rows, all rows get the same time.
 * Retrieves the column names of table `x`
-* Publish data to all interested clients, by calling [`.u.pub`](uq.md#upub) with table name `x` and table generated from `y` and column names.
-* If tickerplant log file created, write upd function call & params to the log and increment [`.u.i`](#variables) so that an RDB can execute what was originally called during recovery
+* Publishes the data to all interested clients by calling [`.u.pub`](uq.md#upub) with table name `x` and a table built from `y` and the column names
+* If a tickerplant log file exists, writes the `upd` call and its parameters to the log and increments [`.u.i`](#variables), so an RDB can replay the original calls during recovery
 
 ### .z.ts
 
-Defines the action for the kdb+ timer callback function [`.z.ts`](../ref/dotz.md#zts-timer). 
+Defines the action of the kdb+ timer callback function [`.z.ts`](../ref/dotz.md#zts-timer).
 
-The frequency of the timer was set on the [command line](#usage) ([`-t`](../basics/cmdline.md#-t-timer-ticks) command-line option or [`\t`](../basics/syscmds.md#t-timer) system command).
+You set the timer frequency on the [command line](#usage) with the [`-t`](../basics/cmdline.md#-t-timer-ticks) option, or with the [`\t`](../basics/syscmds.md#t-timer) system command.
 
-#### Batch Mode
+#### Batch mode timer
 
-Runs on system timer at specified interval.
+Runs on the system timer at the specified interval.
 
 Actions performed:
 
 * For every table in [`.u.t`](#variables)
-    * publish data to all interested clients, by calling [`.u.pub`](uq.md#upub) with table name `x` and table generated from `y` and column names.
-    * reapply the grouped attribute to the sym column
-* Update count of processed messages by setting [`u.i`](#variables) to [`u.j`](#variables) (the number of batched messages).
-* Checks if end-of-day procedure should be run by calling [`.u.ts`](#uts) with the current date 
+    * publishes the data to all interested clients by calling [`.u.pub`](uq.md#upub) with the table name and a table built from the batched data and column names
+    * reapplies the grouped attribute to the `sym` column
+* Updates the count of processed messages by setting [`.u.i`](#variables) to [`.u.j`](#variables), the number of batched messages
+* Checks whether to run the end-of-day procedure by calling [`.u.ts`](#uts) with the current date
 
-#### Realtime Mode
+#### Real-time mode timer
 
-If batch timer not specified, system timer is set to run every 1000 milliseconds to check if end-of-day has occurred.
-End-of-day is checked by calling [`.u.ts`](#uts), passing current local date ([`.z.D`](../ref/dotz.md#zt-zt-zd-zd-timedate-shortcuts)).
+If you do not specify a batch timer, the system timer runs every 1000 milliseconds to check whether end-of-day has occurred.
+It checks by calling [`.u.ts`](#uts) with the current local date ([`.z.D`](../ref/dotz.md#zt-zt-zd-zd-timedate-shortcuts)).
 
 ### Pub/Sub functions
 
 `tick.q` also loads [`u.q`](uq.md) which enables all of its features within the tickerplant.
-

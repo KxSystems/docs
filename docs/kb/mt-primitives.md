@@ -1,12 +1,13 @@
 ---
 title: Multithreaded primitives, implicit parallelism and improved performance in kdb+ | Knowledge base | Documentation for q and kdb+
-description: Q primitives in V4.0 implicitly seek and use opportunities for parallel processing. Some existing q code will run significantly faster.
+description: kdb+ primitives implicitly use opportunities for parallel processing, so some existing q code runs significantly faster.
 author: Pierre Kovalev
 date: March 2020
+keywords: kdb+, multithreaded, parallel, peach, primitives, q, threads
 ---
 # :fontawesome-solid-bolt: Multithreaded primitives
 
-To complement existing explicit parallel computation facilities ([`peach`](../ref/each.md)), kdb+ 4.0 introduces implicit, within-primitive parallelism. It is able to exploit internal parallelism of the hardware – in-memory, with modern multi-channel memory architectures, and on-disk, e.g. making use of SSD internal parallelism. 
+To complement existing explicit parallel computation facilities ([`peach`](../ref/each.md)), kdb+ 4.0 introduced implicit, within-primitive parallelism. It is able to exploit internal parallelism of the hardware: in memory, with modern multi-channel memory architectures, and on disk, for example by making use of SSD internal parallelism.
 
 ```q
 / count words, in-cpu cache
@@ -18,40 +19,36 @@ q)(s;r[0]%r;r:st[;"\\t:100 f a"]each s:1 4 16 32)
 1082 262 131 95 / time, ms
 ```
 
-## Supported Primitives
+## Supported primitives
 
-The following primitives now use multiple threads where appropriate:
+The following primitives use multiple threads where appropriate:
 
 ```txt
-atomics:   abs acos and asin atan ceiling cos div exp floor 
-           log mod neg not null or reciprocal signum sin sqrt 
-           tan within xbar xexp xlog + - * % & | < > = >= <= <>
+atomics:   abs acos and asin atan ceiling cos div exp floor
+           log mod neg not null or reciprocal signum sin sqrt
+           tan within xbar xexp xlog + - * % & | < > = >= <= <>
 aggregate: all any avg cor cov dev max min scov sdev sum svar var wavg
-lookups*:  ?(Find) aj asof bin binr ij in lj uj 
-index:     @(Apply At) select .. where delete 
-misc:      $(Cast) #(Take) _(Drop/Cut) ,(Join) deltas differ distinct 
+lookups*:  ?(Find) aj asof bin binr ij in lj uj
+index:     @(Apply At) select .. where delete
+misc:      $(Cast) #(Take) _(Drop/Cut) ,(Join) deltas differ distinct
            next prev sublist til where xprev
            select ... by**
 ```
 
-\* For lookups, only the probe phase (i.e. dealing with the right hand side) is parallelized.
+\* For lookups, only the probe phase (the work on the right-hand side) is parallelized.
 <br>
 \** Internally, but aggregate functions other than `count`, `sum`, `min`, `max`, and `avg` execute single-threaded.
 
 
 ## Practicalities
 
-Multithreaded primitives execute in the same secondary threads as `peach`, and similar limitations apply. System command [`\s`](../basics/syscmds.md#s-number-of-secondary-threads) controls the maximum number of threads. 
+Multithreaded primitives execute in the same secondary threads as `peach`, and similar limitations apply. The system command [`\s`](../basics/syscmds.md#s-number-of-secondary-threads) controls the maximum number of threads.
 
 !!! tip "Launch q with the [`-s`](../basics/cmdline.md#-s-secondary-threads) command-line option to allow primitives to multithread."
 
-For example, here we invoke `max` from outside `peach`, and from within `peach`:
-```q
-q)v:100000000?10000;system each("t max v";"t {max x}peach(0#0;v)")
-54 153
-```
+Since 4.1, a multithreaded primitive uses the secondary threads also when it is called inside [`peach`](../ref/each.md): threads that are idle pick up its work through the same work-stealing scheduler. For example, with `v:100000000?10000`, `max v` and `{max x} peach (0#0; v)` take about the same time. Before 4.1, a multithreaded primitive inside `peach` ran on a single thread.
 
-To keep overhead in check, the number of execution threads is limited by the minimum amount of data processed per thread – at the moment it is in the order of 10<sup>5</sup> vector items, depending on the primitive.
+To keep overhead in check, the number of execution threads is limited by the minimum amount of data processed per thread. This is in the order of 10<sup>5</sup> vector items, depending on the primitive.
 
 ```q
 q)a:100 1000000#0;b:2000 50000#0;
@@ -64,7 +61,7 @@ q)system"s 0";system each("t a+a";"t b+b")
 
 ## Performance
 
-Many q primitives issue lots of reads and writes to memory for relatively little compute, e.g. for sufficiently large `a`, `b`, and `c` in
+Many q primitives issue lots of reads and writes to memory for relatively little compute. For example, for sufficiently large `a`, `b`, and `c` in
 
 ```q
 a+b*c
@@ -74,35 +71,20 @@ both `+` and `*` would read and write from/to slow main memory, effectively maki
 
 It is therefore important to make sure your memory setup is optimal. A tool like [Intel MLC](https://software.intel.com/en-us/articles/intelr-memory-latency-checker) can help with comparing different RAM configurations.
 
-In a multiple-socket system, under NUMA, non-local memory access is much slower. kdb+ 4.0 is not NUMA-aware, and decisions of memory placement and scheduling across sockets are left to the operating system. That prevents scaling out to multiple sockets, and performance can fluctuate unpredictably. We recommend restricting the working set to a single socket, if possible, by running q under `numactl --preferred=` or even `--membind=`.
+In a multiple-socket system, under NUMA, non-local memory access is much slower. kdb+ is not NUMA-aware, and decisions of memory placement and scheduling across sockets are left to the operating system. That prevents scaling out to multiple sockets, and performance can fluctuate unpredictably. If possible, restrict the working set to a single socket by running q under `numactl --preferred=` or even `--membind=`.
 
+## Peach and implicit parallelism
 
-## Peach vs implicit parallelism
+Since 4.1, parallelism nests: a `peach` inside a `peach`, or a multithreaded primitive inside a `peach`, can use the secondary threads, and a work-stealing scheduler lets idle threads take tasks from busy ones. Earlier versions pre-allocated a chunk of work to each thread, and parallelism was single-level: a computation had to choose one axis to parallelize, implicitly with multithreaded primitives or explicitly with `peach`. See [peach and parallel processing enhancements](../releases/ChangesIn4.1.md#peachparallel-processing-enhancements), and [work stealing](../learn/performance/code-optimization.md#work-stealing) for how to use it.
 
-In kdb+ parallelism remains single-level, and for a given computation one has to choose a single axis to apply it over, whether implicitly with multithreaded primitives, or explicitly with peach. Within-primitive parallelism has several advantages: 
+Within-primitive parallelism still has the advantage that it avoids the overhead of splitting and joining large vectors. For simple functions, direct execution can be much faster than [`.Q.fc`](../ref/dotq.md#fc-parallel-on-cut):
 
-1. No overhead of splitting and joining large vectors. For simple functions, direct execution can be much faster than [`.Q.fc`](../ref/dotq.md#ft-apply-simple):
+```q
+q)system"s 24";a:100000000?100;
+q)\t a*a
+28
+q)\t .Q.fc[{x*x};a]
+130
+```
 
-    ```q
-    q)system"s 24";a:100000000?100;
-    q)\t a\*a
-    28
-    q)\t .Q.fc[{x*x};a]
-    130
-    ```
-
-2. Operating on one vector at a time can avoid inefficient scheduling of large, uneven chunks of work:
-
-    ```q
-    q)system"s 3";n:100000000;t:([]n?0f;n?0x00;n?0x00);
-    q)\t sum t            / within-column parallelism
-    30
-    q)\t sum peach flip t / column-by-column parallelism ..
-    65
-    q)\s 0
-    q)/ .. takes just as much time as the largest unit of work, 
-    q)\t sum t`x          / .. i.e. widest column
-    64
-    ```
-
-However, one needs vectors large enough to take advantage. Nested structures and matrices still need hand-crafted `peach`. Well-optimized code already making use of `peach` is unlikely to benefit. 
+However, the vectors must be large enough to benefit. Nested structures and matrices still need hand-crafted `peach`. Well-optimized code already making use of `peach` is unlikely to benefit.

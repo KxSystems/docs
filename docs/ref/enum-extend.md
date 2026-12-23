@@ -15,15 +15,16 @@ _Extend an enumeration_
 x?y    ?[x;y]
 ```
 
-Where 
+Where
 
--   `y` is a list
--   `x` is a file symbol of a:
+- `y` is a list
+- `x` is a symbol atom that names a variable, or a file symbol
 
+fills in any missing items in `x` and returns `y` as an enumeration of it. Unlike [Enumerate](enumerate.md), Enum Extend adds the missing items to `x`.
 
 ## Variable
 
-fills in any missing items in `x`, then returns `y` as an enumeration of it. (Unlike [Enumerate](enumerate.md).)
+Where `x` names a variable, Enum Extend extends the symbol vector in that variable.
 
 ```q
 q)foo:`a`b
@@ -33,9 +34,10 @@ q)foo
 `a`b`c
 ```
 
-Note that `?` preserves the attribute/s of the right-argument but `$` does not.
+Enum Extend preserves the attributes of its right argument; Enumerate (`$`) does not.
 
 ```q
+q)y:`a`b`c`b`a`b`c`c`c`c`c`c`c
 q)`foo?`g#y
 `g#`foo$`g#`a`b`c`b`a`b`c`c`c`c`c`c`c
 q)`foo$`g#y
@@ -45,14 +47,14 @@ q)`foo$`g#y
 
 ## Filepath
 
-fills in any missing items in file `x`, loads it into the session as a variable of the same name, and returns `y` as an enumeration of it.
+Where `x` is a file symbol, Enum Extend fills in any missing items in the file, loads it into the session as a variable of the same name, and returns `y` as an enumeration of it.
 
 ```q
 q)bar:`c`d  /about to be overwritten
 q)`:bar?`a`b`c`b`a`b`c`c`c`c`c`c`c
 `bar$`a`b`c`b`a`b`c`c`c`c`c`c`c
-q)\ls -l bar
-"-rw-r--r--  1 sjt  staff  16  3 Mar 12:53 bar"
+q)get`:bar
+`a`b`c
 q)bar
 `a`b`c
 ```
@@ -78,7 +80,7 @@ executes the following steps:
 
     The system call used is <https://linux.die.net/man/3/lockf>.
 
-One can verify that the file system supports the write lock by stracing the following q script `locktest.q` on the filesystem which you are sharing between those machines:
+To verify that the file system supports the write lock, run the following q script `locktest.q` under `strace` on the file system that your machines share:
 
 ```q
 `:dummysym?`a`b

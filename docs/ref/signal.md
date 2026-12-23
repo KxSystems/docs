@@ -1,12 +1,9 @@
 ---
 title: Signal | Reference | kdb+ and q documentation
-description: Signal is a q operator that signals an error. 
+description: Signal is a q operator that signals an error.
 author: KX Systems, Inc., a subsidiary of KX Software Limited
 ---
 # `'` Signal
-
-
-
 
 _Signal an error_
 
@@ -14,7 +11,7 @@ _Signal an error_
 'x
 ```
 
-where `x` is a symbol atom or string, aborts evaluation and passes `x` to the interpreter as a string.
+Where `x` is a symbol atom or string, aborts evaluation and passes `x` to the interpreter as a string.
 
 ```q
 q)0N!0;'`err;0N!1
@@ -24,8 +21,7 @@ q)0N!0;'`err;0N!1
 
 !!! info "Signal is part of q syntax. It is not an operator and cannot be iterated or projected."
 
-
-[`'` Quote overloads](overloads.md#quote)
+See also [`'` Quote overloads](overloads.md#quote).
 
 The only way to detect a signal is to use [Trap](apply.md#trap).
 
@@ -37,13 +33,12 @@ q)f`err
 
 Trap always receives a string regardless of the type of `x`.
 
-
 ## Restrictions
 
 ```q
-q)f 1         / signals a type error indicating ' will not signal a number
+q)f 1         / ' does not signal a number: signals a type error instead
 "trap:stype"
-q)f"a"        /q will not signal a char
+q)f"a"        / ' does not signal a char: signals a type error instead
 "trap:stype"
 ```
 
@@ -61,25 +56,25 @@ q)word
 'word
 ```
 
-
 ## Error-trap modes
 
 At any point during execution, the behavior of _signal_ (`'`) is determined by the internal error-trap mode:
 
 <div markdown="1" class="typewriter">
-0   abort execution (set by [Trap or Trap At](apply.md#trap)) 
+0   abort execution (set by [Trap or Trap At](apply.md#trap))
 1   suspend execution and run the debugger
 2   collect stack trace and abort (set by [.Q.trp](dotq.md#trp-extend-trap-at))
 </div>
 
-During abort, the stack is unwound as far as the nearest [trap at](apply.md#trap-at) (`@` or `.` or [`.Q.trp`](dotq.md#trp-extend-trap-at)). The error-trap mode is always initially set to 
+During abort, the stack is unwound as far as the nearest [trap at](apply.md#trap-at) (`@` or `.` or [`.Q.trp`](dotq.md#trp-extend-trap-at)). The error-trap mode is initially set to
 
 ```txt
 1  for console input
 0  for sync message processing
 ```
 
-[`\e`](../basics/syscmds.md#e-error-trap-clients) sets the mode applied before async and HTTP callbacks run. Thus, `\e 1` will cause the relevant handlers to break into the debugger, while `\e 2` will dump the backtrace either to the server console (for async), or into the socket (for HTTP).
+[`\e`](../basics/syscmds.md#e-error-trap-clients) sets the mode applied before async and HTTP callbacks run. Thus, `\e 1` causes the relevant handlers to break into the debugger, while `\e 2` dumps the backtrace either to the server console (for async) or into the socket (for HTTP).
+
 ```q
 q)\e 2
 q)'type             / incoming async msg signals 'type
@@ -98,7 +93,7 @@ q))                 / the server is suspended in a debug session
 
 ## Debugger break location
 
-The signal operation breaks out of the stack frame of the current function and causes the debugger to break one level up in the stack (or not break in the debugger at all if the signalling function was invoked at the top level of the interpreter).
+The signal operation breaks out of the stack frame of the current function and causes the debugger to break one level up in the stack. It doesn't break in the debugger at all if the signalling function was invoked at the top level of the interpreter.
 
 ```q
 q)f:{'`bad}
@@ -134,7 +129,7 @@ q))a
        ^
 ```
 
-To make it easier to debug a complex function, it is recommended to wrap the signal operator in a small inner function such that the up-one-level behavior is canceled out:
+To make it easier to debug a complex function, wrap the signal operator in a small inner function so that the up-one-level behavior is canceled out:
 
 ```q
 q)f:{[x]a:1;if[x<a;{'x}`bad]}
@@ -155,7 +150,7 @@ q))a
 
 ----
 
-[Trap, Trap At](apply.md#trap) 
+[Trap, Trap At](apply.md#trap)
 <br>
 
 [Controlling evaluation](../basics/control.md),

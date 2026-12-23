@@ -36,6 +36,7 @@ The indexes of `v` are `0 1 2`. The indexes of `d` are `` `tom`dick`harry``.
 The values of `v` and `d` are the same.
 
 ```q
+q)v:1040 59 27
 q)value d
 1040 59 27
 q)value `v
@@ -54,20 +55,17 @@ b| 2
 c| 3
 ```
 
-The lists must be the same length. The keys should be unique (no duplicates) but no error is signalled if duplicates are present.
+The lists must have the same length. The keys should be unique, but q doesn't signal an error if they contain duplicates.
 
-!!! danger "Avoid duplicating keys in a dictionary or (column names in a) table."
+!!! danger "Avoid duplicate keys in a dictionary or duplicate column names in a table"
 
-    Q does not reject duplicate keys, but operations on dictionaries and tables with duplicate keys are **undefined**.
+    q does not reject duplicate keys, but the results of operations on dictionaries and tables with duplicate keys are **undefined**.
 
-!!! tip "If you know the keys are unique you can set the `u` attribute on them."
+!!! tip "If you know the keys are unique, set the `u` attribute on them"
 
     ``(`u#`a`b`c)!100 200 300``
 
-    The dictionary will then function as a hash table – and indexing will be faster.
-
-    :fontawesome-solid-book:
-    [Set Attribute](../ref/set-attribute.md)
+    The dictionary then works as a hash table, and indexing is faster. See [Set Attribute](../ref/set-attribute.md).
 
 Items of the key and value lists can be of any datatype, including dictionaries or tables.
 
@@ -81,15 +79,15 @@ q)value d
 1 2 3
 ```
 
-Keywords [`key`](../ref/key.md) and [`value`](../ref/value.md) return the key and value lists respectively.
+The keywords [`key`](../ref/key.md) and [`value`](../ref/value.md) return the key and value lists respectively.
 
 
 ## Indexing 
 
 A dictionary is a mapping from its key items to its value items.
 
-A list is a mapping from its indexes to its items.
-If the indexes of a list are its keys, it is unsurprising to find a dictionary is indexed by its keys.
+A list is a mapping from its indices to its items.
+If the indices of a list are its keys, it is unsurprising that a dictionary is indexed by its keys.
 
 ```q
 q)k:`a`b`c`d`e
@@ -107,7 +105,7 @@ q)v[3 1]
 40 20
 ```
 
-Nor that we can omit index brackets the same way.
+You can omit the index brackets in the same way.
 
 ```q
 q)dic `d`b
@@ -116,7 +114,7 @@ q)v 3 1
 40 20
 ```
 
-Indexing out of the domain works as for lists, returning a null of the same type as the first value item.
+Indexing out of the domain works as for lists: it returns a null of the same type as the first value item.
 
 ```q
 q)v 5
@@ -125,7 +123,7 @@ q)dic `x
 0N
 ```
 
-But unlike a list, indexed assignment to a dictionary has upsert semantics.
+Unlike a list, a dictionary has upsert semantics for indexed assignment.
 
 ```q
 q)v[5 1]:42 100
@@ -146,6 +144,7 @@ Dictionary indexing uses [Find](../ref/find.md) to search the keys.
 
 ```q
 q)d:k!v
+q)x:`d`b
 q)d[x] ~ v[k?x]
 1b
 ```
@@ -165,7 +164,7 @@ q)d?30
 `c
 ```
 
-Reverse dictionary lookup: use Find for the key of the first matching value, or `where` for all of them.
+For a reverse dictionary lookup, use Find for the key of the first matching value, or `where` for the keys of all of them.
 
 ```q
 q)dns:`netbox`google`apple!`$("104.130.139.23";"216.58.212.206";"17.172.224.47")
@@ -248,14 +247,14 @@ d| 500
 
 ## Empty and singleton dictionaries
 
-Just like a list, a dictionary may be empty or have a single item.
-But its key and value must still be lists.
+Like a list, a dictionary can be empty or have a single item.
+But its keys and values must still be lists.
 
 ```q
 q)()!()                     / general empty dictionary
 q)(`symbol$())!`float$()    / typed empty dictionary
 
-q)sd:(enlist `a)!enlist 1   / singleton dictionary
+q)show sd:(enlist `a)!enlist 1   / singleton dictionary
 a| 1
 q)key sd
 ,`a
@@ -275,7 +274,7 @@ dob | 1982.09.15 1984.07.05 1990.11.16
 sex | m          f          m
 ```
 
-Flip it and we see a table.
+Flip it to get a table.
 
 ```q
 q)flip bd
@@ -296,4 +295,4 @@ john 1990.11.16 m
 <br>
 :fontawesome-solid-street-view:
 _Q for Mortals_
-[§5. Dictionaries](/q4m3/5_Dictionaries/),
+[§5. Dictionaries](/q4m3/5_Dictionaries/)

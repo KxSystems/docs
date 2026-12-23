@@ -6,21 +6,17 @@ keywords: cond, conditional, control, dollar, kdb+, q
 ---
 # `$` Cond
 
-
-
-
-
 _Conditional evaluation_
 
 ```syntax
 $[test;et;ef;…]
 ```
 
-Control construct: `test`, `et`, `ef`, etc. are q expressions.
+Where `test`, `et`, `ef`, and so on are q expressions, Cond is a control construct that evaluates one of them according to `test`.
 
 ## Three expressions
 
-If `test` evaluates to zero, Cond evaluates and returns `ef`, otherwise `et`.
+If `test` evaluates to zero, Cond evaluates and returns `ef`; otherwise it evaluates and returns `et`.
 
 ```q
 q)$[0b;`true;`false]
@@ -29,7 +25,7 @@ q)$[1b;`true;`false]
 `true
 ```
 
-Only the first expression `test` is certain to be evaluated.
+Only `test` is certain to be evaluated.
 
 ```q
 q)$[1b;`true;x:`false]
@@ -40,12 +36,11 @@ q)x
 
 !!! warning "Although it returns a result, Cond is a control-flow construct, not an operator."
 
-    It cannot be [iterated](iterators.md), nor projected onto a subset of expressions.
-
+    You cannot [iterate](iterators.md) Cond or project it onto a subset of expressions.
 
 ## Odd number of expressions
 
-For brevity, nested triads can be flattened.
+To be brief, you can flatten nested triads.
 
 `$[q;a;r;b;c]` <=> `$[q;a;$[r;b;c]]`
 
@@ -56,13 +51,12 @@ $[0;a;r;b;c]
     $[r;b;c]
 ```
 
-<!-- !!! warning "`$[q;$[r;a;b];c]` is not the same as `$[q;r;a;b;c]`." -->
-
-Cond with many expressions can be translated to triads by repeatedly replacing the last three expressions with the triad.
+You can translate Cond with many expressions to triads by repeatedly replacing the last three expressions with a triad.
 
 `$[q;a;r;b;s;c;d]` <=> `$[q;a;$[r;b;$[s;c;d]]]`
 
-Equivalently
+Equivalently:
+
 ```q
 $[q;a;  / if q, a
   r;b;  / else if r, b
@@ -76,7 +70,6 @@ $[q;a;  / if q, a
     q){$[x>0;1;x<0;-1;0]}'[0 3 -9]
     0 1 -1
     ```
-
 
 ## Even number of expressions
 
@@ -94,24 +87,17 @@ q)$[0b;`true;0b;`foo]~(::)
 
 Versions before V3.6 2018.12.06 signal `cond`.
 
-
 ## Name scope
 
-Cond’s brackets do not create lexical scope.
-Name scope within its brackets is the same as outside them.
+Cond’s brackets do not create lexical scope. Name scope within its brackets is the same as outside them.
 
-!!! tip "Good style avoids using Cond to control side effects, such as amending variables."
+!!! tip "Avoid using Cond to control side effects, such as amending variables."
 
-    Using [`if`](if.md) is a clearer signal to the reader that a side effect is intended.)
-
-    Also, setting a variable in a code branch can have [unintended consequences](../basics/function-notation.md#name-scope).
-
+    Using [`if`](if.md) signals more clearly to the reader that you intend a side effect. Also, setting a variable in a code branch can have [unintended consequences](../basics/function-notation.md#name-scope).
 
 ## Query templates
 
-Cond is not supported inside [qSQL queries](../basics/qsql.md).
-Instead, use [Vector Conditional](vector-conditional.md).
-
+qSQL queries don't support Cond. Use [Vector Conditional](vector-conditional.md) instead.
 
 ----
 
